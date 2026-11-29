@@ -344,6 +344,32 @@ func enter_ladder(ladder: String, enter_position: String, delta: float):
 			velocity = direction * move_speed * delta
 			move_and_slide()
 
+func exit_ladder(ladder: String, exit_position: String):
+	match ladder:
+		"Gear":
+			if exit_position == "Top":
+				on_gear_ladder = false
+				on_path = false
+				gear_ladder_remote_transform.remote_path = ""
+			elif exit_position == "Bottom":
+				on_gear_ladder = false
+				on_path = false
+				gear_ladder_remote_transform.remote_path = ""
+				on_ship = false
+		
+		"Interior":
+			if exit_position == "Top":
+				on_interior_ladder = false
+				on_path = false
+				in_cockpit = true
+				interior_ladder_remote_transform.remote_path = ""
+			elif exit_position == "Bottom":
+				on_interior_ladder = false
+				on_path = false
+				in_cockpit = false
+				interior_ladder_remote_transform.remote_path = ""
+			%"Body_Collision".disabled = false
+
 func enter_interaction(enter_pos, delta: float):
 	if body_collision.disabled == false:
 		body_collision.disabled = true
@@ -405,99 +431,4 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 	var direction: Vector3 = (target_pos - global_position).normalized()
 	velocity = direction * delta * (distance * move_speed + 15.0)
 	move_and_slide()
-
-func exit_ladder(ladder: String, exit_position: String):
-	match ladder:
-		"Gear":
-			if exit_position == "Top":
-				on_gear_ladder = false
-				on_path = false
-				gear_ladder_remote_transform.remote_path = ""
-			elif exit_position == "Bottom":
-				on_gear_ladder = false
-				on_path = false
-				gear_ladder_remote_transform.remote_path = ""
-				on_ship = false
-		
-		"Interior":
-			if exit_position == "Top":
-				on_interior_ladder = false
-				on_path = false
-				in_cockpit = true
-				interior_ladder_remote_transform.remote_path = ""
-			elif exit_position == "Bottom":
-				on_interior_ladder = false
-				on_path = false
-				in_cockpit = false
-				interior_ladder_remote_transform.remote_path = ""
-			%"Body_Collision".disabled = false
-
-func enter_engineer_terminal():
-		var tween_pos = create_tween()
-		var tween_rot = create_tween()
-		var tween_cam_rot = create_tween()
-		tween_pos.set_trans(Tween.TRANS_SINE)
-		tween_rot.set_trans(Tween.TRANS_SINE)
-		tween_cam_rot.set_trans(Tween.TRANS_SINE)
-		tween_pos.tween_property(self, "position", engineer_terminal_pos.global_position, tween_time)
-		tween_rot.tween_property(self, "rotation", engineer_terminal_pos.global_rotation - Vector3(engineer_terminal_pos.global_rotation.x, deg_to_rad(180.0), 0.0), tween_time)
-		tween_cam_rot.tween_property(camera,"rotation", engineer_terminal_pos.global_rotation - Vector3(0.0, engineer_terminal_pos.global_rotation.y, engineer_terminal_pos.global_rotation.z), tween_time)
-		body_collision.disabled = true
-		await tween_rot.finished
-		in_engineer_terminal = true
-		camera.clear_current()
-		engineer_camera.make_current()
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-func exit_engineer_terminal():
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
-	tween.tween_property(self, "position", engineer_terminal_exit_pos.global_position, tween_time)
-	camera.make_current()
-	engineer_camera.clear_current()
-	await tween.finished
-	body_collision.disabled = false
-	in_engineer_terminal = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	engineer_camera.reset_pos()
-	return
-
-func enter_pilot_seat(delta: float):
-	var distance: float = global_position.distance_to(pilot_seat_pos.global_position)
-	
-	global_position.x = move_toward(global_position.x, pilot_seat_pos.global_position.x, delta * 4.0 * abs(global_position.x - pilot_seat_pos.global_position.x))
-	global_position.y = move_toward(global_position.y, pilot_seat_pos.global_position.y, delta * 4.0 * abs(global_position.y - pilot_seat_pos.global_position.y))
-	global_position.z = move_toward(global_position.z, pilot_seat_pos.global_position.z, delta * 4.0 * abs(global_position.z - pilot_seat_pos.global_position.z))
-	
-	camera.global_rotation.x = move_toward(camera.global_rotation.x, pilot_seat_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - pilot_seat_pos.global_position.x) / 25.0))
-	global_rotation.y = move_toward(global_rotation.y, pilot_seat_pos.global_rotation.y, (delta * abs(global_rotation.y - pilot_seat_pos.global_position.y) / 25.0))
-	global_rotation.z = move_toward(global_rotation.z, pilot_seat_pos.global_rotation.z, (delta * abs(global_rotation.z - pilot_seat_pos.global_position.z) / 25.0))
-	
-	body_collision.disabled = true
-	
-	if distance <= 0.01:
-		entering_pilot_seat = false
-		in_pilot_seat = true 
-		camera.clear_current()
-		pilot_camera.make_current()
-
-func exit_pilot_seat(delta: float):
-	var distance: float = global_position.distance_to(pilot_seat_exit_pos.global_position)
-	
-	global_position.x = move_toward(global_position.x, pilot_seat_exit_pos.global_position.x, delta * 4.0 * abs(global_position.x - pilot_seat_exit_pos.global_position.x))
-	global_position.y = move_toward(global_position.y, pilot_seat_exit_pos.global_position.y, delta * 4.0 * abs(global_position.y - pilot_seat_exit_pos.global_position.y))
-	global_position.z = move_toward(global_position.z, pilot_seat_exit_pos.global_position.z, delta * 4.0 * abs(global_position.z - pilot_seat_exit_pos.global_position.z))
-	
-	camera.global_rotation.x = move_toward(camera.global_rotation.x, pilot_seat_exit_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - pilot_seat_exit_pos.global_position.x) / 25.0))
-	global_rotation.y = move_toward(global_rotation.y, pilot_seat_exit_pos.global_rotation.y, (delta * abs(global_rotation.y - pilot_seat_exit_pos.global_position.y) / 25.0))
-	global_rotation.z = move_toward(global_rotation.z, pilot_seat_exit_pos.global_rotation.z, (delta * abs(global_rotation.z - pilot_seat_exit_pos.global_position.z) / 25.0))
-	
-	camera.make_current()
-	pilot_camera.clear_current()
-	if distance <= 0.1:
-		exiting_pilot_seat = false
-		in_pilot_seat = false
-		body_collision.disabled = false
-		pilot_camera.reset()
-		return
 
