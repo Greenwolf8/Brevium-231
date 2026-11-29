@@ -59,6 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if !is_multiplayer_authority():
 		return
 	# Camera turning
+	if event is InputEventMouseMotion and camera.current == true:
 		rotate_object_local(Vector3.UP, -event.relative.x * 0.003)
 		camera.rotate_x(-event.relative.y * 0.003)
 		camera.rotation_degrees.x = clamp(camera.rotation_degrees.x, -70.0, 70.0)
@@ -66,7 +67,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("Interact") and in_engineer_terminal:
 		exit_engineer_terminal()
 	elif event.is_action_pressed("Interact") and in_pilot_seat:
-		exit_pilot_seat()
+		in_pilot_seat = false
+		exiting_pilot_seat = true
 	
 	elif event.is_action_pressed("Interact") and front_cast.is_colliding():
 		if front_cast.get_collider().name == "Gear Ladder Interact":
@@ -98,6 +100,10 @@ func _physics_process(delta: float) -> void:
 	if entering_pilot_seat:
 		enter_interaction(pilot_seat_pos, delta)
 		return
+	elif exiting_pilot_seat:
+		exit_pilot_seat(delta)
+		return
+	
 	if on_ship:
 		ship_movement(delta)
 		return
@@ -351,6 +357,32 @@ func enter_interaction(enter_pos, delta: float):
 	camera.global_rotation.x = move_toward(camera.global_rotation.x, enter_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - enter_pos.global_position.x) / 25.0))
 	global_rotation.y = move_toward(global_rotation.y, enter_pos.global_rotation.y, (delta * abs(global_rotation.y - enter_pos.global_position.y) / 25.0))
 	global_rotation.z = move_toward(global_rotation.z, enter_pos.global_rotation.z, (delta * abs(global_rotation.z - enter_pos.global_position.z) / 25.0))
+	
+	var direction: Vector3 = (target_pos - global_position).normalized()
+	velocity = direction * delta * (distance * move_speed + 15.0)
+	move_and_slide()
+
+func exit_interaction(exit_pos: Marker3D, delta: float):
+	var snap_distance: float = 0.01
+	var move_speed: float = 150.0
+	
+	var target_pos: Vector3 = Vector3.ZERO
+	var distance: float = 0.0
+	
+	target_pos = exit_pos.global_position
+	distance = global_position.distance_to(target_pos)
+	
+	if distance <= snap_distance:
+		match exit_pos:
+			pilot_seat_exit_pos:
+				exiting_pilot_seat = false
+				pilot_camera.clear_current()
+				camera.make_current()
+		return
+	
+	camera.global_rotation.x = move_toward(camera.global_rotation.x, exit_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - exit_pos.global_position.x) / 25.0))
+	global_rotation.y = move_toward(global_rotation.y, exit_pos.global_rotation.y, (delta * abs(global_rotation.y - exit_pos.global_position.y) / 25.0))
+	global_rotation.z = move_toward(global_rotation.z, exit_pos.global_rotation.z, (delta * abs(global_rotation.z - exit_pos.global_position.z) / 25.0))
 	
 	var direction: Vector3 = (target_pos - global_position).normalized()
 	velocity = direction * delta * (distance * move_speed + 15.0)
