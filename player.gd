@@ -36,6 +36,8 @@ var on_gear_ladder: bool = false
 var on_interior_ladder: bool = false
 var in_engineer_terminal: bool = false
 var in_pilot_seat: bool = false
+var entering_pilot_seat: bool = false
+var exiting_pilot_seat: bool = false
 
 # Positions of places to move
 @onready var engineer_terminal_pos: Marker3D =  $"/root/Main/world container/Astro Vulcan/Engineer Terminal Pos"
@@ -57,7 +59,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if !is_multiplayer_authority():
 		return
 	# Camera turning
-	if event is InputEventMouseMotion and !in_engineer_terminal and !in_pilot_seat:
 		rotate_object_local(Vector3.UP, -event.relative.x * 0.003)
 		camera.rotate_x(-event.relative.y * 0.003)
 		camera.rotation_degrees.x = clamp(camera.rotation_degrees.x, -70.0, 70.0)
@@ -78,7 +79,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			enter_engineer_terminal()
 		
 		elif front_cast.get_collider().name == "Pilot Seat Interact":
-			enter_pilot_seat()
+			entering_pilot_seat = true
 	
 	elif event.is_action_pressed("P"):
 		print("Position: ", position, "\nRotation: ", rotation_degrees)
@@ -94,6 +95,9 @@ func _physics_process(delta: float) -> void:
 		ladder_movement("Interior", delta)
 		return
 	
+	if entering_pilot_seat:
+		enter_interaction(pilot_seat_pos, delta)
+		return
 	if on_ship:
 		ship_movement(delta)
 		return
@@ -321,6 +325,36 @@ func enter_ladder(ladder: String, enter_position: String, delta: float):
 			var direction: Vector3 = (target_pos - global_position).normalized()
 			velocity = direction * move_speed * delta
 			move_and_slide()
+
+func enter_interaction(enter_pos, delta: float):
+	if body_collision.disabled == false:
+		body_collision.disabled = true
+	
+	var snap_distance: float = 0.01
+	var move_speed: float = 150.0
+	
+	var target_pos: Vector3 = Vector3.ZERO
+	var distance: float = 0.0
+	
+	target_pos = enter_pos.global_position
+	distance = global_position.distance_to(target_pos)
+	
+	if distance <= snap_distance:
+		match enter_pos:
+			pilot_seat_pos:
+				entering_pilot_seat = false
+				camera.clear_current()
+				pilot_camera.make_current()
+				in_pilot_seat = true
+		return
+	
+	camera.global_rotation.x = move_toward(camera.global_rotation.x, enter_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - enter_pos.global_position.x) / 25.0))
+	global_rotation.y = move_toward(global_rotation.y, enter_pos.global_rotation.y, (delta * abs(global_rotation.y - enter_pos.global_position.y) / 25.0))
+	global_rotation.z = move_toward(global_rotation.z, enter_pos.global_rotation.z, (delta * abs(global_rotation.z - enter_pos.global_position.z) / 25.0))
+	
+	var direction: Vector3 = (target_pos - global_position).normalized()
+	velocity = direction * delta * (distance * move_speed + 15.0)
+	move_and_slide()
 
 func exit_ladder(ladder: String, exit_position: String):
 	match ladder:
