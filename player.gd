@@ -38,6 +38,8 @@ var in_engineer_terminal: bool = false
 var in_pilot_seat: bool = false
 var entering_pilot_seat: bool = false
 var exiting_pilot_seat: bool = false
+var entering_engineer_terminal: bool = false
+var exiting_engineer_terminal: bool = false
 
 # Positions of places to move
 @onready var engineer_terminal_pos: Marker3D =  $"/root/Main/world container/Astro Vulcan/Engineer Terminal Pos"
@@ -65,9 +67,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotation_degrees.x = clamp(camera.rotation_degrees.x, -70.0, 70.0)
 	
 	elif event.is_action_pressed("Interact") and in_engineer_terminal:
-		exit_engineer_terminal()
+		in_engineer_terminal = false
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		camera.make_current()
+		exiting_engineer_terminal = true
 	elif event.is_action_pressed("Interact") and in_pilot_seat:
 		in_pilot_seat = false
+		camera.make_current()
 		exiting_pilot_seat = true
 	
 	elif event.is_action_pressed("Interact") and front_cast.is_colliding():
@@ -78,7 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			on_interior_ladder = true
 		
 		elif front_cast.get_collider().name == "Engineer Terminal Interact":
-			enter_engineer_terminal()
+			entering_engineer_terminal = true
 		
 		elif front_cast.get_collider().name == "Pilot Seat Interact":
 			entering_pilot_seat = true
@@ -101,7 +107,13 @@ func _physics_process(delta: float) -> void:
 		enter_interaction(pilot_seat_pos, delta)
 		return
 	elif exiting_pilot_seat:
-		exit_pilot_seat(delta)
+		exit_interaction(pilot_seat_exit_pos, delta)
+		return
+	elif entering_engineer_terminal:
+		enter_interaction(engineer_terminal_pos, delta)
+		return
+	elif exiting_engineer_terminal:
+		exit_interaction(engineer_terminal_exit_pos, delta)
 		return
 	
 	if on_ship:
@@ -349,9 +361,13 @@ func enter_interaction(enter_pos, delta: float):
 		match enter_pos:
 			pilot_seat_pos:
 				entering_pilot_seat = false
-				camera.clear_current()
 				pilot_camera.make_current()
 				in_pilot_seat = true
+			engineer_terminal_pos:
+				entering_engineer_terminal = false
+				engineer_camera.make_current()
+				in_engineer_terminal = true
+				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		return
 	
 	camera.global_rotation.x = move_toward(camera.global_rotation.x, enter_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - enter_pos.global_position.x) / 25.0))
@@ -376,7 +392,9 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 		match exit_pos:
 			pilot_seat_exit_pos:
 				exiting_pilot_seat = false
-				pilot_camera.clear_current()
+				camera.make_current()
+			engineer_terminal_exit_pos:
+				exiting_engineer_terminal = false
 				camera.make_current()
 		return
 	
