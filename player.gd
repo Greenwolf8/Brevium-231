@@ -93,7 +93,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		print("Position: ", position, "\nRotation: ", rotation_degrees)
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority() or in_engineer_terminal or in_pilot_seat:
+	if !is_multiplayer_authority():
+		return
+	
+	if in_pilot_seat:
+		stay_with_ship(pilot_seat_pos)
+		return
+	elif in_engineer_terminal:
+		stay_with_ship(engineer_terminal_pos)
 		return
 	
 	if on_gear_ladder:
@@ -432,3 +439,6 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 	velocity = direction * delta * (distance * move_speed + 15.0)
 	move_and_slide()
 
+func stay_with_ship(target_position: Marker3D):
+	global_position = target_position.global_position
+	global_rotation = target_position.global_rotation
