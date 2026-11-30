@@ -7,6 +7,7 @@ extends RigidBody3D
 # Aircraft controls
 var target_throttle: float = 0.0
 var throttle: float = 0.0
+var thrust_input: Vector2 = Vector2.ZERO
 
 # Engine thrust
 var eng_1_thrust: float = 0.0
@@ -22,6 +23,12 @@ var targeting_pod_engaged: bool = false
 var radio_in_use: bool = false
 var lights_on: int = 0
 var hydraulics_usage: float = 0.0
+# Thrusters
+var horizontal_thrusters_thrust: float = 2200000.0
+var vertical_thrusters_thrust: float = 2500000.0
+var vertical_thrust: Vector3 = Vector3.ZERO
+var horizontal_thrust: Vector3 = Vector3.ZERO
+var thrusters_output: Vector3 = Vector3.ZERO
 
 # Throttle Meshes
 @onready var eng_1_throttle: MeshInstance3D = $"AVRO_VULCAN/Throttle Quadrant/ENG 1 Throttle"
@@ -39,6 +46,9 @@ func _ready() -> void:
 	animation_player_ladder.seek(7, true)
 
 func _physics_process(delta: float) -> void:
+	calc_thrusters_output()
+	# Apply the thrusters' force
+	apply_central_force(thrusters_output)
 	# Clamp throttle to make sure it stays between 100% and -25%
 	target_throttle = clamp(target_throttle,-25,100.0)
 	
@@ -76,6 +86,14 @@ func _physics_process(delta: float) -> void:
 	var eng_1_pos_offset = %eng_1_exit.global_position - global_position
 	var eng_2_pos_offset = %eng_2_exit.global_position - global_position
 	var eng_3_pos_offset = %eng_3_exit.global_position - global_position
+func calc_thrusters_output():
+	vertical_thrust = global_basis.y * thrust_input.y * vertical_thrusters_thrust
+	horizontal_thrust = global_basis.x * thrust_input.x * horizontal_thrusters_thrust
+	
+	var thrust_output: Vector3 = vertical_thrust + horizontal_thrust
+	
+	thrusters_output = thrust_output
+
 	
 	apply_force(eng_1_global_force, eng_1_pos_offset)
 	apply_force(eng_2_global_force, eng_2_pos_offset)

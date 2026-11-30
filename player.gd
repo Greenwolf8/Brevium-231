@@ -146,6 +146,12 @@ func _process(delta: float) -> void:
 				ship.target_throttle += 40 * delta
 			elif Input.is_action_pressed("throttle_down"):
 				ship.target_throttle -= 40 * delta
+		
+		var thruster_input: Vector2 = Input.get_vector("thrust_left", "thrust_right", "thrust_down", "thrust_up")
+		ship.thrust_input = thruster_input
+	
+	var thruster_input: Vector2 = Input.get_vector("thrust_left", "thrust_right", "thrust_down", "thrust_up")
+	ship.thrust_input = thruster_input
 
 func ship_movement(delta: float):
 	# Sprint 
