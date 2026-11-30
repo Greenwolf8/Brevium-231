@@ -1,4 +1,4 @@
-[gd_scene load_steps=86 format=4 uid="uid://cw5tbla37typy"]
+[gd_scene format=4 uid="uid://cw5tbla37typy"]
 
 [ext_resource type="PackedScene" uid="uid://c0ddv37isxdrk" path="res://astro_vulcan_mesh.tscn" id="1_30her"]
 [ext_resource type="Script" uid="uid://mstiibqn70fk" path="res://astro_vulcan.gd" id="1_vu8vp"]
@@ -297,12 +297,6 @@ size = Vector3(0.13208008, 2.6401367, 16.394958)
 [sub_resource type="BoxShape3D" id="BoxShape3D_vu8vp"]
 size = Vector3(5.348114, 0.61206055, 11.298004)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ka41p"]
-size = Vector3(1.3014832, 0.6077881, 6.885605)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mqub3"]
-size = Vector3(1.3034668, 0.8027344, 3.3601074)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_3rtg3"]
 size = Vector3(1.9238281, 3.1140137, 5.3952637)
 
@@ -393,14 +387,15 @@ _data = {
 }
 point_count = 5
 
-[node name="Astro Vulcan" type="RigidBody3D" groups=["player_ship"]]
+[node name="Astro Vulcan" type="RigidBody3D" unique_id=1282070442 groups=["player_ship"]]
 collision_layer = 2
 collision_mask = 2
 mass = 700000.0
+gravity_scale = 0.0
 center_of_mass_mode = 1
 script = ExtResource("1_vu8vp")
 
-[node name="AVRO_VULCAN" parent="." instance=ExtResource("1_30her")]
+[node name="AVRO_VULCAN" parent="." unique_id=1570908664 instance=ExtResource("1_30her")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.951, -55.28)
 
 [node name="APU 1 Control Rods Indicator" parent="AVRO_VULCAN/APU Panel" index="0"]
@@ -454,177 +449,167 @@ transform = Transform3D(0.98628557, -0.16504759, 0, 0.16504759, 0.98628557, 0, 0
 [node name="ENG IGN Switch" parent="AVRO_VULCAN/Throttle Quadrant" index="12"]
 transform = Transform3D(0.9862856, -0.16504757, 0, 0.1650476, 0.98628545, 0, 0, 0, 0.99999994, 0.08255166, -0.015884161, -0.0010164678)
 
-[node name="Gear Ladder Interact" type="StaticBody3D" parent="."]
+[node name="Gear Ladder Interact" type="StaticBody3D" parent="." unique_id=635700687]
 collision_layer = 4
 collision_mask = 0
 
-[node name="gear_ladder_interact" type="CollisionShape3D" parent="Gear Ladder Interact"]
+[node name="gear_ladder_interact" type="CollisionShape3D" parent="Gear Ladder Interact" unique_id=1328783663]
 transform = Transform3D(-3.9680216e-08, -1.8334836e-08, -1, -0.41945216, 0.9077776, 0, 0.9077776, 0.41945216, -4.371139e-08, -0.011428831, -3.221608, -33.908493)
 shape = SubResource("BoxShape3D_aa1ae")
 
-[node name="gear_bay_interact" type="CollisionShape3D" parent="Gear Ladder Interact"]
+[node name="gear_bay_interact" type="CollisionShape3D" parent="Gear Ladder Interact" unique_id=1612895245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024780273, 0.25108337, -32.704525)
 shape = SubResource("BoxShape3D_x0x4c")
 
-[node name="Interior Ladder Interact" type="StaticBody3D" parent="."]
+[node name="Interior Ladder Interact" type="StaticBody3D" parent="." unique_id=1682415299]
 collision_layer = 4
 collision_mask = 0
 
-[node name="interior_ladder_interact" type="CollisionShape3D" parent="Interior Ladder Interact"]
+[node name="interior_ladder_interact" type="CollisionShape3D" parent="Interior Ladder Interact" unique_id=1693222654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9258583, 0.94200325, -32.614983)
 shape = SubResource("BoxShape3D_2j7jb")
 
-[node name="interior_ladder_box" type="CollisionShape3D" parent="Interior Ladder Interact"]
+[node name="interior_ladder_box" type="CollisionShape3D" parent="Interior Ladder Interact" unique_id=237983805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8947108, 2.8511963, -32.192238)
 shape = SubResource("BoxShape3D_xlu6k")
 
-[node name="Engineer Terminal Interact" type="StaticBody3D" parent="."]
+[node name="Engineer Terminal Interact" type="StaticBody3D" parent="." unique_id=758233650]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Engineer Terminal" type="CollisionShape3D" parent="Engineer Terminal Interact"]
+[node name="Engineer Terminal" type="CollisionShape3D" parent="Engineer Terminal Interact" unique_id=997577119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7224891, 3.7740536, -25.109226)
 shape = SubResource("BoxShape3D_tyaxh")
 
-[node name="Pilot Seat Interact" type="StaticBody3D" parent="."]
+[node name="Pilot Seat Interact" type="StaticBody3D" parent="." unique_id=1967505320]
 collision_layer = 4
 collision_mask = 0
 
-[node name="Pilot Seat" type="CollisionShape3D" parent="Pilot Seat Interact"]
+[node name="Pilot Seat" type="CollisionShape3D" parent="Pilot Seat Interact" unique_id=1384640081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7411957, 3.3452816, -35.657684)
 shape = SubResource("BoxShape3D_vwebn")
 
-[node name="Interior collisions" type="StaticBody3D" parent="."]
+[node name="Interior collisions" type="StaticBody3D" parent="." unique_id=1708410588]
 collision_layer = 2
 collision_mask = 2
 
-[node name="bottom_floor" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_floor" type="CollisionShape3D" parent="Interior collisions" unique_id=1059326215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025741577, -0.99661756, -28.99176)
 shape = SubResource("BoxShape3D_30her")
 
-[node name="bb_walkway" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bb_walkway" type="CollisionShape3D" parent="Interior collisions" unique_id=152975572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01210022, -0.97470593, -16.957771)
 shape = SubResource("BoxShape3D_faf6g")
 
-[node name="bb_wall_b" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bb_wall_b" type="CollisionShape3D" parent="Interior collisions" unique_id=1663707008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006057501, -0.14416671, -8.867687)
 shape = SubResource("BoxShape3D_urtcj")
 
-[node name="bb_wall_r" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bb_wall_r" type="CollisionShape3D" parent="Interior collisions" unique_id=1706017436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0611913, 0.29489243, -16.96054)
 shape = SubResource("BoxShape3D_urebn")
 
-[node name="bb_wall_l" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bb_wall_l" type="CollisionShape3D" parent="Interior collisions" unique_id=829783018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0354698, 0.29489243, -16.96054)
 shape = SubResource("BoxShape3D_urebn")
 
-[node name="top_floor_r" type="CollisionShape3D" parent="Interior collisions"]
+[node name="top_floor_r" type="CollisionShape3D" parent="Interior collisions" unique_id=1230551311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011016846, 2.490482, -30.476913)
 shape = SubResource("BoxShape3D_vu8vp")
 
-[node name="top_floor_b" type="CollisionShape3D" parent="Interior collisions"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0203872, 2.4931066, -28.282188)
-visible = false
-shape = SubResource("BoxShape3D_ka41p")
-
-[node name="top_floor_f" type="CollisionShape3D" parent="Interior collisions"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.020265, 2.3944738, -34.39987)
-visible = false
-shape = SubResource("BoxShape3D_mqub3")
-
-[node name="r_gun_ammo" type="CollisionShape3D" parent="Interior collisions"]
+[node name="r_gun_ammo" type="CollisionShape3D" parent="Interior collisions" unique_id=1270258977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0791016, 0.63708496, -27.910488)
 shape = SubResource("BoxShape3D_3rtg3")
 
-[node name="l_missiles_wall" type="CollisionShape3D" parent="Interior collisions"]
+[node name="l_missiles_wall" type="CollisionShape3D" parent="Interior collisions" unique_id=238764884]
 transform = Transform3D(0.97370636, 0, -0.22780713, 0, 1, 0, 0.22780713, 0, 0.97370636, -5.1139183, 0.63786316, -29.017387)
 shape = SubResource("BoxShape3D_mtfeg")
 
-[node name="r_gun_wall" type="CollisionShape3D" parent="Interior collisions"]
+[node name="r_gun_wall" type="CollisionShape3D" parent="Interior collisions" unique_id=1766928344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.256073, 0.6234131, -31.685114)
 shape = SubResource("BoxShape3D_eg1o6")
 
-[node name="bottom_wall_fr" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_fr" type="CollisionShape3D" parent="Interior collisions" unique_id=1293670809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8449306, 0.6374054, -32.799187)
 shape = SubResource("BoxShape3D_7x5dx")
 
-[node name="bottom_wall_fl" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_fl" type="CollisionShape3D" parent="Interior collisions" unique_id=384306580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9033842, 0.6374054, -32.799187)
 shape = SubResource("BoxShape3D_7x5dx")
 
-[node name="bottom_wall_ft" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_ft" type="CollisionShape3D" parent="Interior collisions" unique_id=83528736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030848026, 1.8146398, -32.796623)
 shape = SubResource("BoxShape3D_707dg")
 
-[node name="bottom_wall_br" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_br" type="CollisionShape3D" parent="Interior collisions" unique_id=1725521369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02001, 0.6468048, -25.216824)
 shape = SubResource("BoxShape3D_yr5mi")
 
-[node name="bottom_wall_bl" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_bl" type="CollisionShape3D" parent="Interior collisions" unique_id=644922531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0191984, 0.64042664, -25.214169)
 shape = SubResource("BoxShape3D_iv01s")
 
-[node name="bottom_wall_bt" type="CollisionShape3D" parent="Interior collisions"]
+[node name="bottom_wall_bt" type="CollisionShape3D" parent="Interior collisions" unique_id=1465430362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0021948814, 1.8864172, -25.215786)
 shape = SubResource("BoxShape3D_kjloy")
 
-[node name="interior_ladder" type="CollisionShape3D" parent="Interior collisions"]
+[node name="interior_ladder" type="CollisionShape3D" parent="Interior collisions" unique_id=2066691693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9129798, 0.9601364, -32.710686)
 shape = SubResource("BoxShape3D_4a6mu")
 
-[node name="gear_ladder" type="CollisionShape3D" parent="Interior collisions"]
+[node name="gear_ladder" type="CollisionShape3D" parent="Interior collisions" unique_id=74837904]
 transform = Transform3D(-3.9680216e-08, -1.8334836e-08, -1, -0.41945216, 0.9077776, 0, 0.9077776, 0.41945216, -4.371139e-08, -0.0015258787, -3.2399528, -33.86879)
 shape = SubResource("BoxShape3D_05qsg")
 
-[node name="window_r" type="CollisionShape3D" parent="Interior collisions"]
+[node name="window_r" type="CollisionShape3D" parent="Interior collisions" unique_id=1008326332]
 transform = Transform3D(0.6977056, -0.7036929, 0.1342506, 0.7093712, 0.7047937, 0.007642633, -0.09999704, 0.089901164, 0.99091786, 1.6008906, 4.8075204, -31.852556)
 shape = SubResource("BoxShape3D_su8ip")
 
-[node name="top_wall_r" type="CollisionShape3D" parent="Interior collisions"]
+[node name="top_wall_r" type="CollisionShape3D" parent="Interior collisions" unique_id=352289960]
 transform = Transform3D(0.544639, -0.83867043, 0, 0.83815974, 0.5443071, -0.03489949, 0.029269181, 0.019007623, 0.9993907, 1.4184134, 4.964873, -25.31666)
 shape = SubResource("BoxShape3D_yyrul")
 
-[node name="top_wall_l" type="CollisionShape3D" parent="Interior collisions"]
+[node name="top_wall_l" type="CollisionShape3D" parent="Interior collisions" unique_id=1264229760]
 transform = Transform3D(0.544639, 0.83867043, 0, -0.83815974, 0.5443071, -0.03489949, -0.029269181, 0.019007623, 0.9993907, -1.4450946, 4.964873, -25.31666)
 shape = SubResource("BoxShape3D_yyrul")
 
-[node name="window_fr" type="CollisionShape3D" parent="Interior collisions"]
+[node name="window_fr" type="CollisionShape3D" parent="Interior collisions" unique_id=1016907909]
 transform = Transform3D(0.5065236, -0.6036513, 0.61566144, 0.76604444, 0.64278764, 0, -0.39573961, 0.47162408, 0.78801066, 0.271418, 4.8075204, -35.295372)
 shape = SubResource("BoxShape3D_d2j4a")
 
-[node name="window_fl" type="CollisionShape3D" parent="Interior collisions"]
+[node name="window_fl" type="CollisionShape3D" parent="Interior collisions" unique_id=269866280]
 transform = Transform3D(-0.5065236, 0.6036513, 0.6156614, 0.76604444, 0.64278764, 0, -0.39573956, 0.47162402, -0.78801066, -0.194466, 4.8075204, -35.398865)
 shape = SubResource("BoxShape3D_d2j4a")
 
-[node name="window_l" type="CollisionShape3D" parent="Interior collisions"]
+[node name="window_l" type="CollisionShape3D" parent="Interior collisions" unique_id=780787992]
 transform = Transform3D(-0.69894433, 0.7025135, 0.13398282, 0.7095534, 0.704617, 0.006981259, -0.089502156, 0.09994749, -0.9909589, -1.5570819, 4.8075204, -31.852556)
 shape = SubResource("BoxShape3D_su8ip")
 
-[node name="Seats" type="CollisionShape3D" parent="Interior collisions"]
+[node name="Seats" type="CollisionShape3D" parent="Interior collisions" unique_id=787204081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008834839, 3.3149471, -35.91086)
 shape = SubResource("BoxShape3D_sj507")
 
-[node name="engineer_terminal" type="CollisionShape3D" parent="Interior collisions"]
+[node name="engineer_terminal" type="CollisionShape3D" parent="Interior collisions" unique_id=557378132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7224891, 3.7740536, -25.109226)
 shape = SubResource("BoxShape3D_tyaxh")
 
-[node name="top_wall_b" type="CollisionShape3D" parent="Interior collisions"]
+[node name="top_wall_b" type="CollisionShape3D" parent="Interior collisions" unique_id=2008367608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009138346, 4.3205013, -24.765276)
 shape = SubResource("BoxShape3D_jhe8g")
 
-[node name="gear_f" type="CollisionShape3D" parent="."]
+[node name="gear_f" type="CollisionShape3D" parent="." unique_id=1320778658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034554005, -5.432826, -39.61861)
 shape = SubResource("BoxShape3D_i6doi")
 
-[node name="gear_r" type="CollisionShape3D" parent="."]
+[node name="gear_r" type="CollisionShape3D" parent="." unique_id=1214761317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.032465, -5.2462597, 6.247955)
 shape = SubResource("BoxShape3D_5rlg0")
 
-[node name="gear_l" type="CollisionShape3D" parent="."]
+[node name="gear_l" type="CollisionShape3D" parent="." unique_id=658445000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.950487, -5.24755, 6.236058)
 shape = SubResource("BoxShape3D_n7j08")
 
-[node name="APU 1 Systems" type="Node" parent="." node_paths=PackedStringArray("apu_turbinestall_label", "apu_meltdown_label", "apu_warn_light", "apu_controlrods", "apu_tempgaugeneedle", "apu_turbinerpmneedle")]
+[node name="APU 1 Systems" type="Node" parent="." unique_id=2129461827 node_paths=PackedStringArray("apu_turbinestall_label", "apu_meltdown_label", "apu_warn_light", "apu_controlrods", "apu_tempgaugeneedle", "apu_turbinerpmneedle")]
 unique_name_in_owner = true
 script = ExtResource("4_i6doi")
 apu_turbinestall_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 TURBINE STALL Label")
@@ -634,7 +619,7 @@ apu_controlrods = NodePath("../AVRO_VULCAN/APU Panel/APU 1 Control Rods Indicato
 apu_tempgaugeneedle = NodePath("../AVRO_VULCAN/APU Panel/APU 1 TEMP Gauge Hand")
 apu_turbinerpmneedle = NodePath("../AVRO_VULCAN/APU Panel/APU 1 RPM Gauge Hand")
 
-[node name="APU 2 Systems" type="Node" parent="." node_paths=PackedStringArray("apu_turbinestall_label", "apu_meltdown_label", "apu_warn_light", "apu_controlrods", "apu_tempgaugeneedle", "apu_turbinerpmneedle")]
+[node name="APU 2 Systems" type="Node" parent="." unique_id=491048436 node_paths=PackedStringArray("apu_turbinestall_label", "apu_meltdown_label", "apu_warn_light", "apu_controlrods", "apu_tempgaugeneedle", "apu_turbinerpmneedle")]
 unique_name_in_owner = true
 script = ExtResource("5_5rlg0")
 apu_turbinestall_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 TURBINE STALL Label")
@@ -644,98 +629,98 @@ apu_controlrods = NodePath("../AVRO_VULCAN/APU Panel/APU 2 Control Rods Indicato
 apu_tempgaugeneedle = NodePath("../AVRO_VULCAN/APU Panel/APU 2 TEMP Gauge Hand")
 apu_turbinerpmneedle = NodePath("../AVRO_VULCAN/APU Panel/APU 2 RPM Gauge Hand")
 
-[node name="Fuel Systems" type="Node" parent="."]
+[node name="Fuel Systems" type="Node" parent="." unique_id=1013401072]
 unique_name_in_owner = true
 script = ExtResource("3_mqub3")
 
-[node name="Electrical Systems" type="Node" parent="."]
+[node name="Electrical Systems" type="Node" parent="." unique_id=1581683915]
 unique_name_in_owner = true
 script = ExtResource("3_ka41p")
 
-[node name="Engines Systems" type="Node" parent="."]
+[node name="Engines Systems" type="Node" parent="." unique_id=694759602]
 unique_name_in_owner = true
 script = ExtResource("5_3rtg3")
 
-[node name="eng_1_exit" type="Marker3D" parent="."]
+[node name="eng_1_exit" type="Marker3D" parent="." unique_id=1714917458]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.176491, 0.060631752, 17.960464)
 
-[node name="eng_2_exit" type="Marker3D" parent="."]
+[node name="eng_2_exit" type="Marker3D" parent="." unique_id=1233152012]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1872196, 0.060631752, 17.960464)
 
-[node name="eng_3_exit" type="Marker3D" parent="."]
+[node name="eng_3_exit" type="Marker3D" parent="." unique_id=1714755998]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0, 16.586657)
 
-[node name="Engineer Camera" type="Camera3D" parent="."]
+[node name="Engineer Camera" type="Camera3D" parent="." unique_id=2017853934]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.77, 4.16, -25.72)
 near = 0.001
 far = 200.0
 script = ExtResource("6_eg1o6")
 
-[node name="Pilot Camera" type="Camera3D" parent="."]
+[node name="Pilot Camera" type="Camera3D" parent="." unique_id=1178214412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7747402, 3.7234426, -35.573402)
 current = true
 script = ExtResource("9_2j7jb")
 
-[node name="Pilot Cast" type="RayCast3D" parent="Pilot Camera"]
+[node name="Pilot Cast" type="RayCast3D" parent="Pilot Camera" unique_id=398971643]
 target_position = Vector3(0, 0, -1)
 collision_mask = 8
 collide_with_areas = true
 
-[node name="BAT 1 Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="BAT 1 Switch" type="Area3D" parent="." unique_id=1614238539 node_paths=PackedStringArray("on_label")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("8_kjloy")
 on_label = NodePath("../AVRO_VULCAN/ELEC Panel/BAT 1 ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="BAT 1 Switch"]
+[node name="Switch" type="CollisionShape3D" parent="BAT 1 Switch" unique_id=969381801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3367903, 3.7839258, -24.882786)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="ESS BAT Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="ESS BAT Switch" type="Area3D" parent="." unique_id=1661646982 node_paths=PackedStringArray("on_label")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("9_yr5mi")
 on_label = NodePath("../AVRO_VULCAN/ELEC Panel/ESS BAT ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="ESS BAT Switch"]
+[node name="Switch" type="CollisionShape3D" parent="ESS BAT Switch" unique_id=1772473012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.311841, 3.783971, -24.882698)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="BAT 2 Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="BAT 2 Switch" type="Area3D" parent="." unique_id=840003746 node_paths=PackedStringArray("on_label")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("10_iv01s")
 on_label = NodePath("../AVRO_VULCAN/ELEC Panel/BAT 2 ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="BAT 2 Switch"]
+[node name="Switch" type="CollisionShape3D" parent="BAT 2 Switch" unique_id=1181590895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2818842, 3.7841036, -24.882948)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU BAT Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="APU BAT Switch" type="Area3D" parent="." unique_id=1849013495 node_paths=PackedStringArray("on_label")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("11_kjloy")
 on_label = NodePath("../AVRO_VULCAN/ELEC Panel/APU BAT ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU BAT Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU BAT Switch" unique_id=1091966106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.256443, 3.7840872, -24.88306)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 1 MASTER Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="APU 1 MASTER Switch" type="Area3D" parent="." unique_id=1782699827 node_paths=PackedStringArray("on_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("13_urtcj")
 on_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 MASTER ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 1 MASTER Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 1 MASTER Switch" unique_id=130459666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0294833, 3.7888372, -24.881088)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 1 START Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label", "avail_label")]
+[node name="APU 1 START Switch" type="Area3D" parent="." unique_id=1787577140 node_paths=PackedStringArray("on_label", "avail_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -743,11 +728,11 @@ script = ExtResource("14_05qsg")
 on_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 START ON Label")
 avail_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 START AVAIL Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 1 START Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 1 START Switch" unique_id=820106046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0294833, 3.7612846, -24.890902)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 1 WTR PUMP Switch" type="Area3D" parent="." node_paths=PackedStringArray("auto_label", "off_label")]
+[node name="APU 1 WTR PUMP Switch" type="Area3D" parent="." unique_id=424278830 node_paths=PackedStringArray("auto_label", "off_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -755,11 +740,11 @@ script = ExtResource("14_urebn")
 auto_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 WTR PUMP AUTO Label")
 off_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 WTR PUMP OFF Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 1 WTR PUMP Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 1 WTR PUMP Switch" unique_id=774025167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0294833, 3.7347498, -24.901392)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 1 CTRL RODS Switch" type="Area3D" parent="." node_paths=PackedStringArray("auto_label", "off_label")]
+[node name="APU 1 CTRL RODS Switch" type="Area3D" parent="." unique_id=1806501302 node_paths=PackedStringArray("auto_label", "off_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -767,32 +752,32 @@ script = ExtResource("11_iv01s")
 auto_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 CTRL RODS AUTO Label")
 off_label = NodePath("../AVRO_VULCAN/APU Panel/APU 1 CTRL RODS OFF Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 1 CTRL RODS Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 1 CTRL RODS Switch" unique_id=1103260655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.005824, 3.7347498, -24.901392)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 1 Emergency Stop" type="Area3D" parent="."]
+[node name="APU 1 Emergency Stop" type="Area3D" parent="." unique_id=1919589222]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("17_i6doi")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 1 Emergency Stop"]
+[node name="Switch" type="CollisionShape3D" parent="APU 1 Emergency Stop" unique_id=1851572086]
 transform = Transform3D(1, 0, 0, 0, 0.348572, 0.937282, 0, -0.937282, 0.348572, 1.9711214, 3.7399192, -24.899612)
 shape = SubResource("CylinderShape3D_05qsg")
 
-[node name="APU 2 MASTER Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label")]
+[node name="APU 2 MASTER Switch" type="Area3D" parent="." unique_id=988975741 node_paths=PackedStringArray("on_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("19_4a6mu")
 on_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 MASTER ON Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 2 MASTER Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 2 MASTER Switch" unique_id=1063320448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7896192, 3.7888372, -24.881088)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 2 START Switch" type="Area3D" parent="." node_paths=PackedStringArray("on_label", "avail_label")]
+[node name="APU 2 START Switch" type="Area3D" parent="." unique_id=745967880 node_paths=PackedStringArray("on_label", "avail_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -800,11 +785,11 @@ script = ExtResource("20_su8ip")
 on_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 START ON Label")
 avail_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 START AVAIL Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 2 START Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 2 START Switch" unique_id=155737291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7896192, 3.7612846, -24.890902)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 2 WTR PUMP Switch" type="Area3D" parent="." node_paths=PackedStringArray("auto_label", "off_label")]
+[node name="APU 2 WTR PUMP Switch" type="Area3D" parent="." unique_id=467459633 node_paths=PackedStringArray("auto_label", "off_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -812,11 +797,11 @@ script = ExtResource("21_n7j08")
 auto_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 WTR PUMP AUTO Label")
 off_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 WTR PUMP OFF Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 2 WTR PUMP Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 2 WTR PUMP Switch" unique_id=1783570662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8129461, 3.7347498, -24.901392)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 2 CTRL RODS Switch" type="Area3D" parent="." node_paths=PackedStringArray("auto_label", "off_label")]
+[node name="APU 2 CTRL RODS Switch" type="Area3D" parent="." unique_id=921949874 node_paths=PackedStringArray("auto_label", "off_label")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -824,117 +809,117 @@ script = ExtResource("22_x0x4c")
 auto_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 CTRL RODS AUTO Label")
 off_label = NodePath("../AVRO_VULCAN/APU Panel/APU 2 CTRL RODS OFF Label")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 2 CTRL RODS Switch"]
+[node name="Switch" type="CollisionShape3D" parent="APU 2 CTRL RODS Switch" unique_id=403097206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7895707, 3.7347498, -24.901392)
 shape = SubResource("BoxShape3D_nes6b")
 
-[node name="APU 2 Emergency Stop" type="Area3D" parent="."]
+[node name="APU 2 Emergency Stop" type="Area3D" parent="." unique_id=1540962979]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("23_aa1ae")
 
-[node name="Switch" type="CollisionShape3D" parent="APU 2 Emergency Stop"]
+[node name="Switch" type="CollisionShape3D" parent="APU 2 Emergency Stop" unique_id=1735968069]
 transform = Transform3D(1, 0, 0, 0, 0.348572, 0.937282, 0, -0.937282, 0.348572, 1.8483288, 3.7399192, -24.899612)
 shape = SubResource("CylinderShape3D_05qsg")
 
-[node name="FUEL,ELEC" type="Area3D" parent="."]
+[node name="FUEL,ELEC" type="Area3D" parent="." unique_id=724644942]
 collision_layer = 32768
 collision_mask = 0
 
-[node name="Area" type="CollisionShape3D" parent="FUEL,ELEC"]
+[node name="Area" type="CollisionShape3D" parent="FUEL,ELEC" unique_id=1352499407]
 transform = Transform3D(1, 0, 0, 0, 0.93728197, -0.34857205, 0, 0.34857205, 0.93728197, 2.0644362, 3.8211286, -24.8752)
 shape = SubResource("BoxShape3D_1jl21")
 
-[node name="ENG 2 Master" type="Area3D" parent="."]
+[node name="ENG 2 Master" type="Area3D" parent="." unique_id=814774207]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("25_sj507")
 
-[node name="Switch" type="CollisionShape3D" parent="ENG 2 Master"]
+[node name="Switch" type="CollisionShape3D" parent="ENG 2 Master" unique_id=992832855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2673416, 3.302172, -36.042637)
 shape = SubResource("BoxShape3D_sufbk")
 
-[node name="ENG 1 Master" type="Area3D" parent="."]
+[node name="ENG 1 Master" type="Area3D" parent="." unique_id=1077666904]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("26_tyaxh")
 
-[node name="Switch" type="CollisionShape3D" parent="ENG 1 Master"]
+[node name="Switch" type="CollisionShape3D" parent="ENG 1 Master" unique_id=1461618614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1817185, 3.302172, -36.042637)
 shape = SubResource("BoxShape3D_sufbk")
 
-[node name="ENG 3 Master" type="Area3D" parent="."]
+[node name="ENG 3 Master" type="Area3D" parent="." unique_id=697999305]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("27_yyrul")
 
-[node name="Switch" type="CollisionShape3D" parent="ENG 3 Master"]
+[node name="Switch" type="CollisionShape3D" parent="ENG 3 Master" unique_id=560973698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22356871, 3.3179133, -36.053844)
 shape = SubResource("BoxShape3D_sufbk")
 
-[node name="ENG IGN" type="Area3D" parent="."]
+[node name="ENG IGN" type="Area3D" parent="." unique_id=5606859]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("28_tyaxh")
 
-[node name="Switch" type="CollisionShape3D" parent="ENG IGN"]
+[node name="Switch" type="CollisionShape3D" parent="ENG IGN" unique_id=758914215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22483456, 3.2913682, -36.036617)
 shape = SubResource("BoxShape3D_sufbk")
 
-[node name="apu1_warn_light" type="OmniLight3D" parent="."]
+[node name="apu1_warn_light" type="OmniLight3D" parent="." unique_id=1287246375]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.971019, 3.740458, -24.900883)
 light_color = Color(1, 0, 0, 1)
 light_energy = 0.0
 
-[node name="apu2_warn_light" type="OmniLight3D" parent="."]
+[node name="apu2_warn_light" type="OmniLight3D" parent="." unique_id=793842350]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.848, 3.74, -24.901184)
 light_color = Color(1, 0, 0, 1)
 light_energy = 0.0
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2128528498]
 replication_config = SubResource("SceneReplicationConfig_tyaxh")
 
-[node name="Gear Ladder Path" type="Path3D" parent="."]
+[node name="Gear Ladder Path" type="Path3D" parent="." unique_id=1255769739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.365186, -35.64769)
 curve = SubResource("Curve3D_yyrul")
 
-[node name="Gear Path Follow" type="PathFollow3D" parent="Gear Ladder Path"]
+[node name="Gear Path Follow" type="PathFollow3D" parent="Gear Ladder Path" unique_id=1726817942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049460612, 0.024035648)
 progress = 0.060524587
 rotation_mode = 0
 loop = false
 
-[node name="Player Remote Transform" type="RemoteTransform3D" parent="Gear Ladder Path/Gear Path Follow"]
+[node name="Player Remote Transform" type="RemoteTransform3D" parent="Gear Ladder Path/Gear Path Follow" unique_id=941656445]
 update_rotation = false
 update_scale = false
 
-[node name="Interior Ladder Path" type="Path3D" parent="."]
+[node name="Interior Ladder Path" type="Path3D" parent="." unique_id=1798858095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9084443, -0.8774284, -32.149734)
 curve = SubResource("Curve3D_tyaxh")
 
-[node name="Interior Path Follow" type="PathFollow3D" parent="Interior Ladder Path"]
+[node name="Interior Path Follow" type="PathFollow3D" parent="Interior Ladder Path" unique_id=1165409874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.079663135, 3.4048927, 0)
 progress = 3.288352
 rotation_mode = 0
 loop = false
 
-[node name="Player Remote Transform" type="RemoteTransform3D" parent="Interior Ladder Path/Interior Path Follow"]
+[node name="Player Remote Transform" type="RemoteTransform3D" parent="Interior Ladder Path/Interior Path Follow" unique_id=639059357]
 update_rotation = false
 update_scale = false
 
-[node name="Pilot Seat Exit Pos" type="Marker3D" parent="."]
+[node name="Pilot Seat Exit Pos" type="Marker3D" parent="." unique_id=1121219360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.771, 2.825, -34.083)
 
-[node name="Pilot Seat Pos" type="Marker3D" parent="."]
+[node name="Pilot Seat Pos" type="Marker3D" parent="." unique_id=608574500]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.771, 2.124, -35.223)
 
-[node name="Engineer Terminal Pos" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.76, 2.6, -26.1)
+[node name="Engineer Terminal Pos" type="Marker3D" parent="." unique_id=98759246]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.76, 2.6, -26.1)
 
-[node name="Engineer Terminal Exit Pos" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.816, -26.49)
+[node name="Engineer Terminal Exit Pos" type="Marker3D" parent="." unique_id=257673166]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.75, 2.816, -26.49)
 
 [editable path="AVRO_VULCAN"]

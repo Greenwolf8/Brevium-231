@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://c0ddv37isxdrk"]
+[gd_scene format=3 uid="uid://c0ddv37isxdrk"]
 
 [ext_resource type="PackedScene" uid="uid://4b26odk7yy20" path="res://AVRO.VULCAN.glb" id="1_wyqec"]
 [ext_resource type="Material" uid="uid://bu5jukk52fwr6" path="res://Switch Materials/Green.tres" id="2_pygwi"]
-[ext_resource type="Animation" uid="uid://bwv4uuph1bhqd" path="res://addons/Ladder Deploy 1.res" id="2_vm1si"]
+[ext_resource type="Animation" uid="uid://bwv4uuph1bhqd" path="res://Ladder Deploy 1.res" id="2_vm1si"]
 [ext_resource type="Material" uid="uid://c1ruib5pd5l2i" path="res://Switch Materials/button_off.tres" id="3_vhrev"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhrev"]
@@ -13,7 +13,7 @@ _data = {
 &"Ladder Deploy": ExtResource("2_vm1si")
 }
 
-[node name="AVRO_VULCAN" instance=ExtResource("1_wyqec")]
+[node name="AVRO_VULCAN" unique_id=1619073447 instance=ExtResource("1_wyqec")]
 
 [node name="Docking Port Door L" parent="." index="10"]
 transform = Transform3D(1, -8.742278e-08, 0, 6.935715e-08, 0.7933533, 0.6087615, 5.321962e-08, 0.6087615, -0.7933533, 26.63875, 7.967577, 0.34620506)
@@ -52,7 +52,5 @@ transform = Transform3D(1, 0, 0, 0, 0.8964864, 0.44307122, 0, -0.44307122, 0.896
 [node name="Walkway Lines" parent="." index="127"]
 surface_material_override/0 = SubResource("StandardMaterial3D_vhrev")
 
-[node name="AnimationPlayer_ladder" type="AnimationPlayer" parent="." index="174"]
-libraries = {
-&"ladder": SubResource("AnimationLibrary_pygwi")
-}
+[node name="AnimationPlayer_ladder" type="AnimationPlayer" parent="." index="174" unique_id=1181976787]
+libraries/ladder = SubResource("AnimationLibrary_pygwi")

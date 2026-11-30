@@ -9,10 +9,16 @@ var target_throttle: float = 0.0
 var throttle: float = 0.0
 var thrust_input: Vector2 = Vector2.ZERO
 
-# Engine thrust
+# Main engines
 var eng_1_thrust: float = 0.0
 var eng_2_thrust: float = 0.0
 var eng_3_thrust: float = 0.0
+var eng_1_global_force: Vector3 = Vector3.ZERO
+var eng_2_global_force: Vector3 = Vector3.ZERO
+var eng_3_global_force: Vector3 = Vector3.ZERO
+var eng_1_pos_offset: Vector3 = Vector3.ZERO
+var eng_2_pos_offset: Vector3 = Vector3.ZERO
+var eng_3_pos_offset: Vector3 = Vector3.ZERO
 
 # Systems powered on
 var radar_engaged: bool = false
@@ -46,9 +52,21 @@ func _ready() -> void:
 	animation_player_ladder.seek(7, true)
 
 func _physics_process(delta: float) -> void:
+	calc_engines_output()
+	
 	calc_thrusters_output()
 	# Apply the thrusters' force
 	apply_central_force(thrusters_output)
+	
+	# Apply the engines' force
+	apply_force(eng_1_global_force, eng_1_pos_offset)
+	apply_force(eng_2_global_force, eng_2_pos_offset)
+	apply_force(eng_3_global_force, eng_3_pos_offset)
+
+func _process(delta: float) -> void:
+	calc_throttle_pos()
+
+func calc_throttle_pos():
 	# Clamp throttle to make sure it stays between 100% and -25%
 	target_throttle = clamp(target_throttle,-25,100.0)
 	
@@ -76,16 +94,18 @@ func _physics_process(delta: float) -> void:
 		eng_1_throttle.rotation.z = deg_to_rad(9.5)
 		eng_2_throttle.rotation.z = deg_to_rad(9.5)
 		eng_3_throttle.rotation.z = deg_to_rad(9.5)
-	
-	# Get the local force on each engine
-	var eng_1_global_force = -global_transform.basis.z * eng_1_thrust
-	var eng_2_global_force = -global_transform.basis.z * eng_2_thrust
-	var eng_3_global_force = -global_transform.basis.z * eng_3_thrust
+
+func calc_engines_output():
+		# Get the local force on each engine
+	eng_1_global_force = -global_transform.basis.z * eng_1_thrust
+	eng_2_global_force = -global_transform.basis.z * eng_2_thrust
+	eng_3_global_force = -global_transform.basis.z * eng_3_thrust
 	
 	# Get the position difference between engine exits and ship centre
-	var eng_1_pos_offset = %eng_1_exit.global_position - global_position
-	var eng_2_pos_offset = %eng_2_exit.global_position - global_position
-	var eng_3_pos_offset = %eng_3_exit.global_position - global_position
+	eng_1_pos_offset = %eng_1_exit.global_position - global_position
+	eng_2_pos_offset = %eng_2_exit.global_position - global_position
+	eng_3_pos_offset = %eng_3_exit.global_position - global_position
+
 func calc_thrusters_output():
 	vertical_thrust = global_basis.y * thrust_input.y * vertical_thrusters_thrust
 	horizontal_thrust = global_basis.x * thrust_input.x * horizontal_thrusters_thrust
@@ -95,6 +115,3 @@ func calc_thrusters_output():
 	thrusters_output = thrust_output
 
 	
-	apply_force(eng_1_global_force, eng_1_pos_offset)
-	apply_force(eng_2_global_force, eng_2_pos_offset)
-	apply_force(eng_3_global_force, eng_3_pos_offset)
