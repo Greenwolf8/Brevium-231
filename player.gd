@@ -389,7 +389,7 @@ func enter_interaction(enter_pos, delta: float):
 		body_collision.disabled = true
 	
 	var snap_distance: float = 0.01
-	var move_speed: float = 150.0
+	var move_speed: float = 1.0
 	
 	var target_pos: Vector3 = Vector3.ZERO
 	var distance: float = 0.0
@@ -414,13 +414,19 @@ func enter_interaction(enter_pos, delta: float):
 	body_container.global_rotation.y = lerp_angle(body_container.global_rotation.y, enter_pos.global_rotation.y, delta * 5.0)
 	body_container.global_rotation.z = lerp_angle(body_container.global_rotation.z, enter_pos.global_rotation.z, delta * 5.0)
 	
+	# Find the rotational and linear movement of the ship to add to player
+	var local_pos: Vector3 = global_position - ship.global_position
+	var rot_vel: Vector3 = ship.angular_velocity.cross(local_pos)
+	var target_ship_vel: Vector3 = ship.linear_velocity + rot_vel
+	velocity = target_ship_vel
+	
 	var direction: Vector3 = (target_pos - global_position).normalized()
-	velocity = direction * delta * (distance * move_speed + 15.0)
+	velocity += direction * (distance * move_speed + 1.0)
 	move_and_slide()
 
 func exit_interaction(exit_pos: Marker3D, delta: float):
 	var snap_distance: float = 0.01
-	var move_speed: float = 150.0
+	var move_speed: float = 1.0
 	
 	var target_pos: Vector3 = Vector3.ZERO
 	var distance: float = 0.0
@@ -433,17 +439,23 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 			pilot_seat_exit_pos:
 				exiting_pilot_seat = false
 				camera.make_current()
+				body_collision.disabled = false
 			engineer_terminal_exit_pos:
 				exiting_engineer_terminal = false
 				camera.make_current()
+				body_collision.disabled = false
 		return
 	
 	camera.global_rotation.x = lerp_angle(camera.global_rotation.x, exit_pos.global_rotation.x, delta * 5.0)
 	body_container.global_rotation.y = lerp_angle(body_container.global_rotation.y, exit_pos.global_rotation.y, delta * 5.0)
 	body_container.global_rotation.z = lerp_angle(body_container.global_rotation.z, exit_pos.global_rotation.z, delta * 5.0)
 	
+	var local_pos: Vector3 = global_position - ship.global_position
+	var rot_vel: Vector3 = ship.angular_velocity.cross(local_pos)
+	var target_ship_vel: Vector3 = ship.linear_velocity + rot_vel
+	velocity = target_ship_vel
+	
 	var direction: Vector3 = (target_pos - global_position).normalized()
-	velocity = direction * delta * (distance * move_speed + 15.0)
 	move_and_slide()
 
 func stay_with_ship(target_position: Marker3D):
