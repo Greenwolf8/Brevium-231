@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var jump_speed: float
 @export var climb_speed: float
 @export var camera: Camera3D
+@export var body_container: Node3D
 @export var down_cast: RayCast3D
 @export var front_cast: RayCast3D
 @export var tween_timer: Timer
@@ -62,7 +63,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# Camera turning
 	if event is InputEventMouseMotion and camera.current == true:
-		rotate_object_local(Vector3.UP, -event.relative.x * 0.003)
+		body_container.rotate_y(-event.relative.x * 0.003)
 		camera.rotate_x(-event.relative.y * 0.003)
 		camera.rotation_degrees.x = clamp(camera.rotation_degrees.x, -70.0, 70.0)
 	
@@ -155,8 +156,8 @@ func ship_movement(delta: float):
 		speed = walk_speed
 	
 	var input_dir: Vector2 = Input.get_vector("move_back", "move_forward", "move_left", "move_right")
-	var move_dir: Vector3 = (basis.x * input_dir.x) + (basis.z * input_dir.y)
-	move_dir = move_dir.normalized()
+	var move_dir: Vector3 = (body_container.global_basis.x * input_dir.y) + (body_container.global_basis.z * -input_dir.x)
+	move_dir = move_dir.normalized() * speed
 	
 	var direction: Vector3 = (ship.global_transform.basis.x * move_dir.x) + (ship.global_transform.basis.z * move_dir.z)
 	direction = direction.normalized() * speed
@@ -224,7 +225,7 @@ func ground_movement(delta):
 		speed = walk_speed
 	# Movement
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction: Vector3 = (transform.basis.x * input_dir.x + transform.basis.z * input_dir.y).normalized()
+	var direction: Vector3 = (body_container.global_transform.basis.x * input_dir.x + body_container.transform.basis.z * input_dir.y).normalized()
 	if direction:
 		velocity.x = move_toward(velocity.x, direction.x * speed, delta * 40)
 		velocity.z = move_toward(velocity.z, direction.z * speed, delta * 40)
@@ -403,9 +404,9 @@ func enter_interaction(enter_pos, delta: float):
 				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		return
 	
-	camera.global_rotation.x = move_toward(camera.global_rotation.x, enter_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - enter_pos.global_position.x) / 25.0))
-	global_rotation.y = move_toward(global_rotation.y, enter_pos.global_rotation.y, (delta * abs(global_rotation.y - enter_pos.global_position.y) / 25.0))
-	global_rotation.z = move_toward(global_rotation.z, enter_pos.global_rotation.z, (delta * abs(global_rotation.z - enter_pos.global_position.z) / 25.0))
+	camera.global_rotation.x = lerp_angle(camera.global_rotation.x, enter_pos.global_rotation.x, delta * 5.0)
+	body_container.global_rotation.y = lerp_angle(body_container.global_rotation.y, enter_pos.global_rotation.y, delta * 5.0)
+	body_container.global_rotation.z = lerp_angle(body_container.global_rotation.z, enter_pos.global_rotation.z, delta * 5.0)
 	
 	var direction: Vector3 = (target_pos - global_position).normalized()
 	velocity = direction * delta * (distance * move_speed + 15.0)
@@ -431,9 +432,9 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 				camera.make_current()
 		return
 	
-	camera.global_rotation.x = move_toward(camera.global_rotation.x, exit_pos.global_rotation.x,  (delta * abs(camera.global_rotation.x - exit_pos.global_position.x) / 25.0))
-	global_rotation.y = move_toward(global_rotation.y, exit_pos.global_rotation.y, (delta * abs(global_rotation.y - exit_pos.global_position.y) / 25.0))
-	global_rotation.z = move_toward(global_rotation.z, exit_pos.global_rotation.z, (delta * abs(global_rotation.z - exit_pos.global_position.z) / 25.0))
+	camera.global_rotation.x = lerp_angle(camera.global_rotation.x, exit_pos.global_rotation.x, delta * 5.0)
+	body_container.global_rotation.y = lerp_angle(body_container.global_rotation.y, exit_pos.global_rotation.y, delta * 5.0)
+	body_container.global_rotation.z = lerp_angle(body_container.global_rotation.z, exit_pos.global_rotation.z, delta * 5.0)
 	
 	var direction: Vector3 = (target_pos - global_position).normalized()
 	velocity = direction * delta * (distance * move_speed + 15.0)
