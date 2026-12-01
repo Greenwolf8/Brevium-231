@@ -41,9 +41,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 target_position = Vector3(0, -1.02, 0)
 collision_mask = 2
 
-[node name="tween_timer" type="Timer" parent="."]
-wait_time = 0.26
-one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

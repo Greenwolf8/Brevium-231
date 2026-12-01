@@ -8,7 +8,6 @@ extends CharacterBody3D
 @export var body_container: Node3D
 @export var down_cast: RayCast3D
 @export var front_cast: RayCast3D
-@export var tween_timer: Timer
 
 @onready var ship: Node3D = $"/root/Main/world container/Astro Vulcan"
 @onready var main_scene = get_tree().root
@@ -149,9 +148,6 @@ func _process(delta: float) -> void:
 		
 		var thruster_input: Vector2 = Input.get_vector("thrust_left", "thrust_right", "thrust_down", "thrust_up")
 		ship.thrust_input = thruster_input
-	
-	var thruster_input: Vector2 = Input.get_vector("thrust_left", "thrust_right", "thrust_down", "thrust_up")
-	ship.thrust_input = thruster_input
 
 func ship_movement(delta: float):
 	# Sprint 
@@ -283,7 +279,6 @@ func ladder_movement(ladder: String, delta: float):
 					exit_ladder("Gear", "Bottom")
 				
 				var climb_input: float = Input.get_axis("move_back", "move_forward")
-				
 				if climb_input > 0.0:
 					gear_ladder_path.progress += 1.5 * delta
 				elif climb_input < 0.0:
@@ -310,8 +305,6 @@ func ladder_movement(ladder: String, delta: float):
 					interior_ladder_path.progress += 1.5 * delta
 				elif climb_input < 0.0:
 					interior_ladder_path.progress -= 1.5 * delta
-	
-	move_and_slide()
 
 func enter_ladder(ladder: String, enter_position: String, delta: float):
 	var snap_distance: float = 0.05
@@ -370,6 +363,7 @@ func exit_ladder(ladder: String, exit_position: String):
 				on_path = false
 				gear_ladder_remote_transform.remote_path = ""
 				on_ship = false
+			body_collision.disabled = false
 		
 		"Interior":
 			if exit_position == "Top":
@@ -382,7 +376,7 @@ func exit_ladder(ladder: String, exit_position: String):
 				on_path = false
 				in_cockpit = false
 				interior_ladder_remote_transform.remote_path = ""
-			%"Body_Collision".disabled = false
+			body_collision.disabled = false
 
 func enter_interaction(enter_pos, delta: float):
 	if body_collision.disabled == false:
@@ -456,6 +450,7 @@ func exit_interaction(exit_pos: Marker3D, delta: float):
 	velocity = target_ship_vel
 	
 	var direction: Vector3 = (target_pos - global_position).normalized()
+	velocity += (direction * (distance * move_speed + 1.0))
 	move_and_slide()
 
 func stay_with_ship(target_position: Marker3D):
