@@ -11,6 +11,11 @@ var eng_1_running: bool = false
 var eng_2_running: bool = false
 var eng_3_running: bool = false
 
+# Engines currently reversing
+var eng_1_reversing: bool = false
+var eng_2_reversing: bool = false
+var eng_3_reversing: bool = false
+
 # Variables for the ship to use
 var eng_1_thrust: float = 0.0
 var eng_2_thrust: float = 0.0
@@ -32,39 +37,39 @@ var nozzle_efficiency: float = 0.9999999
 
 func _process(delta: float) -> void:
 	if eng_1_running:
-		eng_1_fuel_flow_rate = calc_fuel_flow(delta, eng_1_fuel_flow_rate, 88.88)
+		eng_1_fuel_flow_rate = calc_fuel_flow(delta, eng_1_fuel_flow_rate, 88.88, 1)
 		# If engine 1 is running and the player turns off engine 1, it kills it
 		if !switch_eng_1_master:
 			kill_eng(1)
 			pass
 		elif eng_1_fuel_flow_rate >= 0.0:
-				eng_1_thrust = calc_engine_thrust(eng_1_fuel_flow_rate)
+				eng_1_thrust = calc_engine_thrust(eng_1_fuel_flow_rate, eng_1_reversing)
 	else: 
 		# If both the engine 1 switch and the start switch are on, it starts engine 1
 		if switch_eng_1_master and switch_eng_start_ign == 1:
 			start_eng(1)
 		
 	if eng_2_running:
-		eng_2_fuel_flow_rate = calc_fuel_flow(delta, eng_2_fuel_flow_rate, 88.88)
+		eng_2_fuel_flow_rate = calc_fuel_flow(delta, eng_2_fuel_flow_rate, 88.88, 2)
 		# If engine 2 is running and the player turns off engine 2, it kills it
 		if !switch_eng_2_master:
 			kill_eng(2)
 			pass
 		elif eng_2_fuel_flow_rate >= 0.0:
-			eng_2_thrust = calc_engine_thrust(eng_2_fuel_flow_rate)
+			eng_2_thrust = calc_engine_thrust(eng_2_fuel_flow_rate, eng_2_reversing)
 	else: 
 		# If both the engine 2 switch and the start switch are on, it starts engine 2
 		if switch_eng_2_master and switch_eng_start_ign == 1:
 			start_eng(2)
 		
 	if eng_3_running:
-		eng_3_fuel_flow_rate = calc_fuel_flow(delta, eng_3_fuel_flow_rate, 44.44)
+		eng_3_fuel_flow_rate = calc_fuel_flow(delta, eng_3_fuel_flow_rate, 44.44, 3)
 		# If engine 3 is running and the player turns off engine 3, it kills it
 		if !switch_eng_3_master:
 			kill_eng(3)
 			pass
 		elif eng_1_fuel_flow_rate >= 0.0:
-			eng_3_thrust = calc_engine_thrust(eng_3_fuel_flow_rate)
+			eng_3_thrust = calc_engine_thrust(eng_3_fuel_flow_rate, eng_3_reversing)
 	else: 
 		# If both the engine 3 switch and the start switch are on, it starts engine 3
 		if switch_eng_3_master and switch_eng_start_ign == 1:
@@ -99,8 +104,9 @@ func kill_eng(engine: int):
 		3: 
 			eng_3_running = false
 
-func calc_engine_thrust(flow_rate: float):
+func calc_engine_thrust(flow_rate: float, reversing: bool):
 	var thrust: float = 0.0
+
 	# First, find the fuel flow rate, and exhaust flow rate
 	var exhaust_flow_rate: float = flow_rate * fission_efficiency
 	# Then find the available reactor power
@@ -109,17 +115,30 @@ func calc_engine_thrust(flow_rate: float):
 	var exhaust_velocity: float = sqrt((2 * reactor_power_output) / exhaust_flow_rate)
 	# Finally, calc thrust based on the exhaust velocity * mass flow rate
 	thrust = exhaust_velocity * exhaust_flow_rate
+	if reversing:
+		thrust = -thrust * 0.5
+	
 	return(thrust)
 
 func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float, engine: int):
 	var target_flow_rate: float = 0.0
+	var reversing: bool = false
 	
 	if ship.engines_requested > 0.0:
 		target_flow_rate = remap(ship.engines_requested, 0.0, 100.0, max_fuel_flow / 5.0, max_fuel_flow)
 	elif ship.engines_requested < 0.0:
 		target_flow_rate = remap(ship.engines_requested, -20.0, 0.0, max_fuel_flow / 5.0, max_fuel_flow * 0.4)
+		reversing = true
 	else:
 		target_flow_rate = max_fuel_flow / 5.0
+	
+	match engine:
+		1:
+			eng_1_reversing = reversing
+		2:
+			eng_2_reversing = reversing
+		3:
+			eng_3_reversing = reversing
 	
 	var new_flow_rate: float = current_flow_rate
 	
