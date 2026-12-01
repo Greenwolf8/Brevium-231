@@ -8,22 +8,20 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Brevium-231 V2"
 run/main_scene="uid://c1lb74na7ibhj"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Networking="*res://networking.gd"
-
-[display]
-
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/size/mode=3
 
 [editor_plugins]
 
@@ -170,5 +168,5 @@ thrust_down={
 
 [steam]
 
-initialization/app_id=480
-initialization/initialize_on_startup=true
+initialization/app_data/app_id=480
+initialization/processes/initialize_on_startup=true
