@@ -111,13 +111,21 @@ func calc_engine_thrust(flow_rate: float):
 	thrust = exhaust_velocity * exhaust_flow_rate
 	return(thrust)
 
-func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float):
-	var target_flow_rate = remap(ship.throttle, 0, 100, max_fuel_flow / 5, max_fuel_flow)
+func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float, engine: int):
+	var target_flow_rate: float = 0.0
+	
+	if ship.engines_requested > 0.0:
+		target_flow_rate = remap(ship.engines_requested, 0.0, 100.0, max_fuel_flow / 5.0, max_fuel_flow)
+	elif ship.engines_requested < 0.0:
+		target_flow_rate = remap(ship.engines_requested, -20.0, 0.0, max_fuel_flow / 5.0, max_fuel_flow * 0.4)
+	else:
+		target_flow_rate = max_fuel_flow / 5.0
+	
 	var new_flow_rate: float = current_flow_rate
 	
 	if current_flow_rate >= target_flow_rate:
-		new_flow_rate -= (max_fuel_flow / 4) * delta
+		new_flow_rate -= (max_fuel_flow / 4.0) * delta
 	elif current_flow_rate <= target_flow_rate:
-		new_flow_rate += (max_fuel_flow / 4) * delta
+		new_flow_rate += (max_fuel_flow / 4.0) * delta
 	
 	return(new_flow_rate)

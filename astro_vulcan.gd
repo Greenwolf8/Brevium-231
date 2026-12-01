@@ -4,9 +4,13 @@ extends RigidBody3D
 @onready var animation_player_ladder: AnimationPlayer = $"AVRO_VULCAN/AnimationPlayer_ladder"
 @onready var elec: Node = $"Electrical Systems"
 
+# Common info
+var forward_vel: float = 0.0
+
 # Aircraft controls
 var target_throttle: float = 0.0
 var throttle: float = 0.0
+var engines_requested: float = 0.0
 var thrust_input: Vector2 = Vector2.ZERO
 
 # Main engines
@@ -52,7 +56,13 @@ func _ready() -> void:
 	animation_player_ladder.seek(7, true)
 
 func _physics_process(delta: float) -> void:
+	# Find the ship's speed
+	forward_vel = linear_velocity.dot(-global_basis.z)
+	# Visual elements
+	calc_throttle_pos()
+	
 	calc_engines_output()
+	engines_flight_assist()
 	
 	calc_thrusters_output()
 	# Apply the thrusters' force
@@ -62,9 +72,6 @@ func _physics_process(delta: float) -> void:
 	apply_force(eng_1_global_force, eng_1_pos_offset)
 	apply_force(eng_2_global_force, eng_2_pos_offset)
 	apply_force(eng_3_global_force, eng_3_pos_offset)
-
-func _process(delta: float) -> void:
-	calc_throttle_pos()
 
 func calc_throttle_pos():
 	# Clamp throttle to make sure it stays between 100% and -25%
@@ -114,4 +121,18 @@ func calc_thrusters_output():
 	
 	thrusters_output = thrust_output
 
+func engines_flight_assist():
+	var target_speed: float = remap(throttle, 0.0, 100.0, 0.0, space_assist_top_speed)
 	
+	if throttle > 0.0:
+		if forward_vel < target_speed:
+			if (target_speed - forward_vel) < 30.0:
+				engines_requested = remap(target_speed - forward_vel, 0.0, 30.0, 0.0, 100.0 )
+			else:
+				engines_requested = 100.0
+		else:
+			if (forward_vel - target_speed) < 30.0:
+				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, -20.0, 0.0)
+			else:
+				engines_requested = -20.0
+
