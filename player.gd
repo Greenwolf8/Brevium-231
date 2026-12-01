@@ -161,28 +161,18 @@ func ship_movement(delta: float):
 	var move_dir: Vector3 = (body_container.global_basis.x * input_dir.y) + (body_container.global_basis.z * -input_dir.x)
 	move_dir = move_dir.normalized() * speed
 	
-	var direction: Vector3 = (ship.global_transform.basis.x * move_dir.x) + (ship.global_transform.basis.z * move_dir.z)
-	direction = direction.normalized() * speed
-	
-	var local_pos: Vector3 = ship.global_position - global_position
+	var local_pos: Vector3 = global_position - ship.global_position
 	var rot_vel: Vector3 = ship.angular_velocity.cross(local_pos)
 	var target_ship_vel: Vector3 = ship.linear_velocity + rot_vel
 	
-	var target_vel_x: float = target_ship_vel.x
-	var target_vel_z: float = target_ship_vel.z
+	var target_vel: Vector3 = target_ship_vel
+	var acceleration: float = 100.0
+
 	if input_dir:
-		target_vel_x = target_ship_vel.x + direction.x
-		target_vel_z = target_ship_vel.z + direction.z
-	else: 
-		target_vel_x = target_ship_vel.x
-		target_vel_z = target_ship_vel.z
+		target_vel += move_dir
+		acceleration = 40.0
 	
-	if input_dir:
-		horizontal_vel.x = move_toward(horizontal_vel.x, target_vel_x, delta * 40.0)
-		horizontal_vel.z = move_toward(horizontal_vel.z, target_vel_z, delta * 40.0)
-	else:
-		horizontal_vel.x = move_toward(horizontal_vel.x, target_vel_x, delta * 100)
-		horizontal_vel.z = move_toward(horizontal_vel.z, target_vel_z, delta * 100)
+	horizontal_vel = horizontal_vel.move_toward(target_vel, delta * acceleration)
 	
 	# Head bobbing
 	if input_dir.y != 0.0:
@@ -210,11 +200,11 @@ func ship_movement(delta: float):
 		vertical_vel += up_direction * jump_speed
 	
 	# Match ship rotation
-	var right = -global_transform.basis.z.cross(up_direction).normalized()
+	var right = -ship.global_transform.basis.z.cross(up_direction).normalized()
 	var forward = up_direction.cross(right).normalized()
+	var ship_basis: Basis = Basis(right, up_direction, -forward)
 	
-	global_transform.basis = Basis(right, up_direction, -forward)
-	
+	global_transform.basis = ship_basis
 	velocity = horizontal_vel + vertical_vel
 	move_and_slide()
 
@@ -261,9 +251,8 @@ func ground_movement(delta):
 	move_and_slide()
 
 func ladder_movement(ladder: String, delta: float):
-	if !tween_timer.is_stopped(): # Makes sure not moving during tween
-		return
-	
+	if !body_collision.disabled:
+		body_collision.disabled = true
 	match ladder:
 		"Gear": # Handles climbing the landing gear ladder
 			if !on_path and !on_ship:
