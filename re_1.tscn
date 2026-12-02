@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://dfvherseksayo"]
+
+[ext_resource type="Script" uid="uid://beqc3n7m0wu30" path="res://re_1.gd" id="1_xccjk"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pftds"]
+top_radius = 0.1
+bottom_radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lj0ad"]
+albedo_color = Color(0.42903125, 0.42903125, 0.42903125, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7uha8"]
+top_radius = 0.1
+bottom_radius = 0.0
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m24xw"]
+albedo_color = Color(0.52156866, 0.53333336, 0.5568628, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q6mqn"]
+top_radius = 0.075
+bottom_radius = 0.04
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fifc"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dlu3h"]
+top_radius = 0.005
+bottom_radius = 0.065
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iuce5"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.7921569, 0.3882353, 0, 0.7647059)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_q5fbr"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7scte"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3pfvv"]
+material = SubResource("StandardMaterial3D_7scte")
+top_radius = 0.06
+bottom_radius = 0.005
+height = 0.3
+
+[node name="RE-1" type="RigidBody3D" unique_id=1611996543 node_paths=PackedStringArray("exhaust_visuals", "back_top2", "back_bottom2", "back_left2", "back_right2", "front_top2", "front_bottom2", "front_left2", "front_right2", "engine_nozzle", "engine_burn_timer", "back_top", "back_bottom", "back_left", "back_right", "front_top", "front_bottom", "front_left", "front_right")]
+mass = 90.0
+gravity_scale = 0.0
+script = ExtResource("1_xccjk")
+exhaust_visuals = NodePath("Engine exhaust")
+back_top2 = NodePath("rcs back top2")
+back_bottom2 = NodePath("rcs back bottom2")
+back_left2 = NodePath("rcs back left2")
+back_right2 = NodePath("rcs back right2")
+front_top2 = NodePath("rcs front top2")
+front_bottom2 = NodePath("rcs front bottom2")
+front_left2 = NodePath("rcs front left2")
+front_right2 = NodePath("rcs front right2")
+engine_thrust = 3000.0
+engine_nozzle = NodePath("engine output")
+engine_burn_timer = NodePath("Engine Burn TIme")
+rcs_thrust = 50.0
+back_top = NodePath("rcs back top")
+back_bottom = NodePath("rcs back bottom")
+back_left = NodePath("rcs back left")
+back_right = NodePath("rcs back right")
+front_top = NodePath("rcs front top")
+front_bottom = NodePath("rcs front bottom")
+front_left = NodePath("rcs front left")
+front_right = NodePath("rcs front right")
+
+[node name="Body mesh" type="MeshInstance3D" parent="." unique_id=876952386]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_pftds")
+surface_material_override/0 = SubResource("StandardMaterial3D_lj0ad")
+
+[node name="Noze cone mesh" type="MeshInstance3D" parent="." unique_id=2131449927]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1.25)
+mesh = SubResource("CylinderMesh_7uha8")
+surface_material_override/0 = SubResource("StandardMaterial3D_m24xw")
+
+[node name="Engine nozzle mesh" type="MeshInstance3D" parent="." unique_id=2075459212]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 1.05)
+mesh = SubResource("CylinderMesh_q6mqn")
+surface_material_override/0 = SubResource("StandardMaterial3D_1fifc")
+
+[node name="Engine exhaust" type="MeshInstance3D" parent="." unique_id=185450389]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 1.615903)
+mesh = SubResource("CylinderMesh_dlu3h")
+surface_material_override/0 = SubResource("StandardMaterial3D_iuce5")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=318900624]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_q5fbr")
+
+[node name="engine output" type="Marker3D" parent="." unique_id=1106227367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+
+[node name="rcs back top" type="Marker3D" parent="." unique_id=1702682648]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.1, 0.9)
+
+[node name="rcs front top" type="Marker3D" parent="." unique_id=1278739318]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.1, -0.9)
+
+[node name="rcs back bottom" type="Marker3D" parent="." unique_id=1993121351]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.1, 0.9)
+
+[node name="rcs front bottom" type="Marker3D" parent="." unique_id=2072367930]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.1, -0.9)
+
+[node name="rcs back left" type="Marker3D" parent="." unique_id=1742838271]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.09998413, 0.0017816749, 0.9)
+
+[node name="rcs front left" type="Marker3D" parent="." unique_id=1370487756]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.09998413, 0.0017816749, -0.9)
+
+[node name="rcs back right" type="Marker3D" parent="." unique_id=1981372780]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0.1, 0, 0.9)
+
+[node name="rcs front right" type="Marker3D" parent="." unique_id=1382454745]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0.09998413, -0.0017816749, -0.9)
+
+[node name="rcs back top2" type="MeshInstance3D" parent="." unique_id=1753613494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs front top2" type="MeshInstance3D" parent="." unique_id=1401292772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, -0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs back bottom2" type="MeshInstance3D" parent="." unique_id=1388224919]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, -0.175, 0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs front bottom2" type="MeshInstance3D" parent="." unique_id=4097564]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, -0.175, -0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs front left2" type="MeshInstance3D" parent="." unique_id=971963881]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.175, 0.0017816722, -0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs back left2" type="MeshInstance3D" parent="." unique_id=724942213]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.175, 0.0017816749, 0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs back right2" type="MeshInstance3D" parent="." unique_id=1587367572]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.175, 0, 0.9)
+visible = false
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="rcs front right2" type="MeshInstance3D" parent="." unique_id=1976717377]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.175, 0, -0.9)
+mesh = SubResource("CylinderMesh_3pfvv")
+
+[node name="Engine Burn TIme" type="Timer" parent="." unique_id=1391043609]
+wait_time = 20.0
+one_shot = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2109411355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 0.93166304, 2.8398592)
+current = true
+fov = 85.0
