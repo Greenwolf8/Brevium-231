@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://fbhufgvd71m1"]
+
+[ext_resource type="Script" uid="uid://d4cfhw5ex3201" path="res://test_plane.gd" id="1_11ae4"]
+[ext_resource type="PackedScene" uid="uid://ke8r3bw2wmir" path="res://missile.tscn" id="2_7scte"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_37h8o"]
+size = Vector3(8, 1.5, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mha51"]
+size = Vector3(8, 1.5, 20)
+
+[node name="Missile testing ground" type="Node3D" unique_id=2133995864]
+
+[node name="Test Plane" type="RigidBody3D" parent="." unique_id=1613789731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 2000)
+gravity_scale = 0.0
+script = ExtResource("1_11ae4")
+
+[node name="Plane Mesh" type="MeshInstance3D" parent="Test Plane" unique_id=923588521]
+mesh = SubResource("BoxMesh_37h8o")
+skeleton = NodePath("../..")
+
+[node name="Plane collision" type="CollisionShape3D" parent="Test Plane" unique_id=2050197356]
+shape = SubResource("BoxShape3D_mha51")
+
+[node name="Missile" parent="." unique_id=1710665207 node_paths=PackedStringArray("target") instance=ExtResource("2_7scte")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+target = NodePath("../Test Plane")
+rcs_thrust = 50.0
