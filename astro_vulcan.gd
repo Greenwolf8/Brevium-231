@@ -122,17 +122,29 @@ func calc_thrusters_output():
 	thrusters_output = thrust_output
 
 func engines_flight_assist():
-	var target_speed: float = remap(throttle, 0.0, 100.0, 0.0, space_assist_top_speed)
+	var target_speed: float = remap(throttle, -20.0, 100.0, -space_assist_top_speed / 5, space_assist_top_speed)
 	
 	if throttle > 0.0:
 		if forward_vel < target_speed:
-			if (target_speed - forward_vel) < 30.0:
+			if (target_speed - forward_vel) < 15.0:
 				engines_requested = remap(target_speed - forward_vel, 0.0, 30.0, 0.0, 100.0 )
 			else:
 				engines_requested = 100.0
 		else:
-			if (forward_vel - target_speed) < 30.0:
-				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, -20.0, 0.0)
+			if (forward_vel - target_speed) < 15.0:
+				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, 0.0, -20.0)
 			else:
 				engines_requested = -20.0
+	elif throttle <= 0.0:
+		if forward_vel < target_speed:
+			if (target_speed - forward_vel) < 10.0:
+				engines_requested = remap(target_speed - forward_vel, 0.0, 30.0, 0.0, 100.0 )
+			else:
+				engines_requested = 100.0
+		else:
+			if (forward_vel - target_speed) < 10.0:
+				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, 0.0, -20.0)
+			else:
+				engines_requested = -20.0
+
 
