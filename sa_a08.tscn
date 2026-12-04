@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dva4abq1jvl42"]
+
+[ext_resource type="Script" uid="uid://db7caqxg60toi" path="res://sa_a_08.gd" id="1_qiact"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_37h8o"]
+size = Vector3(1.5, 1.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fahga"]
+size = Vector3(0.6, 0.4, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qiact"]
+size = Vector3(0.2, 0.3, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mha51"]
+lightmap_size_hint = Vector2i(23, 11)
+top_radius = 0.7
+bottom_radius = 0.7
+height = 0.02
+
+[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna")]
+script = ExtResource("1_qiact")
+beam_width = 1.75
+azimuth_max_angle = 70.0
+elevation_max_angle = 30.0
+azimuth_scan_speed = 70.0
+elevation_max_speed = 2.0
+antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")
+
+[node name="Electronics" type="MeshInstance3D" parent="." unique_id=767787876]
+mesh = SubResource("BoxMesh_37h8o")
+
+[node name="Elevation mechanism" type="MeshInstance3D" parent="." unique_id=968353125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.75)
+mesh = SubResource("BoxMesh_fahga")
+
+[node name="Azimuth mechanism" type="MeshInstance3D" parent="Elevation mechanism" unique_id=1544600390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3499999)
+mesh = SubResource("BoxMesh_qiact")
+skeleton = NodePath("../..")
+
+[node name="Dish" type="MeshInstance3D" parent="Elevation mechanism/Azimuth mechanism" unique_id=651801320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.11000013)
+mesh = SubResource("CylinderMesh_mha51")
+skeleton = NodePath("../../..")
