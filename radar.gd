@@ -2,6 +2,7 @@ extends Node3D
 
 # RADAR Parameters
 @export var beam_width: float # Cone Degrees
+@export var bar_spacing: float # Degrees
 @export var azimuth_max_angle: float # +- Degrees
 @export var elevation_max_angle: float # +- Degrees
 @export var azimuth_scan_speed: float # Degs/s
@@ -9,6 +10,18 @@ extends Node3D
 
 # RADAR Components
 @export var antenna: Node3D
+@export var elevation_mechanism: Node3D
+@export var azimuth_mechanism: Node3D
+
+# 
+var bars_set: int = 6
+var current_bar: int = 1 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
+var el_moving_dir: bool = true # False is moving down, true is moving up
+var target_elevation: float = 0.0
+
+var azimuth_set: float = 60
+var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
+var target_azimuth: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
@@ -16,8 +29,51 @@ func _physics_process(delta: float) -> void:
 			if check_clear_path(target) == true:
 				print("bum found: ", target.name)
 	
+	# Dish movement
+	move_azimuth(delta)
 	
+	
+	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 100)
+	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 100)
 
+func move_azimuth(delta: float):
+	
+	if target_azimuth >= azimuth_set / 2 or target_azimuth <= -azimuth_set / 2:
+		move_elevation()
+		az_moving_dir = !az_moving_dir
+	
+	if az_moving_dir == true:
+		target_azimuth += azimuth_scan_speed * delta
+	else:
+		target_azimuth -= azimuth_scan_speed * delta
+
+func move_elevation():
+	if current_bar >= abs(bars_set / 2):
+		el_moving_dir = false
+	elif current_bar <= -abs(bars_set / 2):
+		el_moving_dir = true
+	
+	if el_moving_dir == true:
+		current_bar += 1
+	else:
+		current_bar -= 1
+	
+	if current_bar == 0:
+		if el_moving_dir == true:
+			current_bar = 1
+		else:
+			current_bar = -1
+	
+	if bars_set != 1:
+		target_elevation = current_bar * bar_spacing
+		if target_elevation > 0.0:
+			target_elevation -= 0.75
+		elif target_elevation < 0.0:
+			target_elevation += 0.75
+		
+	else:
+		target_elevation = 0.0
+	print(target_elevation)
 
 func check_clear_path(target: Node3D) -> bool:
 	var space_state = get_world_3d().direct_space_state

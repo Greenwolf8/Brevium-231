@@ -17,14 +17,17 @@ top_radius = 0.7
 bottom_radius = 0.7
 height = 0.02
 
-[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna")]
+[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism")]
 script = ExtResource("1_qiact")
 beam_width = 1.75
+bar_spacing = 1.5
 azimuth_max_angle = 70.0
 elevation_max_angle = 30.0
 azimuth_scan_speed = 70.0
 elevation_max_speed = 2.0
 antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")
+elevation_mechanism = NodePath("Elevation mechanism")
+azimuth_mechanism = NodePath("Elevation mechanism/Azimuth mechanism")
 
 [node name="Electronics" type="MeshInstance3D" parent="." unique_id=767787876]
 mesh = SubResource("BoxMesh_37h8o")
