@@ -13,8 +13,24 @@ extends Node3D
 func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		if check_beam(target) == true:
+			if check_clear_path(target) == true:
 				print("bum found: ", target.name)
 	
+	
+
+
+func check_clear_path(target: Node3D) -> bool:
+	var space_state = get_world_3d().direct_space_state
+	
+	var cast = PhysicsRayQueryParameters3D.create(antenna.global_position, target.global_position)
+	
+	var result = space_state.intersect_ray(cast)
+	
+	if result.is_empty() or result.collider == target:
+		return(true)
+	else:
+		return(false)
+
 func check_beam(target: Node3D) -> bool:
 	var local_pos = antenna.to_local(target.global_position)
 	
