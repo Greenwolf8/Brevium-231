@@ -45,3 +45,7 @@ skeleton = NodePath("../..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.11000013)
 mesh = SubResource("CylinderMesh_mha51")
 skeleton = NodePath("../../..")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1047177349]
+transform = Transform3D(-0.4123476, 0.23154247, -0.8811115, 7.450581e-09, 0.9671633, 0.25415555, 0.9110266, 0.10480043, -0.3988075, -5.0319786, 2.533065, -4.4665184)
+current = true
