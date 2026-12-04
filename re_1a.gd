@@ -2,6 +2,7 @@ extends RigidBody3D
 
 # Target details
 var target_speed: Vector3 = Vector3.ZERO
+@export var detonate_distance: float
 
 # Remove
 @export var target: RigidBody3D 
@@ -37,7 +38,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var distance: float = global_position.distance_to(target.global_position)
 	
-	if abs(distance) < 50.0:
+	if abs(distance) < detonate_distance:
 		detonate()
 	
 	var global_dir: Vector3 = (target.global_position - global_position).normalized()

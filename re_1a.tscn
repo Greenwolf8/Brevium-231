@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfvherseksayo"]
 
-[ext_resource type="Script" uid="uid://beqc3n7m0wu30" path="res://re_1.gd" id="1_xccjk"]
+[ext_resource type="Script" uid="uid://beqc3n7m0wu30" path="res://re_1a.gd" id="1_gxti2"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_pftds"]
 top_radius = 0.1
@@ -48,10 +48,11 @@ top_radius = 0.06
 bottom_radius = 0.005
 height = 0.3
 
-[node name="RE-1" type="RigidBody3D" unique_id=1611996543 node_paths=PackedStringArray("exhaust_visuals", "back_top2", "back_bottom2", "back_left2", "back_right2", "front_top2", "front_bottom2", "front_left2", "front_right2", "engine_nozzle", "engine_burn_timer", "back_top", "back_bottom", "back_left", "back_right", "front_top", "front_bottom", "front_left", "front_right")]
+[node name="RE-1A" type="RigidBody3D" unique_id=1611996543 node_paths=PackedStringArray("exhaust_visuals", "back_top2", "back_bottom2", "back_left2", "back_right2", "front_top2", "front_bottom2", "front_left2", "front_right2", "engine_nozzle", "engine_burn_timer", "back_top", "back_bottom", "back_left", "back_right", "front_top", "front_bottom", "front_left", "front_right")]
 mass = 90.0
 gravity_scale = 0.0
-script = ExtResource("1_xccjk")
+script = ExtResource("1_gxti2")
+detonate_distance = 30.0
 exhaust_visuals = NodePath("Engine exhaust")
 back_top2 = NodePath("rcs back top2")
 back_bottom2 = NodePath("rcs back bottom2")
@@ -162,6 +163,7 @@ mesh = SubResource("CylinderMesh_3pfvv")
 
 [node name="rcs front right2" type="MeshInstance3D" parent="." unique_id=1976717377]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.175, 0, -0.9)
+visible = false
 mesh = SubResource("CylinderMesh_3pfvv")
 
 [node name="Engine Burn TIme" type="Timer" parent="." unique_id=1391043609]
