@@ -7,40 +7,41 @@ extends Node3D
 @export var antenna_gain: float # dBi
 @export var system_loss: float # dB
 
-# Azimuth Sizes
-@export var azimuth_max_angle: float # +- Degrees
+# Azimuth/Elevation Sizes
 @export var azimuth_scan_speed: float # Degs/s
-
-# Elevation Sizes
-@export var elevation_max_angle: float # +- Degrees
-@export var elevation_max_speed: float # Bars/s
 @export var bar_spacing: float # Degrees
 
 # Physical Components
 @export var antenna: Node3D
 @export var elevation_mechanism: Node3D
 @export var azimuth_mechanism: Node3D
+@export var display: Control
+
+# Switches variables
+var bars_set: int = 6
+var azimuth_set: float = 50
+var range_set: float = 50000
+
 
 # Elevation Variables
-var bars_set: int = 12
 var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
 var el_moving_dir: bool = true # False is moving down, true is moving up
 var target_elevation: float = 0.0
 
 # Azimuth Variables
-var azimuth_set: float = 60
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
 var target_azimuth: float = 0.0
+
+# Variables that get reset each frame but need to be referenced by multiple scripts
 
 func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		if check_beam(target) == true:
-			print("toes")
 			if check_clear_path(target) == true:
 				var return_strength: float = calc_return(target)
-				print("bum found: ", target.name, " return value: ", return_strength)
+				print("bum found: ", target.name, ", return value: ", return_strength)
 	
-	# Dish movement
+	# Antenna movement
 	move_azimuth(delta)
 	
 	
@@ -50,11 +51,11 @@ func _physics_process(delta: float) -> void:
 	update_display()
 
 func move_azimuth(delta: float):
-	
+	# If the current azimuth angle is at the max angle, move elevation function is called and the movement direction is swapped
 	if target_azimuth >= azimuth_set / 2 or target_azimuth <= -azimuth_set / 2:
 		move_elevation()
 		az_moving_dir = !az_moving_dir
-	
+	# If the movement direction is right, add to the angle, vice versa for left
 	if az_moving_dir == true:
 		target_azimuth += azimuth_scan_speed * delta
 	else:
