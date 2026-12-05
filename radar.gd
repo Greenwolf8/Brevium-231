@@ -22,8 +22,8 @@ extends Node3D
 @export var azimuth_mechanism: Node3D
 
 # Elevation Variables
-var bars_set: int = 6
-var current_bar: int = 1 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
+var bars_set: int = 12
+var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
 var el_moving_dir: bool = true # False is moving down, true is moving up
 var target_elevation: float = 0.0
 
@@ -35,6 +35,7 @@ var target_azimuth: float = 0.0
 func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		if check_beam(target) == true:
+			print("toes")
 			if check_clear_path(target) == true:
 				var return_strength: float = calc_return(target)
 				print("bum found: ", target.name, " return value: ", return_strength)
@@ -58,40 +59,47 @@ func move_azimuth(delta: float):
 		target_azimuth -= azimuth_scan_speed * delta
 
 func move_elevation():
+	# If the set number of bars is 1, no matter what the target elevation will be 0.0
+	if bars_set == 1:
+		current_bar = 0
+		target_elevation = current_bar * bar_spacing
+		return
+	# Find out if number of total bars is odd or even
+	var even: bool = false
+	if bars_set % 2 == 0:
+		even = true
+	# If the current bar is at the top/bottom bar, change movement direction
 	if current_bar >= abs(bars_set / 2):
 		el_moving_dir = false
 	elif current_bar <= -abs(bars_set / 2):
 		el_moving_dir = true
-	
+	# Move the current bar up/down depending on what the movement direction is
 	if el_moving_dir == true:
 		current_bar += 1
 	else:
 		current_bar -= 1
-	
-	if current_bar == 0:
+	# If the total bars is even then 0 is not a bar setting it should be on, move it up/down
+	if current_bar == 0 and even:
 		if el_moving_dir == true:
 			current_bar = 1
 		else:
 			current_bar = -1
-	
-	if bars_set != 1:
-		target_elevation = current_bar * bar_spacing
+	# Set the target elevation degrees to the amount of bars * bar spacing
+	target_elevation = current_bar * bar_spacing
+	# If the total bars is even, subtract half of the bar spacing so there is not gap in the middle
+	if even:
 		if target_elevation > 0.0:
-			target_elevation -= 0.75
+			target_elevation -= bar_spacing / 2
 		elif target_elevation < 0.0:
-			target_elevation += 0.75
-		
-	else:
-		target_elevation = 0.0
-	print(target_elevation)
+			target_elevation += bar_spacing / 2
 
-func calc_return(target: Node3D):
+func calc_return(target: Node3D) -> float:
 	# Get the distance to the target from the antenna
 	var distance: float = antenna.global_position.distance_to(target.global_position)
 	# Get the RCS from the target
 	var rcs: float = target.rcs
 	# Do the extremely simple RADAR return calculation
-	var radar_return = (transmitting_power * (antenna_gain * antenna_gain) * (wavelength * wavelength) * rcs) / ((64 * (PI * PI * PI)) * (distance * distance * distance * distance) * system_loss)
+	var radar_return: float = (transmitting_power * (antenna_gain * antenna_gain) * (wavelength * wavelength) * rcs) / ((64 * (PI * PI * PI)) * (distance * distance * distance * distance) * system_loss)
 	
 	return(radar_return)
 
