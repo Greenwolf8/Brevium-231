@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://b0n73yh3ugrfg"]
+
+[ext_resource type="Script" uid="uid://celh2t1mq8cio" path="res://sa_a_08_screen.gd" id="1_vl1cs"]
+[ext_resource type="FontFile" uid="uid://b3oe6eteewaqa" path="res://ALDRICH-REGULAR.TTF" id="2_vuc22"]
+
+[node name="SA_A-08 Screen" type="Control" unique_id=1715246598 node_paths=PackedStringArray("azimuth_scan_line", "elevation_scan_line_l", "elevation_scan_line_r", "max_azimuth_l", "max_azimuth_r", "range_label", "azimuth_angle_label", "elevation_bars_label", "target_distance_label", "target_speed_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -582.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vl1cs")
+azimuth_scan_line = NodePath("Azimuth Scan Line")
+elevation_scan_line_l = NodePath("Elevation Scan Line L")
+elevation_scan_line_r = NodePath("Elevation Scan Line R")
+max_azimuth_l = NodePath("Max Azimuth L")
+max_azimuth_r = NodePath("Max Azimuth R")
+range_label = NodePath("Container/Radar ange label")
+azimuth_angle_label = NodePath("Container/Radar azimuth label")
+elevation_bars_label = NodePath("Container/Radar elevation bars label")
+target_distance_label = NodePath("Targte distance label")
+target_speed_label = NodePath("Target speed label")
+
+[node name="Background" type="ColorRect" parent="." unique_id=466239442]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 570.0
+offset_bottom = 720.0
+
+[node name="Container" type="Control" parent="." unique_id=471331206]
+anchors_preset = 0
+offset_right = 570.0
+offset_bottom = 720.0
+
+[node name="Radar ange label" type="Label" parent="Container" unique_id=1961019897]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -162.0
+offset_top = 20.0
+offset_right = -138.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
+
+[node name="Radar azimuth label" type="Label" parent="Container" unique_id=735808506]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = 20.0
+offset_right = 12.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Radar elevation bars label" type="Label" parent="Container" unique_id=63282989]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 138.0
+offset_top = 20.0
+offset_right = 162.0
+offset_bottom = 49.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
+
+[node name="Vertical L" type="Line2D" parent="." unique_id=367624376]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(75, 75)
+points = PackedVector2Array(0, 0, 0, 570)
+width = 2.0
+
+[node name="Azimuth Scan Line" type="Line2D" parent="." unique_id=1397019020]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 75)
+points = PackedVector2Array(0, 0, 0, 570)
+width = 2.0
+
+[node name="Elevation Scan Line L" type="Line2D" parent="." unique_id=957754431]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(50, 322.5)
+points = PackedVector2Array(0, 0, 0, 75)
+width = 5.0
+
+[node name="Elevation Scan Line R" type="Line2D" parent="." unique_id=1476862191]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(520, 322.5)
+points = PackedVector2Array(0, 0, 0, 75)
+width = 5.0
+
+[node name="Max Azimuth L" type="Line2D" parent="." unique_id=260033615]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 75)
+points = PackedVector2Array(0, 0, 0, 570)
+width = 5.0
+
+[node name="Max Azimuth R" type="Line2D" parent="." unique_id=1063121601]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 75)
+points = PackedVector2Array(0, 0, 0, 570)
+width = 5.0
+
+[node name="Vertical Mid Top" type="Line2D" parent="." unique_id=187110365]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(285, 75)
+points = PackedVector2Array(0, 0, 0, 205)
+width = 2.0
+
+[node name="Vertical Mid Bottom" type="Line2D" parent="." unique_id=1677184572]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(285, 440)
+points = PackedVector2Array(0, 0, 0, 205)
+width = 2.0
+
+[node name="Vertical R" type="Line2D" parent="." unique_id=123828823]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(495, 75)
+points = PackedVector2Array(0, 0, 0, 570)
+width = 2.0
+
+[node name="Horizontal Top" type="Line2D" parent="." unique_id=1129421242]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 75)
+points = PackedVector2Array(0, 0, 570, 0)
+width = 2.0
+
+[node name="Horizontal Mid Top" type="Line2D" parent="." unique_id=265635017]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 280)
+points = PackedVector2Array(0, 0, 570, 0)
+width = 2.0
+
+[node name="Horizontal Mid Bottom" type="Line2D" parent="." unique_id=597391426]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 440)
+points = PackedVector2Array(0, 0, 570, 0)
+width = 2.0
+
+[node name="Horizontal Bottom" type="Line2D" parent="." unique_id=156489235]
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 645)
+points = PackedVector2Array(0, 0, 570, 0)
+width = 2.0
+
+[node name="DIST label" type="Label" parent="." unique_id=1410256343]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 650.0
+offset_right = 186.0
+offset_bottom = 684.0
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 20
+text = "DIST: "
+
+[node name="Targte distance label" type="Label" parent="." unique_id=2049005397]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 140.0
+offset_top = 670.0
+offset_right = 181.0
+offset_bottom = 704.0
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
+
+[node name="SPD label" type="Label" parent="." unique_id=2092962109]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 290.0
+offset_top = 650.0
+offset_right = 340.0
+offset_bottom = 684.0
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 20
+text = "SPD:"
+
+[node name="Target speed label" type="Label" parent="." unique_id=1257768479]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 350.0
+offset_top = 670.0
+offset_right = 391.0
+offset_bottom = 704.0
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
