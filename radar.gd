@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 	
 	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 100)
 	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 100)
+	
+	update_display()
 
 func move_azimuth(delta: float):
 	
@@ -128,3 +130,10 @@ func check_beam(target: Node3D) -> bool:
 		return(false)
 	
 	return(true)
+
+func update_display():
+	display.radar_range = range_set / 1000 # Convert m to Km
+	display.current_azimuth = target_azimuth
+	display.current_max_azimuth = azimuth_set
+	display.current_max_bars = bars_set
+	display.current_bar = current_bar

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dva4abq1jvl42"]
 
 [ext_resource type="Script" uid="uid://db7caqxg60toi" path="res://radar.gd" id="1_qiact"]
+[ext_resource type="PackedScene" uid="uid://b0n73yh3ugrfg" path="res://sa_a_08_screen.tscn" id="2_2jbo4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_37h8o"]
 size = Vector3(1.5, 1.5, 3)
@@ -17,21 +18,30 @@ top_radius = 0.7
 bottom_radius = 0.7
 height = 0.02
 
-[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism")]
+[sub_resource type="PlaneMesh" id="PlaneMesh_37h8o"]
+size = Vector2(1.14, 1.44)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mha51"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37h8o"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_mha51")
+
+[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism", "display")]
 script = ExtResource("1_qiact")
 beam_width = 1.75
 wavelength = 0.03
 transmitting_power = 13000.0
 antenna_gain = 39.8
 system_loss = 6.0
-azimuth_max_angle = 70.0
 azimuth_scan_speed = 70.0
-elevation_max_angle = 30.0
-elevation_max_speed = 2.0
 bar_spacing = 1.5
 antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")
 elevation_mechanism = NodePath("Elevation mechanism")
 azimuth_mechanism = NodePath("Elevation mechanism/Azimuth mechanism")
+display = NodePath("SubViewport/SA_A-08 Screen")
 
 [node name="Electronics" type="MeshInstance3D" parent="." unique_id=767787876]
 mesh = SubResource("BoxMesh_37h8o")
@@ -53,3 +63,15 @@ skeleton = NodePath("../../..")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1047177349]
 transform = Transform3D(-0.4123476, 0.23154247, -0.8811115, 7.450581e-09, 0.9671633, 0.25415555, 0.9110266, 0.10480043, -0.3988075, -5.0319786, 2.533065, -4.4665184)
 current = true
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1369994388]
+size = Vector2i(570, 720)
+
+[node name="SA_A-08 Screen" parent="SubViewport" unique_id=1715246598 instance=ExtResource("2_2jbo4")]
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1265398674]
+transform = Transform3D(-0.48915142, -0.8483205, -0.20269063, 0.025234146, 0.21852866, -0.9755042, 0.87183374, -0.48228404, -0.08548695, -4.1932244, 2.252862, -2.84557)
+mesh = SubResource("PlaneMesh_37h8o")
+surface_material_override/0 = SubResource("StandardMaterial3D_37h8o")
