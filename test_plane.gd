@@ -1,5 +1,6 @@
 extends RigidBody3D
 
+var rcs: float = 10.0
 var speed: float = 200.0
 
 func _ready() -> void:

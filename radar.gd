@@ -1,24 +1,33 @@
 extends Node3D
 
-# RADAR Parameters
+# Beam Parameters
 @export var beam_width: float # Cone Degrees
-@export var bar_spacing: float # Degrees
-@export var azimuth_max_angle: float # +- Degrees
-@export var elevation_max_angle: float # +- Degrees
-@export var azimuth_scan_speed: float # Degs/s
-@export var elevation_max_speed: float # Bars/s
+@export var wavelength: float # m
+@export var transmitting_power: float # W
+@export var antenna_gain: float # dBi
+@export var system_loss: float # dB
 
-# RADAR Components
+# Azimuth Sizes
+@export var azimuth_max_angle: float # +- Degrees
+@export var azimuth_scan_speed: float # Degs/s
+
+# Elevation Sizes
+@export var elevation_max_angle: float # +- Degrees
+@export var elevation_max_speed: float # Bars/s
+@export var bar_spacing: float # Degrees
+
+# Physical Components
 @export var antenna: Node3D
 @export var elevation_mechanism: Node3D
 @export var azimuth_mechanism: Node3D
 
-# 
+# Elevation Variables
 var bars_set: int = 6
 var current_bar: int = 1 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
 var el_moving_dir: bool = true # False is moving down, true is moving up
 var target_elevation: float = 0.0
 
+# Azimuth Variables
 var azimuth_set: float = 60
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
 var target_azimuth: float = 0.0
@@ -27,7 +36,8 @@ func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		if check_beam(target) == true:
 			if check_clear_path(target) == true:
-				print("bum found: ", target.name)
+				var return_strength: float = calc_return(target)
+				print("bum found: ", target.name, " return value: ", return_strength)
 	
 	# Dish movement
 	move_azimuth(delta)
@@ -74,6 +84,16 @@ func move_elevation():
 	else:
 		target_elevation = 0.0
 	print(target_elevation)
+
+func calc_return(target: Node3D):
+	# Get the distance to the target from the antenna
+	var distance: float = antenna.global_position.distance_to(target.global_position)
+	# Get the RCS from the target
+	var rcs: float = target.rcs
+	# Do the extremely simple RADAR return calculation
+	var radar_return = (transmitting_power * (antenna_gain * antenna_gain) * (wavelength * wavelength) * rcs) / ((64 * (PI * PI * PI)) * (distance * distance * distance * distance) * system_loss)
+	
+	return(radar_return)
 
 func check_clear_path(target: Node3D) -> bool:
 	var space_state = get_world_3d().direct_space_state

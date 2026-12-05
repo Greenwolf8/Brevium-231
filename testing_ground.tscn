@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4cfhw5ex3201" path="res://test_plane.gd" id="1_71d8t"]
 [ext_resource type="PackedScene" uid="uid://dfvherseksayo" path="res://re_1a.tscn" id="2_nxusl"]
-[ext_resource type="PackedScene" uid="uid://dva4abq1jvl42" path="res://sa_a08.tscn" id="3_ytm02"]
+[ext_resource type="PackedScene" uid="uid://dva4abq1jvl42" path="res://sa_a-08.tscn" id="3_ytm02"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_37h8o"]
 size = Vector3(8, 1.5, 20)

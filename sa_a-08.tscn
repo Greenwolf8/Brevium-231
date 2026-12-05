@@ -20,11 +20,15 @@ height = 0.02
 [node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism")]
 script = ExtResource("1_qiact")
 beam_width = 1.75
-bar_spacing = 1.5
+wavelength = 0.03
+transmitting_power = 13000.0
+antenna_gain = 39.8
+system_loss = 6.0
 azimuth_max_angle = 70.0
-elevation_max_angle = 30.0
 azimuth_scan_speed = 70.0
+elevation_max_angle = 30.0
 elevation_max_speed = 2.0
+bar_spacing = 1.5
 antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")
 elevation_mechanism = NodePath("Elevation mechanism")
 azimuth_mechanism = NodePath("Elevation mechanism/Azimuth mechanism")

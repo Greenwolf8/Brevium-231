@@ -21,7 +21,7 @@ var target_speed: Vector3 = Vector3.ZERO
 @export var engine_nozzle: Marker3D
 @export var engine_burn_timer: Timer
 
-# RCS
+# Reaction Control System
 @export var rcs_thrust: float
 @export var back_top: Marker3D
 @export var back_bottom: Marker3D
@@ -31,6 +31,9 @@ var target_speed: Vector3 = Vector3.ZERO
 @export var front_bottom: Marker3D
 @export var front_left: Marker3D
 @export var front_right: Marker3D
+
+# Radar Cross Section
+var rcs: float = 0.5
 
 func _ready() -> void:
 	engine_burn_timer.start()
