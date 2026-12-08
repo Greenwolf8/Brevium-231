@@ -8,6 +8,7 @@ extends Control
 # Display stationary things
 @export var max_azimuth_l: Line2D
 @export var max_azimuth_r: Line2D
+@export var return_layer: Control
 
 # Display labels
 @export var range_label: Label
@@ -22,15 +23,19 @@ var current_azimuth: float = 0.0
 var current_max_azimuth: float = 0.0
 var current_max_bars: int = 0
 var current_bar: int = 0
+var display_gain: float = 0.0
 
 # Target information
 var radar_targets: Array = []
 var target_speed: float = 0.0
 var target_distance: float = 0.0
+var target_blip_width: float = 12.5
+var target_blip_thickness: float = 5.0
 
 func _process(delta: float) -> void:
 	refresh_scan_lines()
 	refresh_labels()
+	return_layer.queue_redraw()
 
 func refresh_scan_lines():
 	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
@@ -63,3 +68,15 @@ func upd_label(label: Label, value, bonus: String = ""):
 		label.text = str(value) + bonus
 	else:
 		label.text = "--"
+
+func _on_return_layer_draw() -> void:
+	for target in radar_targets:
+		# Locate the position of the contact
+		var x: float = remap(target.azimuth_angle, -current_max_azimuth / 2, current_max_azimuth / 2, 0.0, 570.0)
+		var y: float = remap(target.distance, 0.0, radar_range, 635.0, 85.0)
+		var blip_pos: Vector2 = Vector2(x, y)
+		# Blip colour / opacity
+		var blip_alpha: float = clamp(remap(target.radar_return, 0.0, 0.00000000000000001 / display_gain, 0.0, 0.1), 0.0, 1.0)
+		var blip_colour: Color = Color(0.0, 1.0, 0.0, blip_alpha)
+		# Draw the blip
+		return_layer.draw_line(blip_pos - Vector2(target_blip_width, 0.0), blip_pos + Vector2(target_blip_width, 0.0), blip_colour, target_blip_thickness)

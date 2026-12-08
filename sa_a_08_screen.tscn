@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://celh2t1mq8cio" path="res://sa_a_08_screen.gd" id="1_vl1cs"]
 [ext_resource type="FontFile" uid="uid://b3oe6eteewaqa" path="res://ALDRICH-REGULAR.TTF" id="2_vuc22"]
 
-[node name="SA_A-08 Screen" type="Control" unique_id=1715246598 node_paths=PackedStringArray("azimuth_scan_line", "elevation_scan_line_l", "elevation_scan_line_r", "max_azimuth_l", "max_azimuth_r", "range_label", "azimuth_angle_label", "elevation_bars_label", "target_distance_label", "target_speed_label")]
+[node name="SA_A-08 Screen" type="Control" unique_id=1715246598 node_paths=PackedStringArray("azimuth_scan_line", "elevation_scan_line_l", "elevation_scan_line_r", "max_azimuth_l", "max_azimuth_r", "return_layer", "range_label", "azimuth_angle_label", "elevation_bars_label", "target_distance_label", "target_speed_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +18,7 @@ elevation_scan_line_l = NodePath("Elevation Scan Line L")
 elevation_scan_line_r = NodePath("Elevation Scan Line R")
 max_azimuth_l = NodePath("Max Azimuth L")
 max_azimuth_r = NodePath("Max Azimuth R")
+return_layer = NodePath("Return layer")
 range_label = NodePath("Container/Radar ange label")
 azimuth_angle_label = NodePath("Container/Radar azimuth label")
 elevation_bars_label = NodePath("Container/Radar elevation bars label")
@@ -25,6 +26,7 @@ target_distance_label = NodePath("Targte distance label")
 target_speed_label = NodePath("Target speed label")
 
 [node name="Background" type="ColorRect" parent="." unique_id=466239442]
+unique_name_in_owner = true
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 0
@@ -158,7 +160,7 @@ width = 2.0
 [node name="Horizontal Bottom" type="Line2D" parent="." unique_id=156489235]
 self_modulate = Color(0, 1, 0, 1)
 position = Vector2(0, 645)
-points = PackedVector2Array(0, 0, 570, 0)
+points = PackedVector2Array(0, 0, 453.84302, 0, 570, 0)
 width = 2.0
 
 [node name="DIST label" type="Label" parent="." unique_id=1410256343]
@@ -204,3 +206,11 @@ offset_bottom = 704.0
 theme_override_fonts/font = ExtResource("2_vuc22")
 theme_override_font_sizes/font_size = 30
 text = "--"
+
+[node name="Return layer" type="Control" parent="." unique_id=1474415773]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="draw" from="Return layer" to="." method="_on_return_layer_draw"]
