@@ -19,7 +19,7 @@ elevation_scan_line_r = NodePath("Elevation Scan Line R")
 max_azimuth_l = NodePath("Max Azimuth L")
 max_azimuth_r = NodePath("Max Azimuth R")
 return_layer = NodePath("Return layer")
-range_label = NodePath("Container/Radar ange label")
+range_label = NodePath("Container/Radar range label")
 azimuth_angle_label = NodePath("Container/Radar azimuth label")
 elevation_bars_label = NodePath("Container/Radar elevation bars label")
 target_distance_label = NodePath("Targte distance label")
@@ -38,37 +38,37 @@ anchors_preset = 0
 offset_right = 570.0
 offset_bottom = 720.0
 
-[node name="Radar ange label" type="Label" parent="Container" unique_id=1961019897]
-modulate = Color(0, 1, 0, 1)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -162.0
-offset_top = 20.0
-offset_right = -138.0
-offset_bottom = 49.0
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("2_vuc22")
-theme_override_font_sizes/font_size = 30
-text = "--"
-
 [node name="Radar azimuth label" type="Label" parent="Container" unique_id=735808506]
 modulate = Color(0, 1, 0, 1)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -12.0
-offset_top = 20.0
-offset_right = 12.0
-offset_bottom = 49.0
+offset_left = -162.0
+offset_top = 25.0
+offset_right = -138.0
+offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_vuc22")
 theme_override_font_sizes/font_size = 30
 text = "--"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Radar range label" type="Label" parent="Container" unique_id=1961019897]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_top = 25.0
+offset_right = 12.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_vuc22")
+theme_override_font_sizes/font_size = 30
+text = "--"
 
 [node name="Radar elevation bars label" type="Label" parent="Container" unique_id=63282989]
 modulate = Color(0, 1, 0, 1)
@@ -77,9 +77,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = 138.0
-offset_top = 20.0
+offset_top = 25.0
 offset_right = 162.0
-offset_bottom = 49.0
+offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_vuc22")
 theme_override_font_sizes/font_size = 30
