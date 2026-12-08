@@ -21,6 +21,8 @@ extends Node3D
 var bars_set: int = 4
 var azimuth_set: float = 50
 var range_set: float = 10000.0
+var track_aging_time: float = 5.0
+var display_gain: float = 0.1
 
 # Elevation Variables
 var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
@@ -146,3 +148,7 @@ func add_target_to_display():
 				var distance: float = antenna.global_position.distance_to(target.global_position)
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength}
 				display.radar_targets.append(blip)
+				# After 3 seconds blip gets removed from screen
+				await get_tree().create_timer(track_aging_time).timeout
+				var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target.get_instance_id())
+				display.radar_targets.remove_at(index)
