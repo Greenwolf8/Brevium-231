@@ -5,6 +5,7 @@ extends Control
 @export var elevation_scan_line_l: Line2D
 @export var elevation_scan_line_r: Line2D
 
+# Display stationary things
 @export var max_azimuth_l: Line2D
 @export var max_azimuth_r: Line2D
 
@@ -39,10 +40,9 @@ func refresh_scan_lines():
 	
 	azimuth_scan_line.position.x = remap(current_azimuth, -70.0, 70.0, 15.0, 555.0)
 
-
 func refresh_labels():
 	# Radar range label:
-	upd_label(range_label, radar_range)
+	upd_label(range_label, radar_range / 1000, " km") # Turn m to Km
 	# Azimuth max angle label:
 	upd_label(azimuth_angle_label, int(current_max_azimuth), "°")
 	# Elevation max bars label:

@@ -24,15 +24,6 @@ var eng_1_pos_offset: Vector3 = Vector3.ZERO
 var eng_2_pos_offset: Vector3 = Vector3.ZERO
 var eng_3_pos_offset: Vector3 = Vector3.ZERO
 
-# Systems powered on
-var radar_engaged: bool = false
-var rwr_engaged: bool = false
-var r_gun_firing: bool = false
-var l_gun_firing: bool = false
-var targeting_pod_engaged: bool = false
-var radio_in_use: bool = false
-var lights_on: int = 0
-var hydraulics_usage: float = 0.0
 # Thrusters
 var horizontal_thrusters_thrust: float = 2200000.0
 var vertical_thrusters_thrust: float = 2500000.0

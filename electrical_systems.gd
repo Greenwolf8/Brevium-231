@@ -100,23 +100,6 @@ func calculate_power_generation():
 
 func calculate_power_draw():
 	var demand = 10.0 #This 10.0 is the baseline needed for instruments, etc
-	
-	if $"..".radar_engaged == true:
-		demand += 45.0
-	if $"..".rwr_engaged == true:
-		demand += 10.0
-	if $"..".r_gun_firing == true:
-		demand += 5.0
-	if $"..".l_gun_firing == true:
-		demand += 5.0
-	if $"..".targeting_pod_engaged == true:
-		demand += 25
-	if $"..".radio_in_use == true:
-		demand += 10
-	if $"..".lights_on > 0:
-		demand += $"..".lights_on * 0.5
-	if $"..".hydraulics_usage > 0.0:
-		demand += $"..".hydraulics_usage * 0.5
 	if %"APU 1 Systems".apu_started or %"APU 1 Systems".apu_start:
 		demand += 5
 	if %"APU 2 Systems".apu_started or %"APU 2 Systems".apu_start:

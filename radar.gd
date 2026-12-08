@@ -18,10 +18,9 @@ extends Node3D
 @export var display: Control
 
 # Switches variables
-var bars_set: int = 6
+var bars_set: int = 4
 var azimuth_set: float = 50
-var range_set: float = 50000
-
+var range_set: float = 10000.0
 
 # Elevation Variables
 var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
@@ -32,8 +31,6 @@ var target_elevation: float = 0.0
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
 var target_azimuth: float = 0.0
 
-# Variables that get reset each frame but need to be referenced by multiple scripts
-
 func _physics_process(delta: float) -> void:
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		if check_beam(target) == true:
@@ -43,7 +40,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Antenna movement
 	move_azimuth(delta)
-	
 	
 	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 100)
 	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 100)
@@ -120,20 +116,18 @@ func check_clear_path(target: Node3D) -> bool:
 
 func check_beam(target: Node3D) -> bool:
 	var local_pos = antenna.to_local(target.global_position)
-	
 	var azimuth = rad_to_deg(atan2(local_pos.x, -local_pos.z))
-	
 	var elevation = rad_to_deg(atan2(local_pos.y, sqrt(local_pos.x * local_pos.x + local_pos.z * local_pos.z)))
 	
 	if abs(azimuth) > beam_width / 2:
 		return(false)
 	elif abs(elevation) > beam_width / 2:
 		return(false)
-	
+	# If target is within range, and in the cone then return true
 	return(true)
 
 func update_display():
-	display.radar_range = range_set / 1000 # Convert m to Km
+	display.radar_range = range_set
 	display.current_azimuth = target_azimuth
 	display.current_max_azimuth = azimuth_set
 	display.current_max_bars = bars_set
