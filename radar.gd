@@ -114,7 +114,12 @@ func check_beam(target: Node3D) -> bool:
 	var local_pos = antenna.to_local(target.global_position)
 	var azimuth = rad_to_deg(atan2(local_pos.x, -local_pos.z))
 	var elevation = rad_to_deg(atan2(local_pos.y, sqrt(local_pos.x * local_pos.x + local_pos.z * local_pos.z)))
+	var distance_to_target: float = antenna.global_position.distance_to(target.global_position)
 	
+	# Check if target is in range
+	if distance_to_target > range_set:
+		return(false)
+	# Check if target is in the cone
 	if abs(azimuth) > beam_width / 2:
 		return(false)
 	elif abs(elevation) > beam_width / 2:
