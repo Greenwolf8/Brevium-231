@@ -24,6 +24,7 @@ var current_max_bars: int = 0
 var current_bar: int = 0
 
 # Target information
+var radar_targets: Array = []
 var target_speed: float = 0.0
 var target_distance: float = 0.0
 

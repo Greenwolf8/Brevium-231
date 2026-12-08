@@ -32,11 +32,7 @@ var az_moving_dir: bool = true # True is moving towards right, false is moving t
 var target_azimuth: float = 0.0
 
 func _physics_process(delta: float) -> void:
-	for target in get_tree().get_nodes_in_group("radar_targets"):
-		if check_beam(target) == true:
-			if check_clear_path(target) == true:
-				var return_strength: float = calc_return(target)
-				print("bum found: ", target.name, ", return value: ", return_strength)
+	add_target_to_display()
 	
 	# Antenna movement
 	move_azimuth(delta)
@@ -132,3 +128,16 @@ func update_display():
 	display.current_max_azimuth = azimuth_set
 	display.current_max_bars = bars_set
 	display.current_bar = current_bar
+	display.display_gain = display_gain
+
+func add_target_to_display():
+	for target in get_tree().get_nodes_in_group("radar_targets"):
+		# Check if target is still valid
+		if !is_instance_valid(target):
+			return
+		if check_beam(target) == true:
+			if check_clear_path(target) == true:
+				var return_strength: float = calc_return(target)
+				var distance: float = antenna.global_position.distance_to(target.global_position)
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength}
+				display.radar_targets.append(blip)
