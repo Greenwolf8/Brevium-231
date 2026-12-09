@@ -45,10 +45,13 @@ func _physics_process(delta: float) -> void:
 	update_display()
 
 func move_azimuth(delta: float):
-	# If the current azimuth angle is at the max angle, move elevation function is called and the movement direction is swapped
-	if target_azimuth >= azimuth_set / 2 or target_azimuth <= -azimuth_set / 2:
+	# If the azimuth is currently outside the maximum azimuth, make sure it comes back and move elevation
+	if target_azimuth >= azimuth_set / 2 and az_moving_dir:
+		az_moving_dir = false
 		move_elevation()
-		az_moving_dir = !az_moving_dir
+	elif target_azimuth <= -azimuth_set / 2 and !az_moving_dir:
+		az_moving_dir = true
+		move_elevation()
 	# If the movement direction is right, add to the angle, vice versa for left
 	if az_moving_dir == true:
 		target_azimuth += azimuth_scan_speed * delta
