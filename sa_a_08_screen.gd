@@ -31,6 +31,7 @@ var target_speed: float = 0.0
 var target_distance: float = 0.0
 var target_blip_width: float = 12.5
 var target_blip_thickness: float = 5.0
+@onready var target_select_marker: Control = $"Selected marker"
 
 func _process(delta: float) -> void:
 	refresh_scan_lines()
@@ -72,7 +73,7 @@ func upd_label(label: Label, value, bonus: String = ""):
 func _on_return_layer_draw() -> void:
 	for target in radar_targets:
 		# Locate the position of the contact
-		var x: float = remap(target.azimuth_angle, -current_max_azimuth / 2, current_max_azimuth / 2, 0.0, 570.0)
+		var x: float = remap(target.azimuth_angle, -70.0, 70.0, 15.0, 555.0)
 		var y: float = remap(target.distance, 0.0, radar_range, 635.0, 85.0)
 		var blip_pos: Vector2 = Vector2(x, y)
 		# Blip colour / opacity
@@ -82,5 +83,4 @@ func _on_return_layer_draw() -> void:
 		return_layer.draw_line(blip_pos - Vector2(target_blip_width, 0.0), blip_pos + Vector2(target_blip_width, 0.0), blip_colour, target_blip_thickness)
 		# Check if target is the selected target, and paint lines on either side if it is
 		if target.selected == true:
-			return_layer.draw_line(blip_pos - Vector2(target_blip_width * 1.5, target_blip_width * 0.75), blip_pos - Vector2(target_blip_width * 1.5, -target_blip_width * 0.75), blip_colour, target_blip_thickness * 0.5)
-			return_layer.draw_line(blip_pos + Vector2(target_blip_width * 1.5, target_blip_width * 0.75), blip_pos + Vector2(target_blip_width * 1.5, -target_blip_width * 0.75), blip_colour, target_blip_thickness * 0.5)
+			target_select_marker.position = blip_pos

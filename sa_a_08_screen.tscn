@@ -35,8 +35,10 @@ offset_bottom = 720.0
 
 [node name="Container" type="Control" parent="." unique_id=471331206]
 anchors_preset = 0
-offset_right = 570.0
-offset_bottom = 720.0
+offset_left = -26.0
+offset_top = 4.0
+offset_right = 544.0
+offset_bottom = 724.0
 
 [node name="Radar azimuth label" type="Label" parent="Container" unique_id=735808506]
 modulate = Color(0, 1, 0, 1)
@@ -212,5 +214,24 @@ unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Selected marker" type="Control" parent="." unique_id=134920021]
+anchors_preset = 0
+offset_left = 380.0
+offset_top = 563.0
+offset_right = 383.0
+offset_bottom = 566.0
+
+[node name="L line" type="Line2D" parent="Selected marker" unique_id=396279166]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-22, -12.5)
+points = PackedVector2Array(0, 0, 0, 25)
+width = 3.0
+
+[node name="R line" type="Line2D" parent="Selected marker" unique_id=2039886008]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(22, -12.5)
+points = PackedVector2Array(0, 0, 0, 25)
+width = 3.0
 
 [connection signal="draw" from="Return layer" to="." method="_on_return_layer_draw"]
