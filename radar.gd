@@ -48,6 +48,11 @@ var auto_az_slew: float = 0.0
 var targets: Array = []
 var target_selected_id: int = -1
 
+var selector_pos: Vector2 = Vector2.ZERO
+var selector_move_speed: float = 3.0
+var selector_input: Vector2 = Vector2.ZERO
+var selector_range: float = 0.0
+
 func _physics_process(delta: float) -> void:
 	# Antenna movement
 	move_azimuth(delta)
@@ -59,11 +64,34 @@ func _physics_process(delta: float) -> void:
 	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 1000)
 	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 1000)
 	
+	if selector_input.x != 0.0:
+		selector_pos.x += selector_input.x * selector_move_speed
+	if selector_input.y != 0.0:
+		selector_pos.y += selector_input.y * selector_move_speed
+	
+	selector_pos.x = clamp(selector_pos.x, 24.0, display.size.x - 24.0)
+	selector_pos.y = clamp(selector_pos.y, 87.5, display.size.y - 87.5)
+	
+	# Find the azimuth of the selector
+	var selector_az: float = remap(selector_pos.x, display.size.x, 24.0, -69.0, 69.0)
+	# Find the range of the selector
+	selector_range = remap(selector_pos.y, 87.5, display.size.y - 87.5, range_set, 0.0)
+	
 	update_display()
 
 func _process(delta: float) -> void:
-	add_target_to_display()
-	target_selection()
+	if Input.is_action_pressed("ui_left"):
+		selector_input.x = -1.0
+	elif Input.is_action_pressed("ui_right"):
+		selector_input.x = 1.0
+	else:
+		selector_input.x = 0.0
+	if Input.is_action_pressed("ui_up"):
+		selector_input.y = -1.0
+	elif Input.is_action_pressed("ui_down"):
+		selector_input.y = 1.0
+	else:
+		selector_input.y = 0.0
 
 func move_azimuth(delta: float):
 	# If the azimuth is currently outside the maximum azimuth, make sure it comes back and move elevation

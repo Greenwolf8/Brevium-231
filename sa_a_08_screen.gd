@@ -30,12 +30,18 @@ var target_speed: float = 0.0
 var target_distance: float = 0.0
 var target_blip_width: float = 12.5
 var target_blip_thickness: float = 5.0
-@onready var target_select_marker: Control = $"Selected marker"
+
+# Target selection
+@onready var target_select_marker: Control = $"Selector marker"
+var target_selector_pos: Vector2 = Vector2.ZERO
 
 func _process(delta: float) -> void:
 	refresh_scan_lines()
 	refresh_labels()
 	return_layer.queue_redraw()
+	
+	# Match the selector position to the input
+	target_select_marker.position = target_selector_pos
 
 func refresh_scan_lines():
 	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
@@ -85,6 +91,3 @@ func calc_blip_alpha(return_power: float):
 	var effective_snr: float = snr_db + display_gain
 	
 	return clamp(remap(effective_snr, 3.0, 15.0, 0.0, 1.0), 0.0, 1.0)
-
-func select_target():
-	pass
