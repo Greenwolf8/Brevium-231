@@ -36,6 +36,7 @@ wavelength = 0.03
 transmitting_power = 13000.0
 antenna_gain = 39.8
 system_loss = 6.0
+background_noise_floor = "0.000000000000025"
 azimuth_scan_speed = 70.0
 bar_spacing = 1.5
 antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")

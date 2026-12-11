@@ -35,10 +35,8 @@ offset_bottom = 720.0
 
 [node name="Container" type="Control" parent="." unique_id=471331206]
 anchors_preset = 0
-offset_left = -26.0
-offset_top = 4.0
-offset_right = 544.0
-offset_bottom = 724.0
+offset_right = 570.0
+offset_bottom = 720.0
 
 [node name="Radar azimuth label" type="Label" parent="Container" unique_id=735808506]
 modulate = Color(0, 1, 0, 1)
@@ -95,8 +93,8 @@ width = 2.0
 
 [node name="Azimuth Scan Line" type="Line2D" parent="." unique_id=1397019020]
 self_modulate = Color(0, 1, 0, 0.7882353)
-position = Vector2(208.985, 75)
-points = PackedVector2Array(0, 0, 0, 238.31215, 0, 570)
+position = Vector2(0, 75)
+points = PackedVector2Array(0, 0, 0, 570)
 width = 5.0
 
 [node name="Elevation Scan Line L" type="Line2D" parent="." unique_id=957754431]

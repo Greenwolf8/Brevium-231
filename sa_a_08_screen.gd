@@ -24,6 +24,7 @@ var current_max_azimuth: float = 0.0
 var current_max_bars: int = 0
 var current_bar: int = 0
 var display_gain: float = 0.0
+var background_noise_floor: float = 0.0
 
 # Target information
 var radar_targets: Array = []
@@ -77,10 +78,24 @@ func _on_return_layer_draw() -> void:
 		var y: float = remap(target.distance, 0.0, radar_range, 635.0, 85.0)
 		var blip_pos: Vector2 = Vector2(x, y)
 		# Blip colour / opacity
-		var blip_alpha: float = clamp(remap(target.radar_return, 0.0, 0.00000000000000001 / display_gain, 0.0, 0.1), 0.0, 1.0)
+		var blip_alpha: float = calc_blip_alpha(target.radar_return)
 		var blip_colour: Color = Color(0.0, 1.0, 0.0, blip_alpha)
 		# Draw the blip
 		return_layer.draw_line(blip_pos - Vector2(target_blip_width, 0.0), blip_pos + Vector2(target_blip_width, 0.0), blip_colour, target_blip_thickness)
 		# Check if target is the selected target, and paint lines on either side if it is
 		if target.selected == true:
 			target_select_marker.position = blip_pos
+
+func calc_blip_alpha(return_power: float):
+	if return_power <= 0.0:
+		return(0.0)
+	
+	# Get the signal to noise ratio
+	var snr_linear: float = return_power / background_noise_floor
+	var snr_db: float = 10.0 * (log(snr_linear) / log(10.0))
+	var effective_snr: float = snr_db + display_gain
+	
+	return clamp(remap(effective_snr, 3.0, 15.0, 0.0, 1.0), 0.0, 1.0)
+
+func select_target():
+	pass

@@ -6,6 +6,7 @@ extends Node3D
 @export var transmitting_power: float # W
 @export var antenna_gain: float # dBi
 @export var system_loss: float # dB
+@export var background_noise_floor: String # W     Needs to be string because godot resets it to 0 if not. 
 
 # Azimuth/Elevation Sizes
 @export var azimuth_scan_speed: float # Degs/s
@@ -145,6 +146,7 @@ func update_display():
 	display.current_max_bars = bars_set
 	display.current_bar = current_bar
 	display.display_gain = display_gain
+	display.background_noise_floor = background_noise_floor.to_float()
 
 func add_target_to_display():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
