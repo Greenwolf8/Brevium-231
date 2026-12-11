@@ -48,12 +48,44 @@ var auto_az_slew: float = 0.0
 var targets: Array = []
 var target_selected_id: int = -1
 
+# RADAR Modes
+enum radar_mode {pulse_search, pulse_stt, acquire_lock, pulse_doppler_search}
+var current_mode: radar_mode = radar_mode.pulse_search
+
 var selector_pos: Vector2 = Vector2.ZERO
 var selector_move_speed: float = 3.0
 var selector_input: Vector2 = Vector2.ZERO
 var selector_range: float = 0.0
 
 func _physics_process(delta: float) -> void:
+	# If not trying to acquire lock, set auto slew to 0.0
+	if current_mode != radar_mode.acquire_lock:
+		auto_az_slew = 0.0
+		auto_el_slew = 0.0
+	
+	# Set the movement parameters depending on current mode
+	match current_mode:
+		radar_mode.pulse_search: # Pulse search mode
+			azimuth_set = azimuth_switch
+			elevation_slew = elevation_slew_switch
+			bars_set = bars_switch
+			azimuth_slew = azimuth_slew_switch
+			pulse_search_target()
+		
+		radar_mode.acquire_lock: # Acquiring lock
+			azimuth_set = 7
+			azimuth_slew = auto_az_slew
+			bars_set = 4
+			elevation_slew = auto_el_slew
+			acq_lck_search_target()
+		
+		radar_mode.pulse_stt: # Pulse single target track
+			azimuth_set = 0.0
+			azimuth_slew = auto_az_slew
+			bars_set = 1
+			elevation_slew = auto_el_slew
+			pulse_stt_search_target()
+	
 	# Antenna movement
 	move_azimuth(delta)
 	
@@ -76,6 +108,9 @@ func _physics_process(delta: float) -> void:
 	var selector_az: float = remap(selector_pos.x, display.size.x, 24.0, -69.0, 69.0)
 	# Find the range of the selector
 	selector_range = remap(selector_pos.y, 87.5, display.size.y - 87.5, range_set, 0.0)
+	
+	if Input.is_action_just_pressed("jump"):
+		single_target_search(selector_az)
 	
 	update_display()
 
@@ -192,8 +227,28 @@ func update_display():
 	display.current_elevation = elevation_mechanism.rotation_degrees.x
 	display.display_gain = display_gain
 	display.background_noise_floor = background_noise_floor.to_float()
+	display.target_selector_pos = selector_pos
 
-func add_target_to_display():
+func pulse_search_target():
+	for target in get_tree().get_nodes_in_group("radar_targets"):
+		# Check if target is still valid
+		if !is_instance_valid(target):
+			continue
+		# Check if target is in the beam
+		if check_beam(target) == true:
+			# Check if there is a clear path to the target
+			if check_clear_path(target) == true:
+				# Calculate the radar return and the distance of the target
+				var return_strength: float = calc_return(target)
+				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Add the new blip to the display
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": false}
+				display.radar_targets.append(blip)
+				
+				# After 3 seconds blip gets removed from screen
+				remove_blip(target.get_instance_id())
+
+func acq_lck_search_target():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		# Check if target is still valid
 		if !is_instance_valid(target):
@@ -203,40 +258,57 @@ func add_target_to_display():
 				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
-				# Check if this target is the selected target
-				var previously_selected: bool = false
+				if distance >= selector_range * 1.2 or distance <= selector_range * 0.8:
+					return
+				# Add the new blip to the display
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": true}
+				display.radar_targets.append(blip)
+				target_selected_id = target.get_instance_id()
+				current_mode = radar_mode.pulse_stt
+				# After 3 seconds blip gets removed from screen
+				remove_blip(target.get_instance_id(), 0.5)
+
+func pulse_stt_search_target():
+	for target in get_tree().get_nodes_in_group("radar_targets"):
+		# Check if target is still valid
+		if !is_instance_valid(target):
+			continue
+		if check_beam(target) == true:
+			if check_clear_path(target) == true:
+				# Calculate the radar return and the distance of the target
+				var return_strength: float = calc_return(target)
+				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Check if this is the selected target
+				var selected: bool = false
 				if target_selected_id == target.get_instance_id():
-					previously_selected = true
+					selected = true
+				else:
+					return
 				# Deselect all previous target blips if this target is selected
-				if previously_selected :
+				if selected:
 					for existing_blip in display.radar_targets:
 						existing_blip["selected"] = false
 				# Add the new blip to the display
-				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": previously_selected}
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": true}
 				display.radar_targets.append(blip)
-				
+				#calc_auto_slew()
 				# After 3 seconds blip gets removed from screen
-				remove_blip(target.get_instance_id())
+				remove_blip(target.get_instance_id(), 0.2)
 
-func remove_blip(target_id):
-	await get_tree().create_timer(track_aging_time).timeout
+func remove_blip(target_id, time: float = track_aging_time):
+	await get_tree().create_timer(time).timeout
 	var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target_id)
 	display.radar_targets.remove_at(index)
 
-
-func target_selection():
-	targets.clear()
-	# Remove duplicates of targets, and add to another array
-	var seen_id: Dictionary = {}
-	for target in display.radar_targets:
-		var id = target["id"]
-		if not seen_id.has(id):
-			seen_id[id] = true
-			targets.append(target)
-			# If there is no selected target, select this target
-			if target_selected_id == -1:
-				target_selected_id = id
+func single_target_search(azimuth: float):
+	if current_mode == radar_mode.acquire_lock:
+		return
+	auto_az_slew = azimuth
+	auto_el_slew = elevation_slew_switch
 	
-	# If the selected target is no longer in the array, reset the selected target to -1
-	if not seen_id.has(target_selected_id):
-		target_selected_id = -1
+	display.radar_targets.clear()
+	current_mode = radar_mode.acquire_lock
+	
+	await get_tree().create_timer(1.5).timeout
+	if current_mode == radar_mode.acquire_lock:
+		current_mode = radar_mode.pulse_search
