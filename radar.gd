@@ -169,11 +169,13 @@ func add_target_to_display():
 				display.radar_targets.append(blip)
 				
 				# After 3 seconds blip gets removed from screen
-				await get_tree().create_timer(track_aging_time).timeout
-				if !is_instance_valid(target):
-					return
-				var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target.get_instance_id())
-				display.radar_targets.remove_at(index)
+				remove_blip(target.get_instance_id())
+
+func remove_blip(target_id):
+	await get_tree().create_timer(track_aging_time).timeout
+	var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target_id)
+	display.radar_targets.remove_at(index)
+
 
 func target_selection():
 	targets.clear()
@@ -187,9 +189,7 @@ func target_selection():
 			# If there is no selected target, select this target
 			if target_selected_id == -1:
 				target_selected_id = id
-				target.selected = true
 	
 	# If the selected target is no longer in the array, reset the selected target to -1
 	if not seen_id.has(target_selected_id):
 		target_selected_id = -1
-	print(target_selected_id, seen_id)
