@@ -39,6 +39,8 @@ func _ready() -> void:
 	engine_burn_timer.start()
 
 func _physics_process(delta: float) -> void:
+	if !is_instance_valid(target):
+		return
 	var distance: float = global_position.distance_to(target.global_position)
 	
 	if abs(distance) < detonate_distance:

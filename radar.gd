@@ -21,7 +21,7 @@ extends Node3D
 var bars_set: int = 4
 var azimuth_set: float = 50
 var range_set: float = 10000.0
-var track_aging_time: float = 5.0
+var track_aging_time: float = 3
 var display_gain: float = 0.1
 
 # Elevation Variables
@@ -34,8 +34,6 @@ var az_moving_dir: bool = true # True is moving towards right, false is moving t
 var target_azimuth: float = 0.0
 
 func _physics_process(delta: float) -> void:
-	add_target_to_display()
-	
 	# Antenna movement
 	move_azimuth(delta)
 	
@@ -44,6 +42,8 @@ func _physics_process(delta: float) -> void:
 	
 	update_display()
 
+func _process(delta: float) -> void:
+	add_target_to_display()
 func move_azimuth(delta: float):
 	# If the azimuth is currently outside the maximum azimuth, make sure it comes back and move elevation
 	if target_azimuth >= azimuth_set / 2 and az_moving_dir:
@@ -144,14 +144,17 @@ func add_target_to_display():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		# Check if target is still valid
 		if !is_instance_valid(target):
-			return
+			continue
 		if check_beam(target) == true:
 			if check_clear_path(target) == true:
+				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength}
 				display.radar_targets.append(blip)
 				# After 3 seconds blip gets removed from screen
 				await get_tree().create_timer(track_aging_time).timeout
+				if !is_instance_valid(target):
+					return
 				var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target.get_instance_id())
 				display.radar_targets.remove_at(index)

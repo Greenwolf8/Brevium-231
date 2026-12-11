@@ -92,10 +92,10 @@ points = PackedVector2Array(0, 0, 0, 570)
 width = 2.0
 
 [node name="Azimuth Scan Line" type="Line2D" parent="." unique_id=1397019020]
-self_modulate = Color(0, 1, 0, 1)
-position = Vector2(0, 75)
-points = PackedVector2Array(0, 0, 0, 570)
-width = 2.0
+self_modulate = Color(0, 1, 0, 0.7882353)
+position = Vector2(208.985, 75)
+points = PackedVector2Array(0, 0, 0, 238.31215, 0, 570)
+width = 5.0
 
 [node name="Elevation Scan Line L" type="Line2D" parent="." unique_id=957754431]
 self_modulate = Color(0, 1, 0, 1)
