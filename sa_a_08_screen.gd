@@ -80,3 +80,7 @@ func _on_return_layer_draw() -> void:
 		var blip_colour: Color = Color(0.0, 1.0, 0.0, blip_alpha)
 		# Draw the blip
 		return_layer.draw_line(blip_pos - Vector2(target_blip_width, 0.0), blip_pos + Vector2(target_blip_width, 0.0), blip_colour, target_blip_thickness)
+		# Check if target is the selected target, and paint lines on either side if it is
+		if target.selected == true:
+			return_layer.draw_line(blip_pos - Vector2(target_blip_width * 1.5, target_blip_width * 0.75), blip_pos - Vector2(target_blip_width * 1.5, -target_blip_width * 0.75), blip_colour, target_blip_thickness * 0.5)
+			return_layer.draw_line(blip_pos + Vector2(target_blip_width * 1.5, target_blip_width * 0.75), blip_pos + Vector2(target_blip_width * 1.5, -target_blip_width * 0.75), blip_colour, target_blip_thickness * 0.5)
