@@ -19,23 +19,28 @@ extends Node3D
 @export var display: Control
 
 # Switches variables
-var range_set: float = 10000.0
-var track_aging_time: float = 3
-var display_gain: float = 0.1
 var elevation_slew_switch: float = 0.0
 var azimuth_slew_switch: float = 0.0
+var bars_switch: int = 4
+var azimuth_switch: float = 50.0
+var range_set: float = 50000
+var track_aging_time: float = 3.0
+var display_gain: float = 0.0
 
 # Elevation Variables
 var bars_set: int = 0
 var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
 var el_moving_dir: bool = true # False is moving down, true is moving up
+var elevation_movement: float = 0.0
 var target_elevation: float = 0.0
 var elevation_slew: float = 0.0
 var auto_el_slew: float = 0.0
 
 # Azimuth Variables
+var azimuth_set: float = 0.0
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
-var target_azimuth: float = 0.0
+var azimuth_movement: float = 0.0
+var target_azimuth:float = 0.0
 var azimuth_slew: float = 0.0
 var auto_az_slew: float = 0.0
 
@@ -62,23 +67,23 @@ func _process(delta: float) -> void:
 
 func move_azimuth(delta: float):
 	# If the azimuth is currently outside the maximum azimuth, make sure it comes back and move elevation
-	if target_azimuth >= azimuth_set / 2 and az_moving_dir:
+	if azimuth_movement >= azimuth_set / 2 and az_moving_dir:
 		az_moving_dir = false
 		move_elevation()
-	elif target_azimuth <= -azimuth_set / 2 and !az_moving_dir:
+	elif azimuth_movement <= -azimuth_set / 2 and !az_moving_dir:
 		az_moving_dir = true
 		move_elevation()
 	# If the movement direction is right, add to the angle, vice versa for left
 	if az_moving_dir == true:
-		target_azimuth += azimuth_scan_speed * delta
+		azimuth_movement += azimuth_scan_speed * delta
 	else:
-		target_azimuth -= azimuth_scan_speed * delta
+		azimuth_movement -= azimuth_scan_speed * delta
 
 func move_elevation():
 	# If the set number of bars is 1, no matter what the target elevation will be 0.0
 	if bars_set == 1:
 		current_bar = 0
-		target_elevation = current_bar * bar_spacing
+		elevation_movement = current_bar * bar_spacing
 		return
 	# Find out if number of total bars is odd or even
 	var even: bool = false
@@ -101,13 +106,13 @@ func move_elevation():
 		else:
 			current_bar = -1
 	# Set the target elevation degrees to the amount of bars * bar spacing
-	target_elevation = current_bar * bar_spacing
+	elevation_movement = current_bar * bar_spacing
 	# If the total bars is even, subtract half of the bar spacing so there is not gap in the middle
 	if even:
-		if target_elevation > 0.0:
-			target_elevation -= bar_spacing / 2
-		elif target_elevation < 0.0:
-			target_elevation += bar_spacing / 2
+		if elevation_movement > 0.0:
+			elevation_movement -= bar_spacing / 2
+		elif elevation_movement < 0.0:
+			elevation_movement += bar_spacing / 2
 
 func calc_return(target: Node3D) -> float:
 	# Get the distance to the target from the antenna
