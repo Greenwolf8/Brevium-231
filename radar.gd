@@ -156,6 +156,15 @@ func add_target_to_display():
 				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Check if this target is the selected target
+				var previously_selected: bool = false
+				if target_selected_id == target.get_instance_id():
+					previously_selected = true
+				# Deselect all previous target blips if this target is selected
+				if previously_selected :
+					for existing_blip in display.radar_targets:
+						existing_blip["selected"] = false
+				# Add the new blip to the display
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": previously_selected}
 				display.radar_targets.append(blip)
 				
