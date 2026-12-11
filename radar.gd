@@ -19,20 +19,25 @@ extends Node3D
 @export var display: Control
 
 # Switches variables
-var bars_set: int = 4
-var azimuth_set: float = 50
 var range_set: float = 10000.0
 var track_aging_time: float = 3
 var display_gain: float = 0.1
+var elevation_slew_switch: float = 0.0
+var azimuth_slew_switch: float = 0.0
 
 # Elevation Variables
+var bars_set: int = 0
 var current_bar: int = 2 # The bar that the elevation is currently on, top is 1, bottom is the bars_set variable
 var el_moving_dir: bool = true # False is moving down, true is moving up
 var target_elevation: float = 0.0
+var elevation_slew: float = 0.0
+var auto_el_slew: float = 0.0
 
 # Azimuth Variables
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
 var target_azimuth: float = 0.0
+var azimuth_slew: float = 0.0
+var auto_az_slew: float = 0.0
 
 # Target Variables
 var targets: Array = []
@@ -42,8 +47,12 @@ func _physics_process(delta: float) -> void:
 	# Antenna movement
 	move_azimuth(delta)
 	
-	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 100)
-	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 100)
+	# Add slew
+	target_azimuth = clamp(azimuth_movement + azimuth_slew, -70.0, 70.0)
+	target_elevation = clamp(elevation_movement + elevation_slew, -30.0, 30.0)
+	
+	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 1000)
+	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 1000)
 	
 	update_display()
 
