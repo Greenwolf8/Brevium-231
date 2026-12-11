@@ -33,6 +33,10 @@ var target_elevation: float = 0.0
 var az_moving_dir: bool = true # True is moving towards right, false is moving towards left
 var target_azimuth: float = 0.0
 
+# Target Variables
+var targets: Array = []
+var target_selected_id: int = -1
+
 func _physics_process(delta: float) -> void:
 	# Antenna movement
 	move_azimuth(delta)
@@ -44,6 +48,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	add_target_to_display()
+	target_selection()
+
 func move_azimuth(delta: float):
 	# If the azimuth is currently outside the maximum azimuth, make sure it comes back and move elevation
 	if target_azimuth >= azimuth_set / 2 and az_moving_dir:
@@ -150,11 +156,31 @@ func add_target_to_display():
 				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
-				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength}
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": previously_selected}
 				display.radar_targets.append(blip)
+				
 				# After 3 seconds blip gets removed from screen
 				await get_tree().create_timer(track_aging_time).timeout
 				if !is_instance_valid(target):
 					return
 				var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target.get_instance_id())
 				display.radar_targets.remove_at(index)
+
+func target_selection():
+	targets.clear()
+	# Remove duplicates of targets, and add to another array
+	var seen_id: Dictionary = {}
+	for target in display.radar_targets:
+		var id = target["id"]
+		if not seen_id.has(id):
+			seen_id[id] = true
+			targets.append(target)
+			# If there is no selected target, select this target
+			if target_selected_id == -1:
+				target_selected_id = id
+				target.selected = true
+	
+	# If the selected target is no longer in the array, reset the selected target to -1
+	if not seen_id.has(target_selected_id):
+		target_selected_id = -1
+	print(target_selected_id, seen_id)
