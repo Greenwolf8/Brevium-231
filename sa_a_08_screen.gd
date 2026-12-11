@@ -14,15 +14,13 @@ extends Control
 @export var range_label: Label
 @export var azimuth_angle_label: Label
 @export var elevation_bars_label: Label
-@export var target_distance_label: Label
-@export var target_speed_label: Label
 
 # RADAR information
 var radar_range: int = 0
 var current_azimuth: float = 0.0
 var current_max_azimuth: float = 0.0
 var current_max_bars: int = 0
-var current_bar: int = 0
+var current_elevation: float = 0
 var display_gain: float = 0.0
 var background_noise_floor: float = 0.0
 
@@ -43,10 +41,9 @@ func refresh_scan_lines():
 	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
 	max_azimuth_r.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 555.0)
 	
-	elevation_scan_line_l.position.y = 322.5 + (current_bar * 30)
-	elevation_scan_line_r.position.y = 322.5 + (current_bar * 30)
-	
-	azimuth_scan_line.position.x = remap(current_azimuth, -70.0, 70.0, 15.0, 555.0)
+	elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+	elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+	azimuth_scan_line.position.x = remap(current_azimuth, 70.0, -70.0, 15.0, 555.0)
 
 func refresh_labels():
 	# Radar range label:
@@ -56,14 +53,6 @@ func refresh_labels():
 	# Elevation max bars label:
 	upd_label(elevation_bars_label, current_max_bars)
 	# Target speed label:
-	upd_label(target_speed_label, target_speed, "m/s")
-	# Target distance label:
-	if target_distance > 999:
-		target_distance_label.text = str(snapped(target_distance / 1000, 0.1)) + "Km"
-	elif target_distance > 0.0:
-		target_distance_label.text = str(int(target_distance)) + "m"
-	else:
-		target_distance_label.text = "--"
 
 func upd_label(label: Label, value, bonus: String = ""):
 	if value > 0.0:
@@ -74,7 +63,7 @@ func upd_label(label: Label, value, bonus: String = ""):
 func _on_return_layer_draw() -> void:
 	for target in radar_targets:
 		# Locate the position of the contact
-		var x: float = remap(target.azimuth_angle, -70.0, 70.0, 15.0, 555.0)
+		var x: float = remap(target.azimuth_angle, 70.0, -70.0, 15.0, 555.0)
 		var y: float = remap(target.distance, 0.0, radar_range, 635.0, 85.0)
 		var blip_pos: Vector2 = Vector2(x, y)
 		# Blip colour / opacity

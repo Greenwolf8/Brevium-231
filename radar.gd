@@ -144,10 +144,10 @@ func check_beam(target: Node3D) -> bool:
 
 func update_display():
 	display.radar_range = range_set
-	display.current_azimuth = target_azimuth
+	display.current_azimuth = azimuth_mechanism.rotation_degrees.y
 	display.current_max_azimuth = azimuth_set
 	display.current_max_bars = bars_set
-	display.current_bar = current_bar
+	display.current_elevation = elevation_mechanism.rotation_degrees.x
 	display.display_gain = display_gain
 	display.background_noise_floor = background_noise_floor.to_float()
 
