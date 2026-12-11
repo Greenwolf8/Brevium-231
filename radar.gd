@@ -105,9 +105,12 @@ func calc_return(target: Node3D) -> float:
 	var distance: float = antenna.global_position.distance_to(target.global_position)
 	# Get the RCS from the target
 	var rcs: float = target.rcs
+	# Convert the antenna gain from dBi to linear
+	var antenna_linear_gain: float = pow(10.0, antenna_gain / 10.0)
+	# Convert the system loss from dB to linear
+	var system_loss_linear: float = pow(10.0, system_loss / 10.0)
 	# Do the extremely simple RADAR return calculation
-	var radar_return: float = (transmitting_power * (antenna_gain * antenna_gain) * (wavelength * wavelength) * rcs) / ((64 * (PI * PI * PI)) * (distance * distance * distance * distance) * system_loss)
-	
+	var radar_return: float = (transmitting_power * (antenna_linear_gain * antenna_linear_gain) * (wavelength * wavelength) * rcs) / ((64 * (PI * PI * PI)) * (distance * distance * distance * distance) * system_loss_linear)
 	return(radar_return)
 
 func check_clear_path(target: Node3D) -> bool:
