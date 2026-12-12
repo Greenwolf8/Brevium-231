@@ -112,7 +112,10 @@ func _physics_process(delta: float) -> void:
 	selector_range = selector_az_range.y
 	
 	if Input.is_action_just_pressed("jump"):
-		acq_lck(selector_az_range.x)
+		if current_mode == radar_mode.pulse_search:
+			acq_lck(selector_az_range.x)
+		elif current_mode == radar_mode.pulse_stt:
+			break_stt_lock()
 	
 	update_display()
 
@@ -343,3 +346,10 @@ func stt_auto_slew(target):
 	
 	auto_az_slew = clamp(azimuth, -70.0, 70.0)
 	auto_el_slew = clamp(elevation, -30.0, 30.0)
+
+func break_stt_lock():
+	if current_mode != radar_mode.pulse_stt:
+		return
+	for existing_blip in display.radar_targets:
+		existing_blip["selected"] = false
+	current_mode = radar_mode.pulse_search
