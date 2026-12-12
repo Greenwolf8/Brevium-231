@@ -52,8 +52,8 @@ var target_selected_id: int = -1
 enum radar_mode {pulse_search, pulse_stt, acquire_lock, pulse_doppler_search}
 var current_mode: radar_mode = radar_mode.pulse_search
 
-var selector_pos: Vector2 = Vector2.ZERO
 var selector_move_speed: float = 3.0
+var selector_az_range: Vector2 = Vector2.ZERO
 var selector_input: Vector2 = Vector2.ZERO
 var selector_range: float = 0.0
 
@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 			elevation_slew = elevation_slew_switch
 			bars_set = bars_switch
 			azimuth_slew = azimuth_slew_switch
+			
 			pulse_search_target()
 		
 		radar_mode.acquire_lock: # Acquiring lock
@@ -96,21 +97,14 @@ func _physics_process(delta: float) -> void:
 	elevation_mechanism.rotation_degrees.x = move_toward(elevation_mechanism.rotation_degrees.x, target_elevation, delta * 1000)
 	azimuth_mechanism.rotation_degrees.y = move_toward(azimuth_mechanism.rotation_degrees.y, target_azimuth, delta * 1000)
 	
-	if selector_input.x != 0.0:
-		selector_pos.x += selector_input.x * selector_move_speed
-	if selector_input.y != 0.0:
-		selector_pos.y += selector_input.y * selector_move_speed
+	selector_az_range.x = clamp(selector_az_range.x, -68.0, 68.0)
+	selector_az_range.y = clamp(selector_az_range.y, 0.0, range_set)
 	
-	selector_pos.x = clamp(selector_pos.x, 24.0, display.size.x - 24.0)
-	selector_pos.y = clamp(selector_pos.y, 87.5, display.size.y - 87.5)
-	
-	# Find the azimuth of the selector
-	var selector_az: float = remap(selector_pos.x, display.size.x, 24.0, -69.0, 69.0)
 	# Find the range of the selector
-	selector_range = remap(selector_pos.y, 87.5, display.size.y - 87.5, range_set, 0.0)
+	selector_range = selector_az_range.y
 	
 	if Input.is_action_just_pressed("jump"):
-		single_target_search(selector_az)
+		single_target_search(selector_az_range.x)
 	
 	update_display()
 
@@ -227,7 +221,7 @@ func update_display():
 	display.current_elevation = elevation_mechanism.rotation_degrees.x
 	display.display_gain = display_gain
 	display.background_noise_floor = background_noise_floor.to_float()
-	display.target_selector_pos = selector_pos
+	display.target_selector_pos = selector_az_range
 
 func pulse_search_target():
 	for target in get_tree().get_nodes_in_group("radar_targets"):

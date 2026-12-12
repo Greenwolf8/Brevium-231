@@ -41,7 +41,6 @@ func _process(delta: float) -> void:
 	return_layer.queue_redraw()
 	
 	# Match the selector position to the input
-	target_select_marker.position = target_selector_pos
 
 func refresh_scan_lines():
 	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
