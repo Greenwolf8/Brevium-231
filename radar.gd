@@ -72,7 +72,6 @@ func _physics_process(delta: float) -> void:
 			elevation_slew = elevation_slew_switch
 			bars_set = bars_switch
 			azimuth_slew = azimuth_slew_switch
-			
 			pulse_search_target()
 			
 			if selector_input.x != 0.0:
@@ -88,12 +87,15 @@ func _physics_process(delta: float) -> void:
 			acq_lck_search_target()
 		
 		radar_mode.pulse_stt: # Pulse single target track
-			pulse_stt_search_target()
 			azimuth_set = 4
 			azimuth_slew = auto_az_slew
 			bars_set = 1
 			elevation_slew = auto_el_slew
-	
+			pulse_stt_search_target()
+			if display.radar_targets.is_empty():
+				acq_lck(target_azimuth)
+			print(display.radar_targets)
+			
 	
 	# Antenna movement
 	move_azimuth(delta)
@@ -282,20 +284,24 @@ func pulse_stt_search_target():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		# Check if target is still valid
 		if !is_instance_valid(target):
+			acq_lck(target_azimuth)
 			return
 		if check_beam(target) == true:
 			if check_clear_path(target) == true:
-				# Calculate the radar return and the distance of the target
-				var return_strength: float = calc_return(target)
-				var distance: float = antenna.global_position.distance_to(target.global_position)
-				# Find the signal to noise ratio
-				var effective_snr: float = calc_snr(return_strength)
 				# Check if this is the selected target
 				var selected: bool = false
 				if target_selected_id == target.get_instance_id():
 					selected = true
 				else:
 					return
+				# Calculate the radar return and the distance of the target
+				var return_strength: float = calc_return(target)
+				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Find the signal to noise ratio
+				var effective_snr: float = calc_snr(return_strength)
+				# If the signal to noise ratio falls to 0.0, the lock is lost
+				if effective_snr <= 0.0:
+					acq_lck(target_azimuth)
 				# Deselect all previous target blips if this target is selected
 				if selected:
 					for existing_blip in display.radar_targets:
@@ -309,6 +315,9 @@ func pulse_stt_search_target():
 				display.radar_targets.append(blip)
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id(), 0.5)
+			else:
+				# If the target becomes obstructed, try to obtain the lock again
+				acq_lck(target_azimuth)
 
 func calc_snr(return_power: float):
 	if return_power <= 0.0:
@@ -327,8 +336,6 @@ func remove_blip(target_id, time: float = track_aging_time):
 	display.radar_targets.remove_at(index)
 
 func acq_lck(azimuth: float):
-	if current_mode != radar_mode.pulse_search:
-		return
 	auto_az_slew = azimuth
 	auto_el_slew = elevation_slew_switch
 	
