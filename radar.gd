@@ -17,6 +17,7 @@ extends Node3D
 @export var elevation_mechanism: Node3D
 @export var azimuth_mechanism: Node3D
 @export var display: Control
+@export var connection_joint: Node3D
 
 # Switches variables
 var elevation_slew_switch: float = 0.0
@@ -59,7 +60,7 @@ var selector_range: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	# If not trying to acquire lock, set auto slew to 0.0
-	if current_mode != radar_mode.acquire_lock:
+	if current_mode == radar_mode.pulse_search:
 		auto_az_slew = 0.0
 		auto_el_slew = 0.0
 	
@@ -81,11 +82,12 @@ func _physics_process(delta: float) -> void:
 			acq_lck_search_target()
 		
 		radar_mode.pulse_stt: # Pulse single target track
-			azimuth_set = 0.0
+			pulse_stt_search_target()
+			azimuth_set = 4
 			azimuth_slew = auto_az_slew
 			bars_set = 1
 			elevation_slew = auto_el_slew
-			pulse_stt_search_target()
+	
 	
 	# Antenna movement
 	move_azimuth(delta)
@@ -288,10 +290,13 @@ func pulse_stt_search_target():
 				if selected:
 					for existing_blip in display.radar_targets:
 						existing_blip["selected"] = false
+				# Move the selector over the target
+				selector_az_range = Vector2(target_azimuth, distance)
+				# Move the antenna to the target to keep track
+				stt_auto_slew(target)
 				# Add the new blip to the display
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": true}
 				display.radar_targets.append(blip)
-				#calc_auto_slew()
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id(), 0.2)
 func calc_snr(return_power: float):
@@ -322,3 +327,11 @@ func single_target_search(azimuth: float):
 	await get_tree().create_timer(1.5).timeout
 	if current_mode == radar_mode.acquire_lock:
 		current_mode = radar_mode.pulse_search
+
+func stt_auto_slew(target):
+	var local_pos = connection_joint.to_local(target.global_position)
+	var azimuth = -rad_to_deg(atan2(local_pos.x, -local_pos.z))
+	var elevation = rad_to_deg(atan2(local_pos.y, sqrt(local_pos.x * local_pos.x + local_pos.z * local_pos.z)))
+	
+	auto_az_slew = clamp(azimuth, -70.0, 70.0)
+	auto_el_slew = clamp(elevation, -30.0, 30.0)

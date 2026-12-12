@@ -41,8 +41,18 @@ func _process(delta: float) -> void:
 	return_layer.queue_redraw()
 	
 	# Match the selector position to the input
+	target_select_marker.position.x = remap(target_selector_pos.x, 68.0, -68.0, 24.0, 546.0)
+	target_select_marker.position.y = remap(target_selector_pos.y, radar_range, 0.0, 87.5, 633.5)
 
 func refresh_scan_lines():
+	if current_radar_mode == radar_modes.pulse_stt:
+		azimuth_scan_line.position.x = 0.0
+		max_azimuth_l.position.x = 0.0
+		max_azimuth_r.position.x = 570
+		elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+		elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+		return
+	
 	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
 	max_azimuth_r.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 555.0)
 	
