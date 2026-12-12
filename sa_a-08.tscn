@@ -29,7 +29,7 @@ resource_local_to_scene = true
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_mha51")
 
-[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism", "display")]
+[node name="SA_A-08" type="Node3D" unique_id=17232411 node_paths=PackedStringArray("antenna", "elevation_mechanism", "azimuth_mechanism", "display", "connection_joint")]
 script = ExtResource("1_qiact")
 beam_width = 1.75
 wavelength = 0.03
@@ -43,8 +43,9 @@ antenna = NodePath("Elevation mechanism/Azimuth mechanism/Dish")
 elevation_mechanism = NodePath("Elevation mechanism")
 azimuth_mechanism = NodePath("Elevation mechanism/Azimuth mechanism")
 display = NodePath("SubViewport/SA_A-08 Screen")
+connection_joint = NodePath("Body")
 
-[node name="Electronics" type="MeshInstance3D" parent="." unique_id=767787876]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=767787876]
 mesh = SubResource("BoxMesh_37h8o")
 
 [node name="Elevation mechanism" type="MeshInstance3D" parent="." unique_id=968353125]
@@ -62,8 +63,14 @@ mesh = SubResource("CylinderMesh_mha51")
 skeleton = NodePath("../../..")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1047177349]
-transform = Transform3D(-0.4123476, 0.23154247, -0.8811115, 7.450581e-09, 0.9671633, 0.25415555, 0.9110266, 0.10480043, -0.3988075, -5.0319786, 2.533065, -4.4665184)
+transform = Transform3D(0.98574793, 0.014666779, -0.16758852, -0.015571736, 0.9998705, -0.004087045, 0.1675068, 0.006638459, 0.98584855, -2.4020667, 1.4441513, -0.2277739)
 current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=1265398674]
+transform = Transform3D(0.995964, -0.08957061, 0.005698107, 0.0025147647, -0.035612877, -0.99936247, 0.089716524, 0.9953436, -0.03524394, 1.1308688, 0.093081, -1.4566975)
+mesh = SubResource("PlaneMesh_37h8o")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_37h8o")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1369994388]
 size = Vector2i(570, 720)
@@ -73,8 +80,3 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1265398674]
-transform = Transform3D(-0.48915142, -0.8483205, -0.20269063, 0.025234146, 0.21852866, -0.9755042, 0.87183374, -0.48228404, -0.08548695, -4.1932244, 2.252862, -2.84557)
-mesh = SubResource("PlaneMesh_37h8o")
-surface_material_override/0 = SubResource("StandardMaterial3D_37h8o")
