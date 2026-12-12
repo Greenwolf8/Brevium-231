@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	selector_range = selector_az_range.y
 	
 	if Input.is_action_just_pressed("jump"):
-		single_target_search(selector_az_range.x)
+		acq_lck(selector_az_range.x)
 	
 	update_display()
 
@@ -224,6 +224,7 @@ func update_display():
 	display.display_gain = display_gain
 	display.background_noise_floor = background_noise_floor.to_float()
 	display.target_selector_pos = selector_az_range
+	display.current_radar_mode = current_mode
 
 func pulse_search_target():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
@@ -272,7 +273,7 @@ func pulse_stt_search_target():
 	for target in get_tree().get_nodes_in_group("radar_targets"):
 		# Check if target is still valid
 		if !is_instance_valid(target):
-			continue
+			return
 		if check_beam(target) == true:
 			if check_clear_path(target) == true:
 				# Calculate the radar return and the distance of the target
@@ -298,7 +299,8 @@ func pulse_stt_search_target():
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": true}
 				display.radar_targets.append(blip)
 				# After 3 seconds blip gets removed from screen
-				remove_blip(target.get_instance_id(), 0.2)
+				remove_blip(target.get_instance_id(), 0.5)
+
 func calc_snr(return_power: float):
 	if return_power <= 0.0:
 		return 0.0
@@ -315,8 +317,8 @@ func remove_blip(target_id, time: float = track_aging_time):
 	var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target_id)
 	display.radar_targets.remove_at(index)
 
-func single_target_search(azimuth: float):
-	if current_mode == radar_mode.acquire_lock:
+func acq_lck(azimuth: float):
+	if current_mode != radar_mode.pulse_search:
 		return
 	auto_az_slew = azimuth
 	auto_el_slew = elevation_slew_switch

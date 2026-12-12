@@ -23,6 +23,8 @@ var current_max_bars: int = 0
 var current_elevation: float = 0
 var display_gain: float = 0.0
 var background_noise_floor: float = 0.0
+var current_radar_mode: int = 0
+enum radar_modes {pulse_search, pulse_stt, acquire_lock, pulse_doppler_search}
 
 # Target information
 var radar_targets: Array = []
@@ -45,20 +47,30 @@ func _process(delta: float) -> void:
 	target_select_marker.position.y = remap(target_selector_pos.y, radar_range, 0.0, 87.5, 633.5)
 
 func refresh_scan_lines():
-	if current_radar_mode == radar_modes.pulse_stt:
-		azimuth_scan_line.position.x = 0.0
-		max_azimuth_l.position.x = 0.0
-		max_azimuth_r.position.x = 570
-		elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
-		elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
-		return
-	
-	max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
-	max_azimuth_r.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 555.0)
-	
-	elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
-	elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
-	azimuth_scan_line.position.x = remap(current_azimuth, 70.0, -70.0, 15.0, 555.0)
+	match current_radar_mode:
+		radar_modes.pulse_stt:
+			azimuth_scan_line.position.x = 0.0
+			max_azimuth_l.position.x = 0.0
+			max_azimuth_r.position.x = 570
+			elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			return
+		
+		radar_modes.pulse_search:
+			azimuth_scan_line.position.x = remap(current_azimuth, 70.0, -70.0, 15.0, 555.0)
+			max_azimuth_l.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 15.0)
+			max_azimuth_r.position.x = remap(current_max_azimuth / 2, 0.0, 70.0, 285.0, 555.0)
+			elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			return
+		
+		radar_modes.acquire_lock:
+			azimuth_scan_line.position.x = remap(current_azimuth, 70.0, -70.0, 15.0, 555.0)
+			max_azimuth_l.position.x = 0.0
+			max_azimuth_r.position.x = 570
+			elevation_scan_line_l.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			elevation_scan_line_r.position.y = remap(current_elevation, -30.0, 30.0, 570.0, 75.0)
+			return
 
 func refresh_labels():
 	# Radar range label:
