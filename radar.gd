@@ -241,8 +241,10 @@ func pulse_search_target():
 				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Find the signal to noise ratio
+				var effective_snr: float = calc_snr(return_strength)
 				# Add the new blip to the display
-				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": false}
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": false}
 				display.radar_targets.append(blip)
 				
 				# After 3 seconds blip gets removed from screen
@@ -260,8 +262,10 @@ func acq_lck_search_target():
 				var distance: float = antenna.global_position.distance_to(target.global_position)
 				if distance >= selector_range * 1.2 or distance <= selector_range * 0.8:
 					return
+				# Find the signal to noise ratio
+				var effective_snr: float = calc_snr(return_strength)
 				# Add the new blip to the display
-				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": true}
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": true}
 				display.radar_targets.append(blip)
 				target_selected_id = target.get_instance_id()
 				current_mode = radar_mode.pulse_stt
@@ -278,6 +282,8 @@ func pulse_stt_search_target():
 				# Calculate the radar return and the distance of the target
 				var return_strength: float = calc_return(target)
 				var distance: float = antenna.global_position.distance_to(target.global_position)
+				# Find the signal to noise ratio
+				var effective_snr: float = calc_snr(return_strength)
 				# Check if this is the selected target
 				var selected: bool = false
 				if target_selected_id == target.get_instance_id():
@@ -289,11 +295,21 @@ func pulse_stt_search_target():
 					for existing_blip in display.radar_targets:
 						existing_blip["selected"] = false
 				# Add the new blip to the display
-				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "radar_return": return_strength, "selected": true}
+				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": true}
 				display.radar_targets.append(blip)
 				#calc_auto_slew()
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id(), 0.2)
+func calc_snr(return_power: float):
+	if return_power <= 0.0:
+		return 0.0
+	
+	# Get the signal to noise ratio
+	var snr_linear: float = return_power / background_noise_floor.to_float()
+	var snr_db: float = 10.0 * (log(snr_linear) / log(10.0))
+	var effective_snr: float = snr_db + display_gain
+	
+	return effective_snr
 
 func remove_blip(target_id, time: float = track_aging_time):
 	await get_tree().create_timer(time).timeout
