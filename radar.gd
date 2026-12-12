@@ -53,8 +53,8 @@ var target_selected_id: int = -1
 enum radar_mode {pulse_search, pulse_stt, acquire_lock, pulse_doppler_search}
 var current_mode: radar_mode = radar_mode.pulse_search
 
-var selector_move_speed: float = 3.0
 var selector_az_range: Vector2 = Vector2.ZERO
+var selector_move_speed: float = 0.5
 var selector_input: Vector2 = Vector2.ZERO
 var selector_range: float = 0.0
 
@@ -64,6 +64,7 @@ func _physics_process(delta: float) -> void:
 		auto_az_slew = 0.0
 		auto_el_slew = 0.0
 	
+	selector_input = selector_input.normalized()
 	# Set the movement parameters depending on current mode
 	match current_mode:
 		radar_mode.pulse_search: # Pulse search mode
@@ -73,6 +74,11 @@ func _physics_process(delta: float) -> void:
 			azimuth_slew = azimuth_slew_switch
 			
 			pulse_search_target()
+			
+			if selector_input.x != 0.0:
+				selector_az_range.x += selector_input.x
+			if selector_input.y != 0.0:
+				selector_az_range.y += selector_input.y * selector_move_speed * range_set * delta
 		
 		radar_mode.acquire_lock: # Acquiring lock
 			azimuth_set = 7
@@ -112,15 +118,15 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("ui_left"):
-		selector_input.x = -1.0
-	elif Input.is_action_pressed("ui_right"):
 		selector_input.x = 1.0
+	elif Input.is_action_pressed("ui_right"):
+		selector_input.x = -1.0
 	else:
 		selector_input.x = 0.0
 	if Input.is_action_pressed("ui_up"):
-		selector_input.y = -1.0
-	elif Input.is_action_pressed("ui_down"):
 		selector_input.y = 1.0
+	elif Input.is_action_pressed("ui_down"):
+		selector_input.y = -1.0
 	else:
 		selector_input.y = 0.0
 
