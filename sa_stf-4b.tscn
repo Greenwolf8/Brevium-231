@@ -9,6 +9,9 @@ format = 3
 
 [node name="SA_STF-4b" type="Node3D" unique_id=471216063]
 script = ExtResource("1_bqtf3")
+search_max_time = 0.5
+track_max_time = 0.05
+launch_max_time = 0.01
 
 [node name="tone_1" type="AudioStreamPlayer3D" parent="." unique_id=1667678367]
 stream = SubResource("AudioStreamWAV_tujfq")

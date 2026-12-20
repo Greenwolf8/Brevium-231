@@ -314,6 +314,8 @@ func pulse_stt_search_target():
 				# Add the new blip to the display
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": true}
 				display.radar_targets.append(blip)
+				# Ping the RWR of the target, unless it does not have one
+				ping_rwr(target)
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id(), 0.5)
 			else:

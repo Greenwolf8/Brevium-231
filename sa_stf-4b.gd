@@ -97,14 +97,13 @@ func calc_threat(angle: Vector2):
 	for threat in tracked_threats:
 		if threat.angle >= angle - Vector2(10.0, 10.0) and threat.angle <= angle + Vector2(10.0, 10.0):
 			var new_threat_type: int = threat_state.none
-			var time_diff: float = time_now - threat.last_ping
+			var time_diff: float = time_now - threat.last_ping	
 			if time_diff <= launch_max_time:
 				new_threat_type = threat_state.launch
 			elif time_diff <= track_max_time:
 				new_threat_type = threat_state.track
 			elif time_diff <= search_max_time:
 				new_threat_type = threat_state.search
-			
 			threat.angle = angle
 			threat.threat_type = new_threat_type
 			threat.last_ping = time_now
