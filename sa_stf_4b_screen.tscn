@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://da1rklrxpuebt"]
+
+[node name="sa_stf-4b_screen" type="Control" unique_id=1373663084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -602.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=442551954]
+layout_mode = 0
+offset_right = 550.0
+offset_bottom = 550.0
+color = Color(0, 0, 0, 1)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1218924850]
