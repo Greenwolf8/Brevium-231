@@ -23,8 +23,8 @@ extends Node3D
 var elevation_slew_switch: float = 0.0
 var azimuth_slew_switch: float = 0.0
 var bars_switch: int = 4
-var azimuth_switch: float = 50.0
-var range_set: float = 50000
+var azimuth_switch: float = 100.0
+var range_set: float = 20000
 var track_aging_time: float = 3.0
 var display_gain: float = 0.0
 
@@ -94,8 +94,6 @@ func _physics_process(delta: float) -> void:
 			pulse_stt_search_target()
 			if display.radar_targets.is_empty():
 				acq_lck(target_azimuth)
-			print(display.radar_targets)
-			
 	
 	# Antenna movement
 	move_azimuth(delta)
@@ -254,7 +252,8 @@ func pulse_search_target():
 				# Add the new blip to the display
 				var blip: Dictionary = {"id": target.get_instance_id(), "distance": distance,"azimuth_angle": target_azimuth, "effective_snr": effective_snr, "selected": false}
 				display.radar_targets.append(blip)
-				
+				# Ping the RWR of the target, unless it does not have one
+				ping_rwr(target)
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id())
 
@@ -277,6 +276,8 @@ func acq_lck_search_target():
 				display.radar_targets.append(blip)
 				target_selected_id = target.get_instance_id()
 				current_mode = radar_mode.pulse_stt
+				# Ping the RWR of the target, unless it does not have one
+				ping_rwr(target)
 				# After 3 seconds blip gets removed from screen
 				remove_blip(target.get_instance_id(), 0.5)
 
@@ -360,3 +361,7 @@ func break_stt_lock():
 	for existing_blip in display.radar_targets:
 		existing_blip["selected"] = false
 	current_mode = radar_mode.pulse_search
+
+func ping_rwr(target):
+	if target.has_method("ping_rwr"):
+		target.ping_rwr(global_position)
