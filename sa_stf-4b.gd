@@ -21,7 +21,6 @@ var tracked_threats: Array = []
 # Audios
 @onready var tone_1: AudioStreamPlayer3D = $tone_1
 @onready var tone_2: AudioStreamPlayer3D = $tone_2
-@onready var tone_3: AudioStreamPlayer3D = $tone_3
 
 # Timers
 @onready var track_timer: Timer = $track_timer
