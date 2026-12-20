@@ -64,7 +64,6 @@ skeleton = NodePath("../../..")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1047177349]
 transform = Transform3D(0.98574793, 0.014666779, -0.16758852, -0.015571736, 0.9998705, -0.004087045, 0.1675068, 0.006638459, 0.98584855, -2.4020667, 1.4441513, -0.2277739)
-current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=1265398674]
 transform = Transform3D(0.995964, -0.08957061, 0.005698107, 0.0025147647, -0.035612877, -0.99936247, 0.089716524, 0.9953436, -0.03524394, 1.1308688, 0.093081, -1.4566975)
