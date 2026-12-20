@@ -1,11 +1,9 @@
 extends Node
 
 enum threat_state {none, search, track, launch}
-#var threat_types: Array = []
 var launched: bool = false
-
-#var tracked_emitters: Dictionary = {}
 var tracked_threats: Array = []
+
 # Amounts of max tiem allowed between pulses for it to be considered each
 @export var search_max_time: float
 @export var track_max_time: float

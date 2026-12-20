@@ -335,8 +335,9 @@ func calc_snr(return_power: float):
 
 func remove_blip(target_id, time: float = track_aging_time):
 	await get_tree().create_timer(time).timeout
-	var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target_id)
-	display.radar_targets.remove_at(index)
+	if display.radar_targets != []:
+		var index = display.radar_targets.find_custom(func(blib): return blib.get("id") == target_id)
+		display.radar_targets.remove_at(index)
 
 func acq_lck(azimuth: float):
 	auto_az_slew = azimuth
