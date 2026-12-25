@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ci2o2j61x20tt" path="res://engines.gd" id="5_3rtg3"]
 [ext_resource type="Script" uid="uid://dnp1lk4mebgvw" path="res://apu_2_systems.gd" id="5_5rlg0"]
 [ext_resource type="Script" uid="uid://d0h4xrqcaxdht" path="res://engineer_camera.gd" id="6_eg1o6"]
+[ext_resource type="Script" uid="uid://h3xwhett4sw0" path="res://rcs_systems.gd" id="7_tyaxh"]
 [ext_resource type="Script" uid="uid://r1xa4spg1v07" path="res://Switch Scripts/bat_1_switch.gd" id="8_kjloy"]
 [ext_resource type="Script" uid="uid://b0tdmaaw2wk07" path="res://pilot_camera.gd" id="9_2j7jb"]
 [ext_resource type="Script" uid="uid://vnbrnopfabsm" path="res://Switch Scripts/ess_bat_switch.gd" id="9_yr5mi"]
@@ -365,20 +366,26 @@ script = ExtResource("3_ka41p")
 unique_name_in_owner = true
 script = ExtResource("5_3rtg3")
 
-[node name="RCS Systems" type="Node" parent="." unique_id=1092304011]
+[node name="RCS Systems" type="Node" parent="." unique_id=1092304011 node_paths=PackedStringArray("fdl_thrusters", "fld_thrusters", "fdr_thrusters", "frd_thrusters", "ftl_thrusters", "flu_thrusters", "ftr_thrusters", "fru_thrusters", "bll_thrusters", "bld_thrusters", "blr_thrusters", "brd_thrusters", "brl_thrusters", "blu_thrusters", "brr_thrusters", "bru_thrusters")]
 unique_name_in_owner = true
-
-[node name="eng_1_exit" type="Marker3D" parent="." unique_id=1714917458]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.176491, 0.060631752, 17.960464)
-
-[node name="eng_2_exit" type="Marker3D" parent="." unique_id=1233152012]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1872196, 0.060631752, 17.960464)
-
-[node name="eng_3_exit" type="Marker3D" parent="." unique_id=1714755998]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0, 16.586657)
+script = ExtResource("7_tyaxh")
+fdl_thrusters = NodePath("../RCS exits/FDL")
+fld_thrusters = NodePath("../RCS exits/FLD")
+fdr_thrusters = NodePath("../RCS exits/FDR")
+frd_thrusters = NodePath("../RCS exits/FRD")
+ftl_thrusters = NodePath("../RCS exits/FTL")
+flu_thrusters = NodePath("../RCS exits/FLU")
+ftr_thrusters = NodePath("../RCS exits/FTR")
+fru_thrusters = NodePath("../RCS exits/FRU")
+bll_thrusters = NodePath("../RCS exits/BLL")
+bld_thrusters = NodePath("../RCS exits/BLD")
+blr_thrusters = NodePath("../RCS exits/BLR")
+brd_thrusters = NodePath("../RCS exits/BRD")
+brl_thrusters = NodePath("../RCS exits/BRL")
+blu_thrusters = NodePath("../RCS exits/BLU")
+brr_thrusters = NodePath("../RCS exits/BRR")
+bru_thrusters = NodePath("../RCS exits/BRU")
+thrust_per = 315.0
 
 [node name="Engineer Camera" type="Camera3D" parent="." unique_id=2017853934]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3, 4.2, -30.3)
@@ -648,6 +655,86 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0
 
 [node name="Engineer Terminal Exit Pos" type="Marker3D" parent="." unique_id=257673166]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.06860185, 2.9, -30.3)
+
+[node name="RCS exits" type="Node3D" parent="." unique_id=199205907]
+
+[node name="FDL" type="Marker3D" parent="RCS exits" unique_id=280132295]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.575239, -0.08255525, -45.359142)
+
+[node name="FLD" type="Marker3D" parent="RCS exits" unique_id=1613664629]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.59136754, -0.77657026, -45.359142)
+
+[node name="FDR" type="Marker3D" parent="RCS exits" unique_id=299320105]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.594388, -0.08255525, -45.359142)
+
+[node name="FRD" type="Marker3D" parent="RCS exits" unique_id=717088163]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6070781, -0.77657026, -45.359142)
+
+[node name="FTL" type="Marker3D" parent="RCS exits" unique_id=218486332]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9195675, 0.99574786, -45.359142)
+
+[node name="FLU" type="Marker3D" parent="RCS exits" unique_id=670313312]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.59136754, 1.7697835, -45.359142)
+
+[node name="FTR" type="Marker3D" parent="RCS exits" unique_id=157317376]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9147189, 0.99574786, -45.359142)
+
+[node name="FRU" type="Marker3D" parent="RCS exits" unique_id=2117926087]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.6070781, 1.7697835, -45.359142)
+
+[node name="BLL" type="Marker3D" parent="RCS exits" unique_id=1461500266]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -38.96887, -0.7329624, 15.087793)
+
+[node name="BLD" type="Marker3D" parent="RCS exits" unique_id=470689242]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.875861, -0.66451335, 17.136345)
+
+[node name="BLR" type="Marker3D" parent="RCS exits" unique_id=872166157]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.156088, 0.07622008, 16.146751)
+
+[node name="BRD" type="Marker3D" parent="RCS exits" unique_id=498142972]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3.83997, -0.66243255, 17.12606)
+
+[node name="BRL" type="Marker3D" parent="RCS exits" unique_id=1124975055]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.114569, 0.064193845, 16.086967)
+
+[node name="BLU" type="Marker3D" parent="RCS exits" unique_id=1572716100]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -3.861107, 0.8112901, 17.114063)
+
+[node name="BRR" type="Marker3D" parent="RCS exits" unique_id=1818757404]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.983273, -0.7455784, 15.085889)
+
+[node name="BRU" type="Marker3D" parent="RCS exits" unique_id=537199468]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 3.877235, 0.7911911, 17.153715)
+
+[node name="Engine exits" type="Node3D" parent="." unique_id=198994635]
+
+[node name="eng_1_exit" type="Marker3D" parent="Engine exits" unique_id=1714917458]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.176491, 0.060631752, 17.960464)
+
+[node name="eng_2_exit" type="Marker3D" parent="Engine exits" unique_id=1233152012]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1872196, 0.060631752, 17.960464)
+
+[node name="eng_3_exit" type="Marker3D" parent="Engine exits" unique_id=1714755998]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0, 16.586657)
 
 [node name="AVRO_VULCAN" parent="." unique_id=1619073447 instance=ExtResource("1_30her")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.951, -55.28)
