@@ -139,3 +139,5 @@ func engines_flight_assist():
 				engines_requested = -20.0
 
 
+func apply_rcs_forces(location: Marker3D, thrust: Vector3):
+	apply_force(-location.transform.basis.z * thrust, location.position)
