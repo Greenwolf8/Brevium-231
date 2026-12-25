@@ -43,8 +43,15 @@ var yaw_input: float = 0.0
 var up_down_input: float = 0.0
 var left_right_input: float = 0.0
 
+# Ship reference
+@onready var ship: RigidBody3D = $".."
+
+# Thruster specs
+@export var thrust_per: float = 0.0 # N
+
 func _process(delta: float) -> void:
 	calc_thrusters_req_out()
+	calc_thruster_thrust()
 
 func calc_thrusters_req_out():
 	# Reset req_out of all thrusters to 0.0
@@ -151,3 +158,52 @@ func calc_thrusters_req_out():
 	brr_thrusters_req_out = clamp(brr_thrusters_req_out, 0.0, 1.0)
 	bru_thrusters_req_out = clamp(bru_thrusters_req_out, 0.0, 1.0)
 
+func calc_thruster_thrust():
+	if fdl_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(fdl_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if fld_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(fld_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if fdr_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(fdr_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if frd_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(frd_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if ftl_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(ftl_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if flu_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(flu_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if ftr_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(ftr_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if fru_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(fru_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if bll_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(bll_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if bld_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(bld_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if blr_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(blr_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if brd_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(brd_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if brl_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(brl_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if blu_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(blu_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if brr_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(brr_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
+	if bru_thrusters_req_out == 1.0:
+		# Send the thrust back to the ship
+		ship.apply_rcs_forces(bru_thrusters, Vector3(0.0, 0.0, thrust_per * 2))
