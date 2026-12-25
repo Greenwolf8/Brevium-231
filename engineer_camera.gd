@@ -4,12 +4,13 @@ var interaction_layer:float = 32768
 var max_distance: float = 100
 
 # Transforms when camera is being entered
-var starting_pos: Vector3 = Vector3(1.77,4.16,-25.72)
-var starting_rot: Vector3 = Vector3(0.0, -180, 0.0)
+var starting_pos: Vector3 = Vector3(0.3,4.2,-30.3)
+var starting_rot: Vector3 = Vector3(0.0, -90.0, 0.0)
 
 # Transforms when camera is zoomed in
-var fuel_elec_pos: Vector3 = Vector3(2.065, 3.96, -25.2)
-var fuel_elec_rot: Vector3 = Vector3(-20.4, -180, 0.0)
+var fuel_elec_pos: Vector3 = Vector3(1.027, 3.895, -30.84)
+var fuel_elec_rot: Vector3 = Vector3(-20.4, -90.0, 0.0)
+var fuel_elec_fov: float = 50.0
 
 var zoomed_in: bool = false
 var tween_time: float = 0.25
@@ -58,7 +59,7 @@ func cockpit_raycast():
 				tween_fov.set_trans(Tween.TRANS_SINE)
 				tween_pos.tween_property(self, "position", fuel_elec_pos, tween_time)
 				tween_rot.tween_property(self, "rotation_degrees", fuel_elec_rot, tween_time)
-				tween_fov.tween_property(self,"fov", 50.0, tween_time)
+				tween_fov.tween_property(self,"fov", fuel_elec_fov, tween_time)
 				zoomed_in = true
 
 func reset_pos():
