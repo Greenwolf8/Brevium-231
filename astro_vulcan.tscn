@@ -158,13 +158,15 @@ _data = {
 }
 point_count = 5
 
-[node name="Astro Vulcan" type="RigidBody3D" unique_id=1282070442 groups=["player_ship"]]
+[node name="Astro Vulcan" type="RigidBody3D" unique_id=1282070442 node_paths=PackedStringArray("elec", "rcs") groups=["player_ship"]]
 collision_layer = 2
 collision_mask = 2
 mass = 700000.0
 gravity_scale = 0.0
 center_of_mass_mode = 1
 script = ExtResource("1_vu8vp")
+elec = NodePath("Electrical Systems")
+rcs = NodePath("RCS Systems")
 
 [node name="Gear Ladder Interact" type="StaticBody3D" parent="." unique_id=635700687]
 collision_layer = 4

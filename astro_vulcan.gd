@@ -7,6 +7,14 @@ extends RigidBody3D
 # Common info
 var forward_vel: float = 0.0
 
+# RCS Voting system
+var rcs_up_down_vote: int = 0
+var rcs_right_left_vote: int = 0
+var rcs_pitch_vote: int = 0
+var rcs_roll_vote: int = 0
+var rcs_yaw_vote: int = 0
+
+
 # Aircraft controls
 var target_throttle: float = 0.0
 var throttle: float = 0.0
@@ -43,6 +51,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Find the ship's speed
 	forward_vel = linear_velocity.dot(-global_basis.z)
+	# Reset RCS voting
+	rcs_up_down_vote = 0
+	rcs_right_left_vote = 0
+	rcs_pitch_vote = 0
+	rcs_roll_vote = 0
+	rcs_yaw_vote = 0
 	
 	# Visual elements
 	calc_throttle_pos()
@@ -121,3 +135,18 @@ func engines_flight_assist():
 			else:
 				engines_requested = -20.0
 
+func request_rcs_movement():
+	rcs_up_down_vote = clamp(rcs_up_down_vote, -1, 1)
+	rcs_right_left_vote = clamp(rcs_right_left_vote, -1, 1)
+	rcs_pitch_vote = clamp(rcs_pitch_vote, -1, 1)
+	rcs_roll_vote = clamp(rcs_roll_vote, -1, 1)
+	rcs_yaw_vote = clamp(rcs_yaw_vote, -1, 1)
+	
+	rcs.up_down_input = rcs_up_down_vote
+	rcs.right_left_input = rcs_right_left_vote
+	rcs.pitch_input = rcs_pitch_vote
+	rcs.roll_input = rcs_roll_vote
+	rcs.yaw_input - rcs_yaw_vote
+
+func apply_rcs_forces(location: Marker3D, thrust: float):
+	apply_force(location.transform.basis.z * thrust, location.position)

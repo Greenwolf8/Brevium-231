@@ -15,7 +15,7 @@ size = Vector3(8, 1.5, 20)
 [node name="Testing ground" type="Node3D" unique_id=2133995864]
 
 [node name="Test Plane" type="RigidBody3D" parent="." unique_id=1613789731 node_paths=PackedStringArray("rwr") groups=["radar_targets"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5047913, -3.0517578e-05, -341.09805)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22.432903, -134.53404)
 gravity_scale = 0.0
 script = ExtResource("1_71d8t")
 rwr = NodePath("SA_STF-4b")
@@ -65,4 +65,4 @@ transform = Transform3D(1, 0, 0, 0, 0.645469, 0.7637865, 0, -0.7637865, 0.645469
 [node name="SA_A-08" parent="." unique_id=17232411 instance=ExtResource("3_ytm02")]
 
 [node name="Astro Vulcan" parent="." unique_id=1282070442 instance=ExtResource("5_ytm02")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22.202843, -50)
