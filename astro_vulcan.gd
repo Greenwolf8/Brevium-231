@@ -1,8 +1,12 @@
 extends RigidBody3D
 
+# Animationplayer nodes
 @onready var animation_player_gear: AnimationPlayer = $"AVRO_VULCAN/AnimationPlayer"
 @onready var animation_player_ladder: AnimationPlayer = $"AVRO_VULCAN/AnimationPlayer_ladder"
-@onready var elec: Node = $"Electrical Systems"
+
+# Seperate scripts for different systems
+@export var elec: Node
+@export var rcs: Node
 
 # Common info
 var forward_vel: float = 0.0
@@ -49,8 +53,10 @@ func _ready() -> void:
 	animation_player_ladder.seek(7, true)
 
 func _physics_process(delta: float) -> void:
-	# Find the ship's speed
+	# Find the ship's speed in different directions
 	forward_vel = linear_velocity.dot(-global_basis.z)
+	right_vel = linear_velocity.dot(global_basis.x)
+	up_vel = linear_velocity.dot(global_basis.y)
 	# Reset RCS voting
 	rcs_up_down_vote = 0
 	rcs_right_left_vote = 0
