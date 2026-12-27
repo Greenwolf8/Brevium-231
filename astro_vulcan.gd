@@ -10,6 +10,10 @@ extends RigidBody3D
 
 # Common info
 var forward_vel: float = 0.0
+var right_vel: float = 0.0
+var up_vel: float = 0.0
+var target_heading: Vector3 = Vector3.ZERO
+var current_heading: Vector3 = Vector3.ZERO
 
 # RCS Voting system
 var rcs_up_down_vote: int = 0
@@ -24,6 +28,9 @@ var target_throttle: float = 0.0
 var throttle: float = 0.0
 var engines_requested: float = 0.0
 var thrust_input: Vector2 = Vector2.ZERO
+var roll_input: Vector2 = Vector2.ZERO
+var pitch_input: Vector2 = Vector2.ZERO
+var yaw_input: Vector2 = Vector2.ZERO
 
 # Main engines
 var eng_1_thrust: float = 0.0
@@ -51,6 +58,9 @@ func _ready() -> void:
 	animation_player_gear.seek(14, true)
 	animation_player_ladder.play("ladder/Ladder Deploy")
 	animation_player_ladder.seek(7, true)
+	# Set the target heading forwards
+	target_heading = -global_transform.basis.z.normalized()
+	linear_velocity = Vector3(1.0, 0.0, 0.0)
 
 func _physics_process(delta: float) -> void:
 	# Find the ship's speed in different directions
@@ -63,6 +73,9 @@ func _physics_process(delta: float) -> void:
 	rcs_pitch_vote = 0
 	rcs_roll_vote = 0
 	rcs_yaw_vote = 0
+	# RCS Systems
+	rcs_flight_assist()
+	request_rcs_movement()
 	
 	# Visual elements
 	calc_throttle_pos()
@@ -140,6 +153,42 @@ func engines_flight_assist():
 				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, 0.0, -20.0)
 			else:
 				engines_requested = -20.0
+
+func rcs_flight_assist():
+	# Set the current heading
+	current_heading = -transform.basis.z.normalized()
+	
+	# If controls are being pressed, update the target heading
+	if pitch_input != Vector2.ZERO or roll_input != Vector2.ZERO or yaw_input != Vector2.ZERO:
+		target_heading = current_heading
+	
+	var local_up: Vector3 = global_transform.basis.y.normalized()
+	var local_forward: Vector3 = -global_transform.basis.z.normalized()
+	
+	# Find the difference inj between the target roll and the current roll
+	var target_dir: Vector3 = target_heading.normalized()
+	
+	var target_angle: Vector3 = target_dir - local_forward * target_dir.dot(local_forward)
+	var wanted_up: Vector3 = -target_angle.normalized()
+	
+	var roll_difference: float = local_up.signed_angle_to(wanted_up, local_forward)
+	
+	
+	# Vote on increasing or decreasing the RCS roll if z axis angular velocity is off
+	if roll_difference > 0.0:
+		rcs_roll_vote -= 1
+	elif roll_difference < -0.0:
+		rcs_roll_vote += 1
+	# Vote on increasing or decreasing the RCS up/down if upwards velocity is off
+	if up_vel > 0.1:
+		rcs_up_down_vote -= 1
+	elif up_vel < -0.1:
+		rcs_up_down_vote += 1
+	# Vote on increasing or decreasing the RCS right/left if sidewards velocity is off
+	if right_vel > 0.1:
+		rcs_right_left_vote -= 1
+	elif right_vel < -0.1:
+		rcs_right_left_vote += 1
 
 func request_rcs_movement():
 	rcs_up_down_vote = clamp(rcs_up_down_vote, -1, 1)
