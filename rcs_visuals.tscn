@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cal4cnmdp7411"]
+
+[sub_resource type="Gradient" id="Gradient_rknwp"]
+offsets = PackedFloat32Array(0, 0.2882353, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.99999994, 0.6254886, 0.21940479, 0.14509805, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mja7a"]
+gradient = SubResource("Gradient_rknwp")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18bg7"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.67481464, 0.67481464, 0.6748146, 1)
+albedo_texture = SubResource("GradientTexture2D_mja7a")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_37h8o"]
+material = SubResource("StandardMaterial3D_18bg7")
+top_radius = 0.1
+bottom_radius = 3.0
+height = 12.658691
+
+[sub_resource type="Gradient" id="Gradient_igudl"]
+offsets = PackedFloat32Array(0, 0.13529412, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.8117647, 0.6431373, 0.32156864, 0.012617188, 0.012617188, 0.012617188, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ycv7h"]
+gradient = SubResource("Gradient_igudl")
+fill_to = Vector2(0.017094018, 0.37606838)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1phy5"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.67481464, 0.67481464, 0.6748146, 1)
+albedo_texture = SubResource("GradientTexture2D_ycv7h")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ukts8"]
+material = SubResource("StandardMaterial3D_1phy5")
+top_radius = 0.2
+bottom_radius = 3.5
+height = 10.0
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w6c38"]
+gradient = SubResource("Gradient_igudl")
+fill_to = Vector2(0, 0.7222222)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf6v3"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.67481464, 0.67481464, 0.6748146, 1)
+albedo_texture = SubResource("GradientTexture2D_w6c38")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2p5ub"]
+material = SubResource("StandardMaterial3D_rf6v3")
+top_radius = 0.2
+bottom_radius = 4.5
+height = 10.0
+
+[sub_resource type="Gradient" id="Gradient_18bg7"]
+offsets = PackedFloat32Array(0, 0.2882353, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.003921569, 0.003921569, 0.003921569, 0.05882353, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_igudl"]
+gradient = SubResource("Gradient_18bg7")
+fill_to = Vector2(0, 0.62393165)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukts8"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.67481464, 0.67481464, 0.6748146, 1)
+albedo_texture = SubResource("GradientTexture2D_igudl")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w6c38"]
+material = SubResource("StandardMaterial3D_ukts8")
+top_radius = 0.0
+bottom_radius = 1.0
+height = 12.658691
+
+[node name="RCS Visuals" type="Node3D" unique_id=1231613671]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=776602409]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, 0.0028179884)
+light_color = Color(1, 0.6, 0.10980392, 1)
+light_energy = 5.0
+light_indirect_energy = 2.0
+omni_range = 20.0
+omni_attenuation = 1.5
+
+[node name="Cone_1" type="MeshInstance3D" parent="." unique_id=1018427070]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, -6.385664)
+mesh = SubResource("CylinderMesh_37h8o")
+
+[node name="Cone_2" type="MeshInstance3D" parent="." unique_id=1406484672]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, -5.010359)
+mesh = SubResource("CylinderMesh_ukts8")
+
+[node name="Cone_3" type="MeshInstance3D" parent="." unique_id=150421368]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, -6.4986553)
+mesh = SubResource("CylinderMesh_2p5ub")
+
+[node name="Cone_4" type="MeshInstance3D" parent="." unique_id=87022099]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, -6.385664)
+mesh = SubResource("CylinderMesh_w6c38")
