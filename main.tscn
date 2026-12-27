@@ -14,6 +14,8 @@ sky_material = SubResource("PanoramaSkyMaterial_h2yge")
 [sub_resource type="Environment" id="Environment_lquwl"]
 background_mode = 2
 sky = SubResource("Sky_1bvp3")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0xm2m"]
 radius = 1737000.0
