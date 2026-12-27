@@ -24,12 +24,6 @@ var eng_1_pos_offset: Vector3 = Vector3.ZERO
 var eng_2_pos_offset: Vector3 = Vector3.ZERO
 var eng_3_pos_offset: Vector3 = Vector3.ZERO
 
-# Thrusters
-var horizontal_thrusters_thrust: float = 2200000.0
-var vertical_thrusters_thrust: float = 2500000.0
-var vertical_thrust: Vector3 = Vector3.ZERO
-var horizontal_thrust: Vector3 = Vector3.ZERO
-var thrusters_output: Vector3 = Vector3.ZERO
 
 # Throttle Meshes
 @onready var eng_1_throttle: MeshInstance3D = $"AVRO_VULCAN/Throttle Quadrant/ENG 1 Throttle"
@@ -49,15 +43,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Find the ship's speed
 	forward_vel = linear_velocity.dot(-global_basis.z)
+	
 	# Visual elements
 	calc_throttle_pos()
 	
 	calc_engines_output()
 	engines_flight_assist()
-	
-	calc_thrusters_output()
-	# Apply the thrusters' force
-	apply_central_force(thrusters_output)
 	
 	# Apply the engines' force
 	apply_force(eng_1_global_force, eng_1_pos_offset)
@@ -104,14 +95,6 @@ func calc_engines_output():
 	eng_2_pos_offset = %eng_2_exit.global_position - global_position
 	eng_3_pos_offset = %eng_3_exit.global_position - global_position
 
-func calc_thrusters_output():
-	vertical_thrust = global_basis.y * thrust_input.y * vertical_thrusters_thrust
-	horizontal_thrust = global_basis.x * thrust_input.x * horizontal_thrusters_thrust
-	
-	var thrust_output: Vector3 = vertical_thrust + horizontal_thrust
-	
-	thrusters_output = thrust_output
-
 func engines_flight_assist():
 	var target_speed: float = remap(throttle, -20.0, 100.0, -space_assist_top_speed / 5, space_assist_top_speed)
 	
@@ -138,6 +121,3 @@ func engines_flight_assist():
 			else:
 				engines_requested = -20.0
 
-
-func apply_rcs_forces(location: Marker3D, thrust: float):
-	apply_force(location.transform.basis.z * thrust, location.position)
