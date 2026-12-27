@@ -41,7 +41,7 @@ var pitch_input: float = 0.0
 var roll_input: float = 0.0
 var yaw_input: float = 0.0
 var up_down_input: float = 0.0
-var left_right_input: float = 0.0
+var right_left_input: float = 0.0
 
 # Ship reference
 @onready var ship: RigidBody3D = $".."
@@ -139,6 +139,51 @@ func calc_thrusters_req_out():
 		fdl_thrusters_req_out -= 1.0
 		blr_thrusters_req_out -= 1.0
 		brr_thrusters_req_out -= 1.0
+	if up_down_input >= 1.0:
+		# Thrusters that will get set off
+		frd_thrusters_req_out += 1.0
+		fld_thrusters_req_out += 1.0
+		brd_thrusters_req_out += 1.0
+		bld_thrusters_req_out += 1.0
+		# Opposing thrusters
+		fru_thrusters_req_out -= 1.0
+		flu_thrusters_req_out -= 1.0
+		bru_thrusters_req_out -= 1.0
+		blu_thrusters_req_out -= 1.0
+	elif up_down_input <= -1.0:
+		# Thrusters that will get set off
+		fru_thrusters_req_out += 1.0
+		flu_thrusters_req_out += 1.0
+		bru_thrusters_req_out += 1.0
+		blu_thrusters_req_out += 1.0
+		# Opposing thrusters
+		frd_thrusters_req_out -= 1.0
+		fld_thrusters_req_out -= 1.0
+		brd_thrusters_req_out -= 1.0
+		bld_thrusters_req_out -= 1.0
+	if right_left_input >= 1.0:
+		# Thrusters that will get set off
+		ftl_thrusters_req_out += 1.0
+		fdl_thrusters_req_out += 1.0
+		brl_thrusters_req_out += 1.0
+		bll_thrusters_req_out += 1.0
+		# Opposing thrusters
+		ftr_thrusters_req_out -= 1.0
+		fdr_thrusters_req_out -= 1.0
+		blr_thrusters_req_out -= 1.0
+		brr_thrusters_req_out -= 1.0
+	elif right_left_input <= -1.0:
+		# Thrusters that will get set off
+		ftr_thrusters_req_out += 1.0
+		fdr_thrusters_req_out += 1.0
+		blr_thrusters_req_out += 1.0
+		brr_thrusters_req_out += 1.0
+		# Opposing thrusters
+		ftl_thrusters_req_out -= 1.0
+		fdl_thrusters_req_out -= 1.0
+		brl_thrusters_req_out -= 1.0
+		bll_thrusters_req_out -= 1.0
+	
 	
 	# Clamp all req out to 1 or 0
 	fdl_thrusters_req_out = clamp(fdl_thrusters_req_out, 0.0, 1.0)
