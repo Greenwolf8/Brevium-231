@@ -60,7 +60,7 @@ func _ready() -> void:
 	animation_player_ladder.seek(7, true)
 	# Set the target heading forwards
 	target_heading = -global_transform.basis.z.normalized()
-	linear_velocity = Vector3(1.0, 0.0, 0.0)
+	angular_velocity = Vector3(-0.2, 0.0, 0.0)
 
 func _physics_process(delta: float) -> void:
 	# Find the ship's speed in different directions
@@ -162,6 +162,7 @@ func rcs_flight_assist():
 	if pitch_input != Vector2.ZERO or roll_input != Vector2.ZERO or yaw_input != Vector2.ZERO:
 		target_heading = current_heading
 	
+	var local_right: Vector3 = global_transform.basis.x.normalized()
 	var local_up: Vector3 = global_transform.basis.y.normalized()
 	var local_forward: Vector3 = -global_transform.basis.z.normalized()
 	
@@ -170,6 +171,10 @@ func rcs_flight_assist():
 	
 	var target_angle: Vector3 = target_dir - local_forward * target_dir.dot(local_forward)
 	var wanted_up: Vector3 = -target_angle.normalized()
+	# Find pitch difference
+	var pitch_target_angle: Vector3 = target_dir - local_right * target_dir.dot(local_right)
+	var pitch_wanted_plane: Vector3 = pitch_target_angle.normalized()
+	var pitch_difference: float = -local_forward.signed_angle_to(pitch_wanted_plane, local_right)
 	
 	var roll_difference: float = local_up.signed_angle_to(wanted_up, local_forward)
 	
@@ -179,6 +184,14 @@ func rcs_flight_assist():
 		rcs_roll_vote -= 1
 	elif roll_difference < -0.0:
 		rcs_roll_vote += 1
+	# Vote on increasing or decreasing the RCS pitch if x axis angular velocity is off
+	if pitch_difference > 0.01:
+		if pitch_difference > 1.0:
+			rcs_pitch_vote += 1
+		elif pitch_difference < 1.0:
+			rcs_pitch_vote -= 1
+	elif pitch_difference < -0.01:
+		rcs_pitch_vote += 1
 	# Vote on increasing or decreasing the RCS up/down if upwards velocity is off
 	if up_vel > 0.1:
 		rcs_up_down_vote -= 1
