@@ -165,24 +165,23 @@ func rcs_flight_assist():
 	var local_right: Vector3 = global_transform.basis.x.normalized()
 	var local_up: Vector3 = global_transform.basis.y.normalized()
 	var local_forward: Vector3 = -global_transform.basis.z.normalized()
-	
-	# Find the difference inj between the target roll and the current roll
 	var target_dir: Vector3 = target_heading.normalized()
 	
-	var target_angle: Vector3 = target_dir - local_forward * target_dir.dot(local_forward)
-	var wanted_up: Vector3 = -target_angle.normalized()
+	# Find roll difference
+	var roll_target_angle: Vector3 = target_dir - local_forward * target_dir.dot(local_forward)
+	var roll_wanted_plane: Vector3 = -roll_target_angle.normalized()
+	var roll_difference: float = local_up.signed_angle_to(roll_wanted_plane, local_forward)
 	# Find pitch difference
 	var pitch_target_angle: Vector3 = target_dir - local_right * target_dir.dot(local_right)
 	var pitch_wanted_plane: Vector3 = pitch_target_angle.normalized()
 	var pitch_difference: float = -local_forward.signed_angle_to(pitch_wanted_plane, local_right)
 	
-	var roll_difference: float = local_up.signed_angle_to(wanted_up, local_forward)
 	
 	
 	# Vote on increasing or decreasing the RCS roll if z axis angular velocity is off
-	if roll_difference > 0.0:
+	if roll_difference > 0.01:
 		rcs_roll_vote -= 1
-	elif roll_difference < -0.0:
+	elif roll_difference < -0.01:
 		rcs_roll_vote += 1
 	# Vote on increasing or decreasing the RCS pitch if x axis angular velocity is off
 	if pitch_difference > 0.01:
