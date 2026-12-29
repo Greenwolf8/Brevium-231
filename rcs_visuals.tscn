@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cal4cnmdp7411"]
 
 [sub_resource type="Gradient" id="Gradient_rknwp"]
-offsets = PackedFloat32Array(0, 0.2882353, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.99999994, 0.6254886, 0.21940479, 0.14509805, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.2882353, 0.5)
+colors = PackedColorArray(1, 1, 1, 1, 0.99999994, 0.7403165, 0.50187457, 0.14509805, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_mja7a"]
 gradient = SubResource("Gradient_rknwp")
@@ -21,7 +21,7 @@ bottom_radius = 3.0
 height = 12.658691
 
 [sub_resource type="Gradient" id="Gradient_igudl"]
-offsets = PackedFloat32Array(0, 0.13529412, 1)
+offsets = PackedFloat32Array(0, 0.13529412, 0.68235296)
 colors = PackedColorArray(1, 1, 1, 1, 1, 0.8117647, 0.6431373, 0.32156864, 0.012617188, 0.012617188, 0.012617188, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ycv7h"]
@@ -81,7 +81,7 @@ height = 12.658691
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=776602409]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0013065338, 0.0028179884)
 light_color = Color(1, 0.6, 0.10980392, 1)
-light_energy = 5.0
+light_energy = 3.0
 light_indirect_energy = 2.0
 omni_range = 20.0
 omni_attenuation = 1.5

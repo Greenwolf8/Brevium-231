@@ -293,5 +293,5 @@ func apply_visuals(location: Marker3D):
 	add_child(visuals_reference)
 	visuals_reference.global_position = location.global_position
 	visuals_reference.global_rotation = location.global_rotation
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.08).timeout
 	visuals_reference.queue_free()
