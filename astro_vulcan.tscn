@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dnp1lk4mebgvw" path="res://apu_2_systems.gd" id="5_5rlg0"]
 [ext_resource type="Script" uid="uid://d0h4xrqcaxdht" path="res://engineer_camera.gd" id="6_eg1o6"]
 [ext_resource type="Script" uid="uid://h3xwhett4sw0" path="res://rcs_systems.gd" id="7_tyaxh"]
+[ext_resource type="Script" uid="uid://dqjog08rutqjh" path="res://flight_computer_systems.gd" id="7_yyrul"]
 [ext_resource type="Script" uid="uid://r1xa4spg1v07" path="res://Switch Scripts/bat_1_switch.gd" id="8_kjloy"]
 [ext_resource type="Script" uid="uid://b0tdmaaw2wk07" path="res://pilot_camera.gd" id="9_2j7jb"]
 [ext_resource type="Script" uid="uid://vnbrnopfabsm" path="res://Switch Scripts/ess_bat_switch.gd" id="9_yr5mi"]
@@ -158,7 +159,7 @@ _data = {
 }
 point_count = 5
 
-[node name="Astro Vulcan" type="RigidBody3D" unique_id=1282070442 node_paths=PackedStringArray("elec", "rcs") groups=["player_ship"]]
+[node name="Astro Vulcan" type="RigidBody3D" unique_id=1282070442 node_paths=PackedStringArray("elec", "flight_computer") groups=["player_ship"]]
 collision_layer = 2
 collision_mask = 2
 mass = 700000.0
@@ -166,7 +167,7 @@ gravity_scale = 0.0
 center_of_mass_mode = 1
 script = ExtResource("1_vu8vp")
 elec = NodePath("Electrical Systems")
-rcs = NodePath("RCS Systems")
+flight_computer = NodePath("Flight Computer Systems")
 
 [node name="Gear Ladder Interact" type="StaticBody3D" parent="." unique_id=635700687]
 collision_layer = 4
@@ -367,6 +368,12 @@ script = ExtResource("3_ka41p")
 [node name="Engines Systems" type="Node" parent="." unique_id=694759602]
 unique_name_in_owner = true
 script = ExtResource("5_3rtg3")
+
+[node name="Flight Computer Systems" type="Node" parent="." unique_id=1030476544 node_paths=PackedStringArray("ship", "rcs")]
+unique_name_in_owner = true
+script = ExtResource("7_yyrul")
+ship = NodePath("..")
+rcs = NodePath("../RCS Systems")
 
 [node name="RCS Systems" type="Node" parent="." unique_id=1092304011 node_paths=PackedStringArray("fdl_thrusters", "fld_thrusters", "fdr_thrusters", "frd_thrusters", "ftl_thrusters", "flu_thrusters", "ftr_thrusters", "fru_thrusters", "bll_thrusters", "bld_thrusters", "blr_thrusters", "brd_thrusters", "brl_thrusters", "blu_thrusters", "brr_thrusters", "bru_thrusters")]
 unique_name_in_owner = true

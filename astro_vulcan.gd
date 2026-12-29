@@ -6,22 +6,7 @@ extends RigidBody3D
 
 # Seperate scripts for different systems
 @export var elec: Node
-@export var rcs: Node
-
-# Common info
-var forward_vel: float = 0.0
-var right_vel: float = 0.0
-var up_vel: float = 0.0
-var target_heading: Vector3 = Vector3.ZERO
-var current_heading: Vector3 = Vector3.ZERO
-
-# RCS Voting system
-var rcs_up_down_vote: int = 0
-var rcs_right_left_vote: int = 0
-var rcs_pitch_vote: int = 0
-var rcs_roll_vote: int = 0
-var rcs_yaw_vote: int = 0
-
+@export var flight_computer: Node
 
 # Aircraft controls
 var target_throttle: float = 0.0
@@ -58,25 +43,12 @@ func _ready() -> void:
 	animation_player_gear.seek(14, true)
 	animation_player_ladder.play("ladder/Ladder Deploy")
 	animation_player_ladder.seek(7, true)
+	
 	# Set the target heading forwards
-	target_heading = -global_transform.basis.z.normalized()
-	angular_velocity = Vector3(-0.2, 0.0, 0.0)
+	flight_computer.target_heading = -global_transform.basis.x.normalized()
 
 func _physics_process(delta: float) -> void:
-	# Find the ship's speed in different directions
-	forward_vel = linear_velocity.dot(-global_basis.z)
-	right_vel = linear_velocity.dot(global_basis.x)
-	up_vel = linear_velocity.dot(global_basis.y)
-	# Reset RCS voting
-	rcs_up_down_vote = 0
-	rcs_right_left_vote = 0
-	rcs_pitch_vote = 0
-	rcs_roll_vote = 0
-	rcs_yaw_vote = 0
-	# RCS Systems
-	rcs_flight_assist()
-	request_rcs_movement()
-	
+func _physics_process(_delta: float) -> void:
 	# Visual elements
 	calc_throttle_pos()
 	
@@ -129,91 +101,5 @@ func calc_engines_output():
 	eng_3_pos_offset = %eng_3_exit.global_position - global_position
 
 func engines_flight_assist():
-	var target_speed: float = remap(throttle, -20.0, 100.0, -space_assist_top_speed / 5, space_assist_top_speed)
-	
-	if throttle > 0.0:
-		if forward_vel < target_speed:
-			if (target_speed - forward_vel) < 15.0:
-				engines_requested = remap(target_speed - forward_vel, 0.0, 30.0, 0.0, 100.0 )
-			else:
-				engines_requested = 100.0
-		else:
-			if (forward_vel - target_speed) < 15.0:
-				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, 0.0, -20.0)
-			else:
-				engines_requested = -20.0
-	elif throttle <= 0.0:
-		if forward_vel < target_speed:
-			if (target_speed - forward_vel) < 10.0:
-				engines_requested = remap(target_speed - forward_vel, 0.0, 30.0, 0.0, 100.0 )
-			else:
-				engines_requested = 100.0
-		else:
-			if (forward_vel - target_speed) < 10.0:
-				engines_requested = remap(forward_vel - target_speed, 0.0, 30.0, 0.0, -20.0)
-			else:
-				engines_requested = -20.0
-
-func rcs_flight_assist():
-	# Set the current heading
-	current_heading = -transform.basis.z.normalized()
-	
-	# If controls are being pressed, update the target heading
-	if pitch_input != Vector2.ZERO or roll_input != Vector2.ZERO or yaw_input != Vector2.ZERO:
-		target_heading = current_heading
-	
-	var local_right: Vector3 = global_transform.basis.x.normalized()
-	var local_up: Vector3 = global_transform.basis.y.normalized()
-	var local_forward: Vector3 = -global_transform.basis.z.normalized()
-	var target_dir: Vector3 = target_heading.normalized()
-	
-	# Find roll difference
-	var roll_target_angle: Vector3 = target_dir - local_forward * target_dir.dot(local_forward)
-	var roll_wanted_plane: Vector3 = -roll_target_angle.normalized()
-	var roll_difference: float = local_up.signed_angle_to(roll_wanted_plane, local_forward)
-	# Find pitch difference
-	var pitch_target_angle: Vector3 = target_dir - local_right * target_dir.dot(local_right)
-	var pitch_wanted_plane: Vector3 = pitch_target_angle.normalized()
-	var pitch_difference: float = -local_forward.signed_angle_to(pitch_wanted_plane, local_right)
-	
-	
-	
-	# Vote on increasing or decreasing the RCS roll if z axis angular velocity is off
-	if roll_difference > 0.01:
-		rcs_roll_vote -= 1
-	elif roll_difference < -0.01:
-		rcs_roll_vote += 1
-	# Vote on increasing or decreasing the RCS pitch if x axis angular velocity is off
-	if pitch_difference > 0.01:
-		if pitch_difference > 1.0:
-			rcs_pitch_vote += 1
-		elif pitch_difference < 1.0:
-			rcs_pitch_vote -= 1
-	elif pitch_difference < -0.01:
-		rcs_pitch_vote += 1
-	# Vote on increasing or decreasing the RCS up/down if upwards velocity is off
-	if up_vel > 0.1:
-		rcs_up_down_vote -= 1
-	elif up_vel < -0.1:
-		rcs_up_down_vote += 1
-	# Vote on increasing or decreasing the RCS right/left if sidewards velocity is off
-	if right_vel > 0.1:
-		rcs_right_left_vote -= 1
-	elif right_vel < -0.1:
-		rcs_right_left_vote += 1
-
-func request_rcs_movement():
-	rcs_up_down_vote = clamp(rcs_up_down_vote, -1, 1)
-	rcs_right_left_vote = clamp(rcs_right_left_vote, -1, 1)
-	rcs_pitch_vote = clamp(rcs_pitch_vote, -1, 1)
-	rcs_roll_vote = clamp(rcs_roll_vote, -1, 1)
-	rcs_yaw_vote = clamp(rcs_yaw_vote, -1, 1)
-	
-	rcs.up_down_input = rcs_up_down_vote
-	rcs.right_left_input = rcs_right_left_vote
-	rcs.pitch_input = rcs_pitch_vote
-	rcs.roll_input = rcs_roll_vote
-	rcs.yaw_input - rcs_yaw_vote
-
 func apply_rcs_forces(location: Marker3D, thrust: float):
 	apply_force(location.transform.basis.z * thrust, location.position)
