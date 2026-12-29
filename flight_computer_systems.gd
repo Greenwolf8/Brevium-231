@@ -26,6 +26,7 @@ var yaw_input: Vector2 = Vector2.ZERO
 # Flight assist
 var space_assist_top_speed: float = 700.0
 var assist_g_limiter: float = 8.0
+var assist_deadzone: float = 0.05
 
 @export var ship: RigidBody3D
 @export var rcs: Node
@@ -100,6 +101,23 @@ func rcs_flight_assist():
 	## Yaw
 	var yaw_target_angle: Vector3 = target_dir - local_up * target_dir.dot(local_up)
 	var yaw_difference: float = local_forward.signed_angle_to(yaw_target_angle.normalized(), local_up)
+	
+	# Find target speeds
+	## Pitch
+	var pitch_target_speed: float = 0.0
+	if abs(pitch_difference) > assist_deadzone:
+		var clamped_pitch: float = clamp(pitch_difference, -PI * 0.6, PI * 0.6)
+		pitch_target_speed = clamp(remap(clamped_pitch, -PI * 0.6, PI * 0.6, 0.26, -0.26), -0.26, 0.26)
+	## Roll
+	var roll_target_speed: float = 0.0
+	if abs(roll_difference) > assist_deadzone:
+		var clamped_roll: float = clamp(roll_difference, -PI * 0.8, PI * 0.8)
+		roll_target_speed = clamp(remap(clamped_roll, -PI * 0.8, PI * 0.8, -0.5, 0.5), -0.5, 0.5)
+	## Yaw
+	var yaw_target_speed: float = 0.0
+	if abs(yaw_difference) > assist_deadzone:
+		var clamped_yaw: float = clamp(yaw_difference, -PI, PI)
+		yaw_target_speed = clamp(remap(clamped_yaw, -PI, PI, 0.87, -0.87), -0.87, 0.87)
 	
 	# Find out conditions where each system will not be used in
 	## If yaw difference is not too far off, no roll will be used. Opposite for outside
