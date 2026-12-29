@@ -30,6 +30,19 @@ var assist_g_limiter: float = 8.0
 @export var ship: RigidBody3D
 @export var rcs: Node
 
+	# Find out conditions where each system will not be used in
+	## If yaw difference is not too far off, no roll will be used. Opposite for outside
+	if abs(yaw_difference) > assist_deadzone * 3.0:
+		yaw_target_speed = 0.0
+	elif abs(yaw_difference) < assist_deadzone * 3.0:
+		roll_target_speed = 0.0
+	## If both pitch and yaw are within 2x the deadzone, roll does not work
+	if abs(pitch_difference) < assist_deadzone * 2.0 and abs(yaw_difference) < assist_deadzone * 2.0:
+		roll_target_speed = 0.0
+	## Only pitch when roll is close to the target angle
+	if abs(roll_difference) > assist_deadzone and abs(yaw_difference) > assist_deadzone * 3.0:
+		pitch_target_speed = 0.0
+	
 
 func request_rcs_movement():
 	rcs_up_down_vote = clamp(rcs_up_down_vote, -1, 1)
