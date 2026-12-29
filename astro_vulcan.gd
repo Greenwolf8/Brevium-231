@@ -47,13 +47,11 @@ func _ready() -> void:
 	# Set the target heading forwards
 	flight_computer.target_heading = -global_transform.basis.x.normalized()
 
-func _physics_process(delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	# Visual elements
 	calc_throttle_pos()
 	
 	calc_engines_output()
-	engines_flight_assist()
 	
 	# Apply the engines' force
 	apply_force(eng_1_global_force, eng_1_pos_offset)
@@ -100,6 +98,5 @@ func calc_engines_output():
 	eng_2_pos_offset = %eng_2_exit.global_position - global_position
 	eng_3_pos_offset = %eng_3_exit.global_position - global_position
 
-func engines_flight_assist():
 func apply_rcs_forces(location: Marker3D, thrust: float):
-	apply_force(location.transform.basis.z * thrust, location.position)
+	apply_force(location.global_transform.basis.z * thrust, location.global_position - global_position)
