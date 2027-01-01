@@ -5,6 +5,8 @@ var switch_eng_start_ign: int = 0
 var switch_eng_1_master: bool = false
 var switch_eng_2_master: bool = false
 var switch_eng_3_master: bool = false
+var manual_absorb_reflect_shield_override: bool = false
+var manual_absorb_reflect_shield_target: bool = false
 
 # Engines currently on
 var eng_1_running: bool = false
@@ -94,16 +96,36 @@ func start_eng(engine: int):
 		3: 
 			eng_3_running = true
 
-func kill_eng(engine: int):
+func update_control_drum(delta:float, engine: int, has_fuel: bool):
 	match engine:
 		1:
-			eng_1_running = false
-		
-		2:
-			eng_2_running = false
-		
-		3: 
-			eng_3_running = false
+			# If engine is not on or is out of fuel, the drum returns to fully absorbant
+			if !eng_1_running or !has_fuel:
+				return(move_toward(eng_1_absorber_reflector_drums, 0.0, 2.5 * delta))
+			# If the manual override is on, drum moves to the selected position
+			if manual_absorb_reflect_shield_override:
+				return(move_toward(eng_1_absorber_reflector_drums, clamp(manual_absorb_reflect_shield_target, 0.0, 1.0), 0.25 * delta))
+			
+			# Set a target power, which here is roughly a lot of powers 
+			var target_power: float = eng_1_fuel_flow_rate * 0.00371 * 1.0e14
+			var current_power: float = eng_1_total_power_output
+			
+			var log_error: float = clamp(log(target_power / current_power) / log(10.0), -2.0, 2.0)
+			
+			# Find the drum pos needed to keep fission efficioncy at 1.0 at this temp
+			var doppler_reduction: float = max(0.0, (eng_1_temp - 300.0) * 0.000015)
+			var critical_drum_pos: float = (1.0 + doppler_reduction - 0.85) / 0.18
+			
+			# Move drum pos slightly above and below to raise or lower neutron flux
+			var drum_trim: float = 0.0
+			if log_error > 0.0:
+				drum_trim = log_error * 0.04
+			else:
+				drum_trim = log_error * 0.25
+			var wanted_drum_pos: float = clamp(critical_drum_pos + drum_trim, 0.0, 1.0)
+			
+			return(move_toward(eng_1_absorber_reflector_drums, wanted_drum_pos, 0.35 * delta))
+
 
 func calc_engine_thrust(flow_rate: float, reversing: bool):
 	var thrust: float = 0.0
