@@ -14,8 +14,8 @@ var rcs_pitch_vote: int = 0
 var rcs_roll_vote: int = 0
 var rcs_yaw_vote: int = 0
 
+
 # Aircraft controls
-var target_throttle: float = 0.0
 var throttle: float = 0.0
 var engines_requested: float = 0.0
 var thrust_input: Vector2 = Vector2.ZERO
@@ -43,6 +43,10 @@ func _physics_process(delta: float) -> void:
 	forward_vel = ship.linear_velocity.dot(-ship.global_basis.z)
 	right_vel = ship.linear_velocity.dot(ship.global_basis.x)
 	up_vel = ship.linear_velocity.dot(ship.global_basis.y)
+	
+	# Set throttle to the ship's established throttle
+	throttle = ship.throttle
+	ship.engines_requested = engines_requested
 	
 	# RCS Systems
 	rcs_flight_assist()
