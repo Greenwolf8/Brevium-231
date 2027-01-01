@@ -110,60 +110,67 @@ var eng_3_lithium_flow_rate: float = 0.0 # Kg/s
 @export var ship: RigidBody3D
 
 func _process(delta: float) -> void:
-	if eng_1_running:
-		eng_1_fuel_flow_rate = calc_fuel_flow(delta, eng_1_fuel_flow_rate, 88.88, 1)
-		# If engine 1 is running and the player turns off engine 1, it kills it
-		if !switch_eng_1_master:
-			kill_eng(1)
-			pass
-		elif eng_1_fuel_flow_rate > 0.0:
-				eng_1_thrust = calc_engine_thrust(eng_1_fuel_flow_rate, eng_1_reversing)
-	else: 
-		# If both the engine 1 switch and the start switch are on, it starts engine 1
-		if switch_eng_1_master and switch_eng_start_ign == 1:
-			start_eng(1)
-		
-	if eng_2_running:
-		eng_2_fuel_flow_rate = calc_fuel_flow(delta, eng_2_fuel_flow_rate, 88.88, 2)
-		# If engine 2 is running and the player turns off engine 2, it kills it
-		if !switch_eng_2_master:
-			kill_eng(2)
-			pass
-		elif eng_2_fuel_flow_rate >= 0.0:
-			eng_2_thrust = calc_engine_thrust(eng_2_fuel_flow_rate, eng_2_reversing)
-	else: 
-		# If both the engine 2 switch and the start switch are on, it starts engine 2
-		if switch_eng_2_master and switch_eng_start_ign == 1:
-			start_eng(2)
-		
-	if eng_3_running:
-		eng_3_fuel_flow_rate = calc_fuel_flow(delta, eng_3_fuel_flow_rate, 44.44, 3)
-		# If engine 3 is running and the player turns off engine 3, it kills it
-		if !switch_eng_3_master:
-			kill_eng(3)
-			pass
-		elif eng_1_fuel_flow_rate >= 0.0:
-			eng_3_thrust = calc_engine_thrust(eng_3_fuel_flow_rate, eng_3_reversing)
-	else: 
-		# If both the engine 3 switch and the start switch are on, it starts engine 3
-		if switch_eng_3_master and switch_eng_start_ign == 1:
-			start_eng(3)
-	
+	update_engine(delta, 1)
 	# Pass on the thrust of each engine, multiply by 1000 to convert from Kilonewtons to Newtons
 	ship.eng_1_thrust = eng_1_thrust
 	ship.eng_2_thrust = eng_2_thrust
 	ship.eng_3_thrust = eng_3_thrust
 
-func start_eng(engine: int):
+func update_engine(delta: float, engine: int):
 	match engine:
 		1:
-			eng_1_running = true
-		
-		2:
-			eng_2_running = true
-		
-		3: 
-			eng_3_running = true
+			# Calculate starting and stopping the engine
+			if eng_1_running:
+				# If engine 1 is running and the player turns off engine 1, it kills it
+				if !switch_eng_1_master:
+					kill_eng(1)
+			else:
+				if switch_eng_1_master and switch_eng_start_ign == 1:
+					start_eng(1)
+			
+			# Update fuel flow
+			var has_fuel: bool = false
+			if eng_1_running:
+				calc_fuel_flow(delta, eng_1_fuel_flow_rate, 63.47, 1)
+				has_fuel = eng_1_fuel_flow_rate > 0.0
+			else:
+				eng_1_fuel_flow_rate = 0.0
+				eng_1_reversing = false
+			
+			# Move absorber / reflector drum
+			eng_1_absorber_reflector_drums = update_control_drum(delta, engine, has_fuel)
+			
+			# Calculate the neutron flux of the reactor
+			eng_1_neutron_flux = update_neutron_info(delta, eng_1_neutron_flux, eng_1_temp, eng_1_absorber_reflector_drums, has_fuel)
+			
+			# Calc 
+			var active_core_grams: float = (outer_eng_chambers * big_fuel_slug_mass) * 1000.0
+			var active_atoms: float = (active_core_grams * pa_231_molar_mass) * avogadro
+			var fissions_per_sec: float = active_atoms * fission_cross_section * eng_1_neutron_flux
+			
+			eng_1_total_power_output = fissions_per_sec * energy_per_fission
+			
+			if has_fuel and eng_1_total_power_output > 1000.0:
+				var fissioned_mass_kg_s: float = (fissions_per_sec / avogadro) * (pa_231_molar_mass / 1000)
+				eng_1_fission_efficiency = fissioned_mass_kg_s / eng_1_fuel_flow_rate
+				
+				# Calculate thrust
+				var engine_thrust: float = eng_1_total_power_output * energy_conversion_efficiency * nozzle_efficiency
+				var exhaust_velocity: float = sqrt((2.0 * engine_thrust) / fissioned_mass_kg_s)
+				var thrust: float = exhaust_velocity * fissioned_mass_kg_s
+			
+				# Check if engine is currently reversing
+				if eng_1_reversing:
+					thrust = -thrust * 0.5
+				# Apply thrust to engine
+				eng_1_thrust = thrust 
+			
+			else:
+				eng_1_fission_efficiency = 0.0
+				eng_1_thrust = 0.0
+			
+			# Calculate heat from engine
+			calc_heat_gain_loss(delta, 1)
 
 func update_control_drum(delta:float, engine: int, has_fuel: bool):
 	match engine:
