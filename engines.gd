@@ -3,8 +3,8 @@ extends Node
 # Engine systems Switches
 var switch_eng_start_ign: int = 1
 
-var switch_eng_1_master: bool = true
-@export var switch_eng_1_coolant: bool = false
+var switch_eng_1_master: bool = false
+var switch_eng_1_coolant: bool = false
 
 var switch_eng_2_master: bool = false
 var switch_eng_2_coolant: bool = false
@@ -202,6 +202,26 @@ func update_control_drum(delta:float, engine: int, has_fuel: bool):
 			
 			return(move_toward(eng_1_absorber_reflector_drums, wanted_drum_pos, 0.35 * delta))
 
+func update_neutron_info(delta: float, current_flux: float, current_temp: float, control_drum_pos: float, has_fuel: bool):
+	# Get a base multiplier from absorber/reflector drums
+	var multiplier_base: float = lerp(0.85, 1.03, control_drum_pos)
+	
+	if !has_fuel:
+		multiplier_base = multiplier_base * 0.5
+	
+	# Calc doppler temp feedback (hotter fuel means slightly less reactivity)
+	var doppler_reduction: float = max(0.0, (current_temp - 300.0) * 0.000015)
+	var multiplier_effective: float = multiplier_base - doppler_reduction
+	
+	# Calc the point kinetics thing (idk its physics)
+	var sub_steps: int = 20
+	var sub_dt: float = delta / float(sub_steps)
+	var new_flux: float = current_flux
+	
+	for steps in range(sub_steps):
+		var d_flux: float = (((multiplier_effective - 1.0) / neutron_lifetime) * new_flux) + neutron_source / neutron_lifetime
+		new_flux = max(0.0, new_flux + d_flux * sub_dt)
+	return(new_flux)
 
 func calc_engine_thrust(flow_rate: float, reversing: bool):
 	var thrust: float = 0.0
