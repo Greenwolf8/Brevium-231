@@ -5,8 +5,10 @@ extends RigidBody3D
 @onready var animation_player_ladder: AnimationPlayer = $"AVRO_VULCAN/AnimationPlayer_ladder"
 
 # Seperate scripts for different systems
+@export var rcs: Node
 @export var elec: Node
 @export var flight_computer: Node
+@export var fuel: Node
 
 # Aircraft controls
 var target_throttle: float = 0.0
@@ -16,6 +18,10 @@ var thrust_input: Vector2 = Vector2.ZERO
 var roll_input: Vector2 = Vector2.ZERO
 var pitch_input: Vector2 = Vector2.ZERO
 var yaw_input: Vector2 = Vector2.ZERO
+
+# Reserves
+var rcs_tank_1_current: float = 0.0
+var rcs_tank_2_current: float = 0.0
 
 # Main engines
 var eng_1_thrust: float = 0.0
@@ -98,5 +104,23 @@ func calc_engines_output():
 	eng_2_pos_offset = %eng_2_exit.global_position - global_position
 	eng_3_pos_offset = %eng_3_exit.global_position - global_position
 
-func apply_rcs_forces(location: Marker3D, thrust: float):
+func apply_rcs_forces(location: Marker3D, thrust: float, isp: float, delta: float):
+	# Check if RCS fuel tanks are empty
+	if fuel.rcs_tank_1_current <= 0.0 and fuel.rcs_tank_2_current <= 0.0:
+		return
+	
+	# Calculate mass flow rate of thruster in Kg/s
+	var mass_flow_rate: float = thrust / (isp * 9.80665)
+	# Calculate used fuel in Kg
+	var fuel_used: float = mass_flow_rate * delta
+	
+	# Remove fuel from tanks, also do final return just incase
+	if fuel.rcs_tank_1_current > fuel_used:
+		fuel.rcs_tank_1_current -= fuel_used
+	elif fuel.rcs_tank_2_current > fuel_used:
+		fuel.rcs_tank_2_current -= fuel_used
+	else:
+		return 
+	
+	# Apply the force of the thruster
 	apply_force(location.global_transform.basis.z * thrust, location.global_position - global_position)

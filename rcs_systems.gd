@@ -48,13 +48,14 @@ var right_left_input: float = 0.0
 
 # Thruster specs
 @export var thrust_per: float = 0.0 # N
+@export var isp: float = 0.0 # Seconds
 
-# Reference for the visual plume of smoke
+# Reference for the visual plume
 const visuals_node = preload("uid://cal4cnmdp7411")
 
 func _process(delta: float) -> void:
 	calc_thrusters_req_out()
-	calc_thruster_thrust()
+	calc_thruster_thrust(delta)
 
 func calc_thrusters_req_out():
 	# Reset req_out of all thrusters to 0.0
@@ -206,87 +207,55 @@ func calc_thrusters_req_out():
 	brr_thrusters_req_out = clamp(brr_thrusters_req_out, 0.0, 1.0)
 	bru_thrusters_req_out = clamp(bru_thrusters_req_out, 0.0, 1.0)
 
-func calc_thruster_thrust():
+func calc_thruster_thrust(delta: float):
 	if fdl_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(fdl_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(fdl_thrusters)
+		ship.apply_rcs_forces(fdl_thrusters, thrust_per * 2, 220, delta)
 	if fld_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(fld_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(fld_thrusters)
+		ship.apply_rcs_forces(fld_thrusters, thrust_per * 2, 220, delta)
 	if fdr_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(fdr_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(fdr_thrusters)
+		ship.apply_rcs_forces(fdr_thrusters, thrust_per * 2, 220, delta)
 	if frd_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(frd_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(frd_thrusters)
+		ship.apply_rcs_forces(frd_thrusters, thrust_per * 2, 220, delta)
 	if ftl_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(ftl_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(ftl_thrusters)
+		ship.apply_rcs_forces(ftl_thrusters, thrust_per * 2, 220, delta)
 	if flu_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(flu_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(flu_thrusters)
+		ship.apply_rcs_forces(flu_thrusters, thrust_per * 2, 220, delta)
 	if ftr_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(ftr_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(ftr_thrusters)
+		ship.apply_rcs_forces(ftr_thrusters, thrust_per * 2, 220, delta)
 	if fru_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(fru_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(fru_thrusters)
+		ship.apply_rcs_forces(fru_thrusters, thrust_per * 2, 220, delta)
 	if bll_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(bll_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(bll_thrusters)
+		ship.apply_rcs_forces(bll_thrusters, thrust_per * 2, 220, delta)
 	if bld_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(bld_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(bld_thrusters)
+		ship.apply_rcs_forces(bld_thrusters, thrust_per * 2, 220, delta)
 	if blr_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(blr_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(blr_thrusters)
+		ship.apply_rcs_forces(blr_thrusters, thrust_per * 2, 220, delta)
 	if brd_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(brd_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(brd_thrusters)
+		ship.apply_rcs_forces(brd_thrusters, thrust_per * 2, 220, delta)
 	if brl_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(brl_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(brl_thrusters)
+		ship.apply_rcs_forces(brl_thrusters, thrust_per * 2, 220, delta)
 	if blu_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(blu_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(blu_thrusters)
+		ship.apply_rcs_forces(blu_thrusters, thrust_per * 2, 220, delta)
 	if brr_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(brr_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(brr_thrusters)
+		ship.apply_rcs_forces(brr_thrusters, thrust_per * 2, 220, delta)
 	if bru_thrusters_req_out == 1.0:
 		# Send the thrust back to the ship
-		ship.apply_rcs_forces(bru_thrusters, thrust_per * 2)
-		# Apply the VFX to the thruster
-		apply_visuals(bru_thrusters)
+		ship.apply_rcs_forces(bru_thrusters, thrust_per * 2, 220, delta)
 
 func apply_visuals(location: Marker3D):
 	var visuals_reference = visuals_node.instantiate()
