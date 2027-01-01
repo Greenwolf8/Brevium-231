@@ -20,6 +20,10 @@ var pitch_input: Vector2 = Vector2.ZERO
 var yaw_input: Vector2 = Vector2.ZERO
 
 # Reserves
+var main_tank_1_current: float = 0.0
+var main_tank_2_current: float = 0.0
+var main_tank_3_current: float = 0.0
+var main_tank_4_current: float = 0.0
 var rcs_tank_1_current: float = 0.0
 var rcs_tank_2_current: float = 0.0
 
@@ -66,7 +70,7 @@ func _physics_process(_delta: float) -> void:
 
 func calc_throttle_pos():
 	# Clamp throttle to make sure it stays between 100% and -25%
-	target_throttle = clamp(target_throttle,-25,100.0)
+	target_throttle = clamp(target_throttle,-20.0,100.0)
 	
 	# Move the throttles in cockpit
 	if target_throttle <= 10.0 and target_throttle >= -10.0:
@@ -94,7 +98,7 @@ func calc_throttle_pos():
 		eng_3_throttle.rotation.z = deg_to_rad(9.5)
 
 func calc_engines_output():
-		# Get the local force on each engine
+	# Get the local force on each engine
 	eng_1_global_force = -global_transform.basis.z * eng_1_thrust
 	eng_2_global_force = -global_transform.basis.z * eng_2_thrust
 	eng_3_global_force = -global_transform.basis.z * eng_3_thrust
@@ -124,3 +128,5 @@ func apply_rcs_forces(location: Marker3D, thrust: float, isp: float, delta: floa
 	
 	# Apply the force of the thruster
 	apply_force(location.global_transform.basis.z * thrust, location.global_position - global_position)
+	# Apply the VFX to the thruster
+	rcs.apply_visuals(location)

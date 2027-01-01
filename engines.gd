@@ -32,8 +32,11 @@ var fission_efficiency: float = 0.00371
 var energy_conversion_efficiency: float = 0.5
 var nozzle_efficiency: float = 0.9999999
 
+# Reference for the fuel system script
+@export var fuel: Node
+
 # Ship reference
-@onready var ship: RigidBody3D = $".."
+@export var ship: RigidBody3D
 
 func _process(delta: float) -> void:
 	if eng_1_running:
@@ -42,7 +45,7 @@ func _process(delta: float) -> void:
 		if !switch_eng_1_master:
 			kill_eng(1)
 			pass
-		elif eng_1_fuel_flow_rate >= 0.0:
+		elif eng_1_fuel_flow_rate > 0.0:
 				eng_1_thrust = calc_engine_thrust(eng_1_fuel_flow_rate, eng_1_reversing)
 	else: 
 		# If both the engine 1 switch and the start switch are on, it starts engine 1
@@ -81,7 +84,6 @@ func _process(delta: float) -> void:
 	ship.eng_3_thrust = eng_3_thrust
 
 func start_eng(engine: int):
-	
 	match engine:
 		1:
 			eng_1_running = true
@@ -93,7 +95,6 @@ func start_eng(engine: int):
 			eng_3_running = true
 
 func kill_eng(engine: int):
-	
 	match engine:
 		1:
 			eng_1_running = false
@@ -132,19 +133,35 @@ func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float
 	else:
 		target_flow_rate = max_fuel_flow / 5.0
 	
-	match engine:
-		1:
-			eng_1_reversing = reversing
-		2:
-			eng_2_reversing = reversing
-		3:
-			eng_3_reversing = reversing
-	
 	var new_flow_rate: float = current_flow_rate
 	
 	if current_flow_rate >= target_flow_rate:
 		new_flow_rate -= (max_fuel_flow / 4.0) * delta
 	elif current_flow_rate <= target_flow_rate:
 		new_flow_rate += (max_fuel_flow / 4.0) * delta
+	
+	# Calculate fuel used this tick
+	var fuel_used: float = new_flow_rate * delta
+	# If fuel used is lower than fuel left, flow rate is set to zero
+	# Otherwise it is removed from the tanks
+	match engine:
+		1:
+			eng_1_reversing = reversing
+			if fuel.feed_tk_1_current < fuel_used:
+				return(0.0)
+			else:
+				fuel.feed_tk_1_current -= fuel_used
+		2:
+			eng_2_reversing = reversing
+			if fuel.feed_tk_2_current < fuel_used:
+				return(0.0)
+			else:
+				fuel.feed_tk_2_current -= fuel_used
+		3:
+			eng_3_reversing = reversing
+			if fuel.feed_tk_3_current < fuel_used:
+				return(0.0)
+			else:
+				fuel.feed_tk_3_current -= fuel_used
 	
 	return(new_flow_rate)
