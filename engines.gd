@@ -1,10 +1,17 @@
 extends Node
 
-# Engine Switches
-var switch_eng_start_ign: int = 0
-var switch_eng_1_master: bool = false
+# Engine systems Switches
+var switch_eng_start_ign: int = 1
+
+var switch_eng_1_master: bool = true
+@export var switch_eng_1_coolant: bool = false
+
 var switch_eng_2_master: bool = false
+var switch_eng_2_coolant: bool = false
+
 var switch_eng_3_master: bool = false
+var switch_eng_3_coolant: bool = false
+
 var manual_absorb_reflect_shield_override: bool = false
 var manual_absorb_reflect_shield_target: bool = false
 
@@ -23,16 +30,78 @@ var eng_1_thrust: float = 0.0
 var eng_2_thrust: float = 0.0
 var eng_3_thrust: float = 0.0
 
-# fuel flow rates in KG/s
-var eng_1_fuel_flow_rate: float = 0.0
-var eng_2_fuel_flow_rate: float = 0.0
-var eng_3_fuel_flow_rate: float = 0.0
+# fuel flow rates
+var eng_1_fuel_flow_rate: float = 0.0 # Kg/s
+var eng_2_fuel_flow_rate: float = 0.0 # Kg/s
+var eng_3_fuel_flow_rate: float = 0.0 # Kg/s
+
+# Engine temps
+var eng_1_temp: float = 293.0 # K (Starts at 20 C)
+var eng_2_temp: float = 293.0 # K (Starts at 20 C)
+var eng_3_temp: float = 293.0 # K (Starts at 20 C)
+
+var outer_eng_mass: int = 38600 # Kg
+var inner_eng_mass: int = 23890 # Kg
+
+var eng_specific_heat: int = 700 # J/Kg/K
+
+# Nuclear reaction variables
+var eng_1_total_power_output: float = 0.0
+var eng_2_total_power_output: float = 0.0
+var eng_3_total_power_output: float = 0.0
+
+var eng_1_neutron_flux: float = 0.0
+var eng_2_neutron_flux: float = 0.0
+var eng_3_neutron_flux: float = 0.0
+
+var eng_1_slug_rate: float = 0.0
+var eng_2_slug_rate: float = 0.0
+var eng_3_slug_rate: float = 0.0
+
+var eng_1_waste_heat: float = 0.0
+var eng_2_waste_heat: float = 0.0
+var eng_3_waste_heat: float = 0.0
+
+var eng_1_fission_efficiency: float = 0.0
+var eng_2_fission_efficiency: float = 0.0
+var eng_3_fission_efficiency: float = 0.0
+
+var eng_1_absorber_reflector_drums: float = 0.0
+var eng_2_absorber_reflector_drums: float = 0.0
+var eng_3_absorber_reflector_drums: float = 0.0
 
 # Common vars
+var fission_efficiency: float = 0.00371 # 0.371%
+var energy_conversion_efficiency: float = 0.5 # 50%
+var nozzle_efficiency: float = 0.9999999 # 99.99999%
+var wall_absorption_multiplier: float  = 0.00002 # 0.0005% of heat is absorbed by the engine block
+
+# Fuel Variables
+var outer_eng_chambers: int = 6
+var ventral_eng_chambers: int = 3
+
+var big_fuel_slug_mass: float = 16.095 # Kg
+var small_fuel_slug_mass: float = 4.02 # Kg
+
 var fuel_energy_density: float = 100000000000000 # J/Kg
-var fission_efficiency: float = 0.00371
-var energy_conversion_efficiency: float = 0.5
-var nozzle_efficiency: float = 0.9999999
+
+var neutrons_per_fission: float = 2.5
+var neutron_lifetime: float = 0.0005
+var neutron_source: float = 1.0e11 # Californium-252 starter in the core
+
+var pa_231_molar_mass: float = 231 # g/mol
+var avogadro: float = 6.02214e23 # Atoms/mol
+var energy_per_fission: float = 3.2e-11 # J
+var fission_cross_section: float = 6.0e-20 # Cm^2
+
+# Coolant variables
+var lithium_specific_heat: float = 4200 # J/Kg/K
+var lithium_pump_max_flow_rate: float = 200 # Kg/s
+var lithium_in_temp: float = 480.0 # K
+
+var eng_1_lithium_flow_rate: float = 0.0 # Kg/s
+var eng_2_lithium_flow_rate: float = 0.0 # Kg/s
+var eng_3_lithium_flow_rate: float = 0.0 # Kg/s
 
 # Reference for the fuel system script
 @export var fuel: Node
