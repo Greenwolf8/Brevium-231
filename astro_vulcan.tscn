@@ -1406,15 +1406,6 @@ collision_mask = 0
 transform = Transform3D(-4.371139e-08, 0.34857208, 0.93728197, 0, 0.9372821, -0.3485721, -1.0000001, -1.523657e-08, -4.0969898e-08, 1.3640859, 3.7583036, -30.84728)
 shape = SubResource("BoxShape3D_1jl21")
 
-[node name="ENG 2 Master" type="Area3D" parent="." unique_id=814774207]
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("25_sj507")
-
-[node name="Switch" type="CollisionShape3D" parent="ENG 2 Master" unique_id=992832855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2673416, 3.404375, -36.042637)
-shape = SubResource("BoxShape3D_sufbk")
-
 [node name="ENG 1 Master" type="Area3D" parent="." unique_id=1077666904]
 collision_layer = 8
 collision_mask = 0
@@ -1422,6 +1413,15 @@ script = ExtResource("26_tyaxh")
 
 [node name="Switch" type="CollisionShape3D" parent="ENG 1 Master" unique_id=1461618614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1817185, 3.404375, -36.042637)
+shape = SubResource("BoxShape3D_sufbk")
+
+[node name="ENG 2 Master" type="Area3D" parent="." unique_id=814774207]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("25_sj507")
+
+[node name="Switch" type="CollisionShape3D" parent="ENG 2 Master" unique_id=992832855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2673416, 3.404375, -36.042637)
 shape = SubResource("BoxShape3D_sufbk")
 
 [node name="ENG 3 Master" type="Area3D" parent="." unique_id=697999305]

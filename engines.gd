@@ -3,20 +3,19 @@ extends Node
 # Engine systems Switches
 var switch_eng_start_ign: int = 1
 
-var switch_eng_1_master: bool = false
-var switch_eng_1_coolant: bool = false
+var switch_eng_1_master: bool = true
 
 var switch_eng_2_master: bool = false
-var switch_eng_2_coolant: bool = false
 
 var switch_eng_3_master: bool = false
-var switch_eng_3_coolant: bool = false
+
+var switch_coolant_pump: bool = true
 
 var manual_absorb_reflect_shield_override: bool = false
 var manual_absorb_reflect_shield_target: bool = false
 
 # Engines currently on
-var eng_1_running: bool = false
+var eng_1_running: bool = true
 var eng_2_running: bool = false
 var eng_3_running: bool = false
 
@@ -77,19 +76,26 @@ var small_fuel_slug_mass: float = 4.02 # Kg
 var neutron_lifetime: float = 0.0005
 var neutron_source: float = 1.0e11 # Californium-252 starter in the core
 
-var pa_231_molar_mass: float = 231 # g/mol
+var pa_231_molar_mass: float = 231.0 # g/mol
 var avogadro: float = 6.02214e23 # Atoms/mol
 var energy_per_fission: float = 3.2e-11 # J
 var fission_cross_section: float = 6.0e-20 # Cm^2
 
 # Coolant variables
-var lithium_specific_heat: float = 4200 # J/Kg/K
-var lithium_pump_max_flow_rate: float = 200 # Kg/s
+var lithium_melting_point: float = 454.0 # K
+var lithium_boiling_point: float = 1821.0 # K
+var lithium_specific_heat: float = 4200.0 # J/Kg/K
+var lithium_pump_max_flow_rate: float = 500.0 # Kg/s
 var lithium_in_temp: float = 480.0 # K
+var total_lithium_mass: float = 10000 # Kg
 
-var eng_1_lithium_flow_rate: float = 0.0 # Kg/s
-var eng_2_lithium_flow_rate: float = 0.0 # Kg/s
-var eng_3_lithium_flow_rate: float = 0.0 # Kg/s
+var coolant_loop_temp: float = 293.0 # K (Starts at room temp)
+
+var lithium_flow_rate: float = 0.0 # Kg/s
+
+const STEFAN_BOLTZMANN: float = 5.67037441918443e-8
+var cooling_surface_area: float = 5500 # m^2
+var surface_emissivity: float = 0.9 
 
 # Reference for the fuel system script
 @export var fuel: Node
@@ -215,64 +221,64 @@ func calc_heat_gain_loss(delta: float, engine: int):
 	# Find vars for the current engine
 	var current_temp: float = 0.0
 	var engine_mass: float = 0.0
-	var coolant_switch: bool = false
-	var cool_flow_rate: float = 0.0
 	var total_reactor_power: float = 0.0
 	match engine:
 		1:
 			current_temp = eng_1_temp
 			engine_mass = outer_eng_mass
-			coolant_switch = switch_eng_1_coolant
-			cool_flow_rate = eng_1_lithium_flow_rate
 			total_reactor_power = eng_1_total_power_output
 		2:
 			current_temp = eng_2_temp
 			engine_mass = outer_eng_mass
-			coolant_switch = switch_eng_2_coolant
-			cool_flow_rate = eng_2_lithium_flow_rate
 			total_reactor_power = eng_2_total_power_output
 		3:
 			current_temp = eng_3_temp
 			engine_mass = inner_eng_mass
-			coolant_switch = switch_eng_3_coolant
-			cool_flow_rate = eng_3_lithium_flow_rate
 			total_reactor_power = eng_3_total_power_output
 	
 	# Coolant pump
 	var coolant_flow_rate_change: float = 0.0
-	if coolant_switch:
-		if cool_flow_rate < lithium_pump_max_flow_rate:
+	if switch_coolant_pump:
+		if lithium_flow_rate < lithium_pump_max_flow_rate:
 			coolant_flow_rate_change = 50.0 * delta
-		elif cool_flow_rate > lithium_pump_max_flow_rate:
+		elif lithium_flow_rate > lithium_pump_max_flow_rate:
 			coolant_flow_rate_change = -50.0 * delta 
-	elif cool_flow_rate >= 0.0:
+	elif lithium_flow_rate >= 0.0:
 		coolant_flow_rate_change = -50.0 * delta
 	# Coolant effictiveness after lithium vapour bubbles begin to form at 1500 K
 	var coolant_temp_effectiveness: float = clamp(remap(current_temp, 1500, 2400, 1.0, 0.4), 0.4, 1.0)
 	# Find heat gained from the engine
 	var waste_heat: float = total_reactor_power * (1.0 - energy_conversion_efficiency)
 	var heat_generated: float = (waste_heat * wall_absorption_multiplier) * delta
+	
 	# Heat removed by coolant
-	var cool_eng_temp_diff: float = current_temp - lithium_in_temp
-	var heat_removed: float = cool_flow_rate * lithium_specific_heat * cool_eng_temp_diff * coolant_temp_effectiveness * delta
-	# Total heat gain/loss
-	var total_heat_energy: float = heat_generated - heat_removed
+	var cool_eng_temp_diff: float = current_temp - coolant_loop_temp
+	var heat_removed: float = lithium_flow_rate * lithium_specific_heat * cool_eng_temp_diff * coolant_temp_effectiveness 
+	# Put removed heat energy into the coolant
+	var coolant_loop_thermal_mass: float = lithium_specific_heat * total_lithium_mass
+	var new_coolant_temp: float = coolant_loop_temp
+	if lithium_flow_rate > 0.0: 
+		new_coolant_temp += (heat_removed * delta) / coolant_loop_thermal_mass
+	# Roughly calculate the heat radiated from the ship in watts and remove it from the coolant
+	var radiated_heat: float = surface_emissivity * STEFAN_BOLTZMANN * cooling_surface_area * pow(coolant_loop_temp, 4)
+	new_coolant_temp -= (radiated_heat * delta) / coolant_loop_thermal_mass
+	
+	# Total net heat gain/loss
+	var total_heat_energy: float = heat_generated - (heat_removed * delta)
 	var thermal_mass: float = eng_specific_heat * engine_mass
 	var core_temp_change: float = total_heat_energy / thermal_mass
-	var new_cool_flow_rate: float = clamp(cool_flow_rate + coolant_flow_rate_change, 0.0, lithium_pump_max_flow_rate)
-	print(core_temp_change, "   ", eng_1_temp)
-	#print(heat_generated, "   ", heat_removed)
+	var new_cool_flow_rate: float = clamp(lithium_flow_rate + coolant_flow_rate_change, 0.0, lithium_pump_max_flow_rate)
+	
 	# Set the new variables
+	coolant_loop_temp = new_coolant_temp
+	lithium_flow_rate = new_cool_flow_rate
 	match engine:
 		1:
 			eng_1_temp += core_temp_change
-			eng_1_lithium_flow_rate = new_cool_flow_rate
 		2:
 			eng_2_temp += core_temp_change
-			eng_2_lithium_flow_rate = new_cool_flow_rate
 		3:
 			eng_3_temp += core_temp_change
-			eng_3_lithium_flow_rate = new_cool_flow_rate
 
 func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float, engine: int):
 	var target_flow_rate: float = 0.0
