@@ -54,14 +54,6 @@ var eng_1_neutron_flux: float = 0.0
 var eng_2_neutron_flux: float = 0.0
 var eng_3_neutron_flux: float = 0.0
 
-var eng_1_slug_rate: float = 0.0
-var eng_2_slug_rate: float = 0.0
-var eng_3_slug_rate: float = 0.0
-
-var eng_1_waste_heat: float = 0.0
-var eng_2_waste_heat: float = 0.0
-var eng_3_waste_heat: float = 0.0
-
 var eng_1_fission_efficiency: float = 0.0
 var eng_2_fission_efficiency: float = 0.0
 var eng_3_fission_efficiency: float = 0.0
@@ -71,7 +63,6 @@ var eng_2_absorber_reflector_drums: float = 0.0
 var eng_3_absorber_reflector_drums: float = 0.0
 
 # Common vars
-var fission_efficiency: float = 0.00371 # 0.371%
 var energy_conversion_efficiency: float = 0.5 # 50%
 var nozzle_efficiency: float = 0.9999999 # 99.99999%
 var wall_absorption_multiplier: float  = 0.00002 # 0.0005% of heat is absorbed by the engine block
@@ -83,9 +74,6 @@ var ventral_eng_chambers: int = 3
 var big_fuel_slug_mass: float = 16.095 # Kg
 var small_fuel_slug_mass: float = 4.02 # Kg
 
-var fuel_energy_density: float = 100000000000000 # J/Kg
-
-var neutrons_per_fission: float = 2.5
 var neutron_lifetime: float = 0.0005
 var neutron_source: float = 1.0e11 # Californium-252 starter in the core
 
@@ -223,19 +211,6 @@ func update_neutron_info(delta: float, current_flux: float, current_temp: float,
 		new_flux = max(0.0, new_flux + d_flux * sub_dt)
 	return(new_flux)
 
-func calc_engine_thrust(flow_rate: float, reversing: bool):
-	var thrust: float = 0.0
-
-	# First, find the fuel flow rate, and exhaust flow rate
-	var exhaust_flow_rate: float = flow_rate * fission_efficiency
-	# Then find the available reactor power
-	var reactor_power_output: float = flow_rate * fission_efficiency * fuel_energy_density * energy_conversion_efficiency * nozzle_efficiency
-	# Get the exhaust velocity
-	var exhaust_velocity: float = sqrt((2 * reactor_power_output) / exhaust_flow_rate)
-	# Finally, calc thrust based on the exhaust velocity * mass flow rate
-	thrust = exhaust_velocity * exhaust_flow_rate
-	if reversing:
-		thrust = -thrust * 0.5
 func calc_heat_gain_loss(delta: float, engine: int):
 	# Find vars for the current engine
 	var current_temp: float = 0.0
@@ -304,13 +279,12 @@ func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float
 	var reversing: bool = false
 	
 	if ship.engines_requested > 0.0:
-		target_flow_rate = remap(ship.engines_requested, 0.0, 100.0, max_fuel_flow / 5.0, max_fuel_flow)
+		target_flow_rate = remap(ship.engines_requested, 0.0, 100.0, max_fuel_flow / 10.0, max_fuel_flow)
 	elif ship.engines_requested < 0.0:
-		target_flow_rate = remap(ship.engines_requested, -20.0, 0.0, max_fuel_flow / 5.0, max_fuel_flow * 0.4)
+		target_flow_rate = remap(ship.engines_requested, -20.0, 0.0, max_fuel_flow / 10.0, max_fuel_flow * 0.4)
 		reversing = true
 	else:
 		target_flow_rate = max_fuel_flow / 5.0
-	
 	var new_flow_rate: float = current_flow_rate
 	
 	if current_flow_rate >= target_flow_rate:
@@ -324,22 +298,45 @@ func calc_fuel_flow(delta: float, current_flow_rate: float, max_fuel_flow: float
 	# Otherwise it is removed from the tanks
 	match engine:
 		1:
+			eng_1_fuel_flow_rate = new_flow_rate
 			eng_1_reversing = reversing
 			if fuel.feed_tk_1_current < fuel_used:
 				return(0.0)
 			else:
 				fuel.feed_tk_1_current -= fuel_used
 		2:
+			eng_2_fuel_flow_rate = new_flow_rate
 			eng_2_reversing = reversing
 			if fuel.feed_tk_2_current < fuel_used:
 				return(0.0)
 			else:
 				fuel.feed_tk_2_current -= fuel_used
 		3:
+			eng_3_fuel_flow_rate = new_flow_rate
 			eng_3_reversing = reversing
 			if fuel.feed_tk_3_current < fuel_used:
 				return(0.0)
 			else:
 				fuel.feed_tk_3_current -= fuel_used
-	
-	return(new_flow_rate)
+
+func start_eng(engine: int):
+	match engine:
+		1:
+			eng_1_running = true
+		
+		2:
+			eng_2_running = true
+		
+		3: 
+			eng_3_running = true
+
+func kill_eng(engine: int):
+	match engine:
+		1:
+			eng_1_running = false
+		
+		2:
+			eng_2_running = false
+		
+		3: 
+			eng_3_running = false
